@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-11-28T14:45:06-08:00",
+ "updated": "2026-11-28T22:45:03-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -66,17 +66,6 @@
    "imo": "9789996"
   },
   {
-   "vessel": "LIBERTY PRIDE",
-   "service": "",
-   "terminal": "EB1",
-   "agent": "Inchcape",
-   "eta": "2026-11-27T17:30",
-   "etd": "2026-11-28T15:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9448114"
-  },
-  {
    "vessel": "SUVA CHIEF",
    "service": "EB Service 2",
    "terminal": "T18",
@@ -105,17 +94,6 @@
    "etd": "2026-11-29T04:00",
    "port": "Seattle",
    "imo": "9198109"
-  },
-  {
-   "vessel": "HORIZON HIGHWAY",
-   "service": "",
-   "terminal": "EB1",
-   "agent": "Norton Lilly International",
-   "eta": "2026-11-28T16:30",
-   "etd": "2026-11-28T22:30",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9726700"
   },
   {
    "vessel": "MOL CHARISMA",
