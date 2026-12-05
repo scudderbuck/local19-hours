@@ -31,6 +31,10 @@
   "checked": "2026-11-25",
   "imo": null
  },
+ "BELFAST": {
+  "checked": "2026-12-05",
+  "imo": "9894789"
+ },
  "BERGAMOT ACE": {
   "checked": "2026-10-24",
   "imo": "9403281"
@@ -123,9 +127,17 @@
   "checked": "2026-10-16",
   "imo": "9484405"
  },
+ "COSCO VENICE MSC YUKTA X": {
+  "checked": "2026-12-05",
+  "imo": null
+ },
  "CYPRESS": {
   "checked": "2026-10-16",
   "imo": "9461477"
+ },
+ "DISCOVERY TRADER": {
+  "checked": "2026-12-05",
+  "imo": "1131662"
  },
  "ENGIADINA": {
   "checked": "2026-10-19",
@@ -226,6 +238,10 @@
  "GLOVIS CARAVEL": {
   "checked": "2026-10-26",
   "imo": "9441594"
+ },
+ "GLOVIS COMPANION": {
+  "checked": "2026-12-05",
+  "imo": "9460899"
  },
  "GLOVIS LEGEND": {
   "checked": "2026-10-19",
@@ -354,6 +370,10 @@
  "LOTUS A": {
   "checked": "2026-10-17",
   "imo": "9461465"
+ },
+ "LYRA LEADER": {
+  "checked": "2026-12-05",
+  "imo": "9284752"
  },
  "MAERSK MAMMOTH": {
   "checked": "2026-10-24",
@@ -507,6 +527,10 @@
   "checked": "2026-10-20",
   "imo": "9304459"
  },
+ "MSC MARIA RENATA": {
+  "checked": "2026-12-05",
+  "imo": "1031147"
+ },
  "MSC NITYA B": {
   "checked": "2026-10-16",
   "imo": "9778117"
@@ -538,6 +562,10 @@
  "NEW ORLEANS": {
   "checked": "2026-10-26",
   "imo": "8767329"
+ },
+ "NOBLE ACE": {
+  "checked": "2026-12-05",
+  "imo": "9493365"
  },
  "NOCC ADRIATIC": {
   "checked": "2026-10-21",
@@ -722,6 +750,10 @@
  "SWIFT ACE": {
   "checked": "2026-10-19",
   "imo": "9338838"
+ },
+ "TANNHAUSER": {
+  "checked": "2026-12-05",
+  "imo": "9731640"
  },
  "THALATTA": {
   "checked": "2026-11-07",
