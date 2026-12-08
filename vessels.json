@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-07T19:45:05-08:00",
+ "updated": "2026-12-08T09:45:05-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -57,7 +57,7 @@
  "vessels": [
   {
    "vessel": "MAERSK TORINO",
-   "service": "WC4/TP5",
+   "service": "Ad Hoc",
    "terminal": "Husky",
    "agent": "Norton Lilly International",
    "eta": "2026-12-01T14:00",
@@ -67,7 +67,7 @@
   },
   {
    "vessel": "YM TOPMOST",
-   "service": "FP2",
+   "service": "Ad Hoc",
    "terminal": "Husky",
    "agent": "Inchcape",
    "eta": "2026-12-02T05:00",
@@ -85,6 +85,16 @@
    "port": "Aberdeen",
    "eta_time": false,
    "imo": "1066996"
+  },
+  {
+   "vessel": "MSC GABRIELLA",
+   "service": "Ad Hoc",
+   "terminal": "T5",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-05T12:00",
+   "etd": "2026-12-06T17:00",
+   "port": "Seattle",
+   "imo": "9978975"
   },
   {
    "vessel": "MATSON KODIAK",
@@ -116,16 +126,6 @@
    "etd": "2026-12-08T03:00",
    "port": "Seattle",
    "imo": "9727625"
-  },
-  {
-   "vessel": "YM COSMOS",
-   "service": "PN1",
-   "terminal": "WUT",
-   "agent": "Inchcape",
-   "eta": "2026-12-06T06:00",
-   "etd": "2026-12-09T04:00",
-   "port": "Tacoma",
-   "imo": "9198288"
   },
   {
    "vessel": "ARC ENDEAVOR",
@@ -166,7 +166,7 @@
    "terminal": "T18",
    "agent": "Norton Lilly International",
    "eta": "2026-12-08T09:00",
-   "etd": "2026-12-10T18:00",
+   "etd": "2026-12-10T04:00",
    "port": "Seattle",
    "imo": "9966764"
   },
@@ -207,7 +207,7 @@
    "terminal": "Husky",
    "agent": "Norton Lilly International",
    "eta": "2026-12-09T15:00",
-   "etd": "2026-12-14T04:00",
+   "etd": "2026-12-16T09:00",
    "port": "Tacoma",
    "imo": "9934383"
   },
@@ -224,7 +224,7 @@
   },
   {
    "vessel": "MSC CARLOTTA",
-   "service": "CLX",
+   "service": "Ad Hoc",
    "terminal": "T5",
    "agent": "Norton Lilly International",
    "eta": "2026-12-09T17:00",
@@ -244,26 +244,6 @@
    "imo": "9693355"
   },
   {
-   "vessel": "XIN DAN DONG",
-   "service": "CPV",
-   "terminal": "T18",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-10T05:00",
-   "etd": "2026-12-11T18:00",
-   "port": "Seattle",
-   "imo": "9312597"
-  },
-  {
-   "vessel": "EVER STEADY",
-   "service": "TPN",
-   "terminal": "PCT",
-   "agent": "ACGI",
-   "eta": "2026-12-10T05:00",
-   "etd": "2026-12-12T17:00",
-   "port": "Tacoma",
-   "imo": "9300439"
-  },
-  {
    "vessel": "MOL COURAGE",
    "service": "PN3",
    "terminal": "WUT",
@@ -278,7 +258,7 @@
    "service": "",
    "terminal": "Blair",
    "agent": "Norton Lilly International",
-   "eta": "2026-12-10T18:30",
+   "eta": "2026-12-10T18:00",
    "etd": "2026-12-11T16:00",
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
@@ -327,17 +307,6 @@
    "imo": "9861885"
   },
   {
-   "vessel": "JUPITER SPIRIT",
-   "service": "",
-   "terminal": "Blair",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-11T06:00",
-   "etd": "2026-12-11T18:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9509401"
-  },
-  {
    "vessel": "WALRUS ACE",
    "service": "",
    "terminal": "EB1",
@@ -353,10 +322,20 @@
    "service": "Matson - HI2",
    "terminal": "WST",
    "agent": "Matson",
-   "eta": "2026-12-11T07:00",
+   "eta": "2026-12-11T10:00",
    "etd": "2026-12-12T03:00",
    "port": "Tacoma",
    "imo": "9273674"
+  },
+  {
+   "vessel": "XIN DAN DONG",
+   "service": "CPV",
+   "terminal": "T18",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-11T15:00",
+   "etd": "2026-12-12T18:00",
+   "port": "Seattle",
+   "imo": "9312597"
   },
   {
    "vessel": "NORTH STAR",
@@ -374,11 +353,21 @@
    "service": "",
    "terminal": "Blair",
    "agent": "Norton Lilly International",
-   "eta": "2026-12-11T19:00",
-   "etd": "2026-12-12T18:00",
+   "eta": "2026-12-11T18:00",
+   "etd": "2026-12-12T16:00",
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9777826"
+  },
+  {
+   "vessel": "EVER SHINE",
+   "service": "Ad Hoc",
+   "terminal": "PCT",
+   "agent": "BEN LINE",
+   "eta": "2026-12-11T22:00",
+   "etd": "2026-12-14T05:00",
+   "port": "Tacoma",
+   "imo": "9300386"
   },
   {
    "vessel": "EVER MEMO",
@@ -395,30 +384,10 @@
    "service": "",
    "terminal": "T18",
    "agent": "Norton Lilly International",
-   "eta": "2026-12-12T15:00",
-   "etd": "2026-12-13T04:00",
+   "eta": "2026-12-12T13:00",
+   "etd": "2026-12-13T05:00",
    "port": "Seattle",
    "imo": "9464704"
-  },
-  {
-   "vessel": "EVER SHINE",
-   "service": "Ad Hoc",
-   "terminal": "PCT",
-   "agent": "BEN LINE",
-   "eta": "2026-12-13T05:00",
-   "etd": "2026-12-15T05:00",
-   "port": "Tacoma",
-   "imo": "9300386"
-  },
-  {
-   "vessel": "ONE MANHATTAN",
-   "service": "FP2",
-   "terminal": "Husky",
-   "agent": "",
-   "eta": "2026-12-13T15:00",
-   "etd": "2026-12-17T17:00",
-   "port": "Tacoma",
-   "imo": "9689615"
   },
   {
    "vessel": "YM PLUM",
@@ -431,27 +400,6 @@
    "imo": "9198264"
   },
   {
-   "vessel": "SWIFT ACE",
-   "service": "",
-   "terminal": "Blair",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-14T06:00",
-   "etd": "2026-12-14T18:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9338838"
-  },
-  {
-   "vessel": "FRANKFURT EXPRESS",
-   "service": "WC4/TP5",
-   "terminal": "Husky",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-14T15:00",
-   "etd": "2026-12-17T18:00",
-   "port": "Tacoma",
-   "imo": "9450442"
-  },
-  {
    "vessel": "MSC PISA",
    "service": "Chinook",
    "terminal": "T5",
@@ -460,36 +408,6 @@
    "etd": "2026-12-16T04:00",
    "port": "Seattle",
    "imo": "9978999"
-  },
-  {
-   "vessel": "MSC GAYANE",
-   "service": "CLX",
-   "terminal": "T5",
-   "agent": "",
-   "eta": "2026-12-14T17:00",
-   "etd": "2026-12-15T14:00",
-   "port": "Seattle",
-   "imo": "9770763"
-  },
-  {
-   "vessel": "COSCO JEDDAH",
-   "service": "CPV",
-   "terminal": "T18",
-   "agent": "COSCO SHIPPING LINES",
-   "eta": "2026-12-15T06:00",
-   "etd": "2026-12-16T04:00",
-   "port": "Seattle",
-   "imo": "9484352"
-  },
-  {
-   "vessel": "GREEN OCEAN",
-   "service": "Ad Hoc",
-   "terminal": "Blair",
-   "agent": "Inchcape",
-   "eta": "2026-12-15T06:00",
-   "etd": "2026-12-15T16:00",
-   "port": "Tacoma",
-   "imo": "9301665"
   },
   {
    "vessel": "GLOVIS NOBLE",
@@ -501,17 +419,6 @@
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "1044352"
-  },
-  {
-   "vessel": "GRAND DUKE",
-   "service": "",
-   "terminal": "EB1",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-15T06:00",
-   "etd": "2026-12-15T18:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9303170"
   },
   {
    "vessel": "LAKE TAZAWA",
@@ -536,6 +443,16 @@
    "imo": "9427964"
   },
   {
+   "vessel": "FRANKFURT EXPRESS",
+   "service": "WC4/TP5",
+   "terminal": "Husky",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-15T15:00",
+   "etd": "2026-12-18T18:00",
+   "port": "Tacoma",
+   "imo": "9450442"
+  },
+  {
    "vessel": "GLOVIS NOBLE",
    "service": "",
    "terminal": "T7",
@@ -545,6 +462,27 @@
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "1044352"
+  },
+  {
+   "vessel": "CIELO ACE",
+   "service": "",
+   "terminal": "Blair",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-15T22:00",
+   "etd": "2026-12-16T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9999383"
+  },
+  {
+   "vessel": "EVER STEADY",
+   "service": "TPN",
+   "terminal": "PCT",
+   "agent": "ACGI",
+   "eta": "2026-12-15T22:00",
+   "etd": "2026-12-18T05:00",
+   "port": "Tacoma",
+   "imo": "9300439"
   },
   {
    "vessel": "MATSON ANCHORAGE",
@@ -567,15 +505,35 @@
    "imo": "9401051"
   },
   {
-   "vessel": "CIELO ACE",
+   "vessel": "COSCO JEDDAH",
+   "service": "CPV",
+   "terminal": "T18",
+   "agent": "COSCO SHIPPING LINES",
+   "eta": "2026-12-16T06:00",
+   "etd": "2026-12-17T04:00",
+   "port": "Seattle",
+   "imo": "9484352"
+  },
+  {
+   "vessel": "GRAND DUKE",
    "service": "",
-   "terminal": "Blair",
+   "terminal": "EB1",
    "agent": "Norton Lilly International",
    "eta": "2026-12-16T06:00",
-   "etd": "2026-12-16T18:00",
+   "etd": "2026-12-16T16:00",
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
-   "imo": "9999383"
+   "imo": "9303170"
+  },
+  {
+   "vessel": "ONE MANHATTAN",
+   "service": "FP2",
+   "terminal": "Husky",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-16T15:00",
+   "etd": "2026-12-20T18:00",
+   "port": "Tacoma",
+   "imo": "9689615"
   },
   {
    "vessel": "MIDNIGHT SUN",
@@ -618,6 +576,28 @@
    "etd": "2026-12-19T04:00",
    "port": "Seattle",
    "imo": "9461477"
+  },
+  {
+   "vessel": "JUPITER SPIRIT",
+   "service": "",
+   "terminal": "Blair",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-17T06:00",
+   "etd": "2026-12-17T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9509401"
+  },
+  {
+   "vessel": "SWIFT ACE",
+   "service": "",
+   "terminal": "Blair",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-17T06:00",
+   "etd": "2026-12-17T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9338838"
   },
   {
    "vessel": "MATE",
@@ -737,10 +717,20 @@
    "service": "CPV",
    "terminal": "T18",
    "agent": "COSCO SHIPPING LINES",
-   "eta": "2026-12-19T15:00",
-   "etd": "2026-12-20T18:00",
+   "eta": "2026-12-20T06:00",
+   "etd": "2026-12-21T04:00",
    "port": "Seattle",
    "imo": "9309942"
+  },
+  {
+   "vessel": "GREEN OCEAN",
+   "service": "Ad Hoc",
+   "terminal": "Blair",
+   "agent": "Inchcape",
+   "eta": "2026-12-20T06:00",
+   "etd": "2026-12-20T16:00",
+   "port": "Tacoma",
+   "imo": "9301665"
   },
   {
    "vessel": "MORNING CREST",
@@ -825,16 +815,6 @@
    "etd": "2026-12-26T21:00",
    "port": "Tacoma",
    "imo": "9684665"
-  },
-  {
-   "vessel": "MSC FIRENZE",
-   "service": "CLX",
-   "terminal": "T5",
-   "agent": "",
-   "eta": "2026-12-22T22:58",
-   "etd": "2026-12-23T19:58",
-   "port": "Seattle",
-   "imo": "9978987"
   },
   {
    "vessel": "Belfast",
@@ -1003,16 +983,6 @@
    "imo": "9493365"
   },
   {
-   "vessel": "MSC CLELIA X",
-   "service": "CLX",
-   "terminal": "T5",
-   "agent": "",
-   "eta": "2026-12-27T20:21",
-   "etd": "2026-12-28T17:21",
-   "port": "Seattle",
-   "imo": "1031214"
-  },
-  {
    "vessel": "GLOVIS COMPANION",
    "service": "",
    "terminal": "Blair",
@@ -1055,15 +1025,15 @@
    "imo": "9484405"
   },
   {
-   "vessel": "LYRA LEADER",
+   "vessel": "CRYSTAL ACE",
    "service": "",
    "terminal": "Blair",
-   "agent": "Inchcape",
+   "agent": "Norton Lilly International",
    "eta": "2026-12-29T06:00",
    "etd": "2026-12-29T18:00",
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
-   "imo": "9284752"
+   "imo": "9539224"
   },
   {
    "vessel": "SM SEOUL",
