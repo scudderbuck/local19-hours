@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-08T21:45:05-08:00",
+ "updated": "2026-12-09T12:45:03-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -9,7 +9,7 @@
    "credit": "Port of Grays Harbor vessel schedule",
    "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTpAomeTT0eQnICFNJZD2-7wMPnOBeK_3wGTR_Uf2FOr7UibmUqkliQyL2A9QuzSC_VvbBS7rVo3dpD/pub?output=csv",
    "parsed": 13,
-   "current": 10,
+   "current": 9,
    "latest": "2027-01-01"
   },
   "Olympia": {
@@ -56,27 +56,6 @@
  },
  "vessels": [
   {
-   "vessel": "MAERSK TORINO",
-   "service": "Ad Hoc",
-   "terminal": "Husky",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-01T14:00",
-   "etd": "2026-12-08T10:00",
-   "port": "Tacoma",
-   "imo": "1040863"
-  },
-  {
-   "vessel": "Indigo Pearl",
-   "service": "",
-   "terminal": "T4",
-   "agent": "",
-   "eta": "2026-12-05T00:00",
-   "etd": null,
-   "port": "Aberdeen",
-   "eta_time": false,
-   "imo": "1066996"
-  },
-  {
    "vessel": "MATSON KODIAK",
    "service": "Matson - AK",
    "terminal": "WST",
@@ -103,20 +82,9 @@
    "terminal": "T5",
    "agent": "Norton Lilly International",
    "eta": "2026-12-06T02:00",
-   "etd": "2026-12-08T15:00",
+   "etd": "2026-12-09T14:00",
    "port": "Seattle",
    "imo": "9727625"
-  },
-  {
-   "vessel": "ARC ENDEAVOR",
-   "service": "",
-   "terminal": "Blair",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-06T19:00",
-   "etd": "2026-12-07T18:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9505065"
   },
   {
    "vessel": "OCEAN FREEDOM",
@@ -207,7 +175,7 @@
    "service": "Ad Hoc",
    "terminal": "T5",
    "agent": "Norton Lilly International",
-   "eta": "2026-12-10T00:01",
+   "eta": "2026-12-10T05:00",
    "etd": "2026-12-11T18:00",
    "port": "Seattle",
    "imo": "9756731"
@@ -260,7 +228,7 @@
    "service": "Ad Hoc",
    "terminal": "WST",
    "agent": "Matson",
-   "eta": "2026-12-11T02:30",
+   "eta": "2026-12-11T05:30",
    "etd": "2026-12-11T22:00",
    "port": "Tacoma",
    "imo": "8419154"
@@ -392,7 +360,7 @@
    "service": "Chinook",
    "terminal": "T5",
    "agent": "Norton Lilly International",
-   "eta": "2026-12-15T17:00",
+   "eta": "2026-12-15T07:00",
    "etd": "2026-12-16T18:00",
    "port": "Seattle",
    "imo": "9978999"
@@ -597,16 +565,6 @@
    "imo": "9983140"
   },
   {
-   "vessel": "YM THRONE",
-   "service": "FP2",
-   "terminal": "Husky",
-   "agent": "",
-   "eta": "2026-12-18T00:00",
-   "etd": "2026-12-21T19:00",
-   "port": "Tacoma",
-   "imo": "9792694"
-  },
-  {
    "vessel": "MATSON KODIAK",
    "service": "Matson - AK",
    "terminal": "WST",
@@ -742,16 +700,6 @@
    "imo": "9169328"
   },
   {
-   "vessel": "GREENFIELD",
-   "service": "Chinook",
-   "terminal": "T5",
-   "agent": "",
-   "eta": "2026-12-21T14:48",
-   "etd": "2026-12-22T02:48",
-   "port": "Seattle",
-   "imo": "9970026"
-  },
-  {
    "vessel": "Glovis Treasure",
    "service": "",
    "terminal": "T4",
@@ -825,6 +773,16 @@
    "imo": "8419142"
   },
   {
+   "vessel": "GREENFIELD",
+   "service": "Chinook",
+   "terminal": "T5",
+   "agent": "",
+   "eta": "2026-12-23T14:31",
+   "etd": "2026-12-24T14:31",
+   "port": "Seattle",
+   "imo": "9970026"
+  },
+  {
    "vessel": "EVER MEED",
    "service": "",
    "terminal": "PCT",
@@ -864,6 +822,16 @@
    "etd": "2026-12-27T18:00",
    "port": "Tacoma",
    "imo": "9330707"
+  },
+  {
+   "vessel": "YM THRONE",
+   "service": "FP2",
+   "terminal": "Husky",
+   "agent": "",
+   "eta": "2026-12-24T07:00",
+   "etd": "2026-12-29T03:00",
+   "port": "Tacoma",
+   "imo": "9792694"
   },
   {
    "vessel": "LAUTOKA CHIEF",
@@ -914,16 +882,6 @@
    "etd": "2026-12-27T13:12",
    "port": "Seattle",
    "imo": "9146467"
-  },
-  {
-   "vessel": "LOTUS A",
-   "service": "CPNW",
-   "terminal": "T18",
-   "agent": "",
-   "eta": "2026-12-26T20:28",
-   "etd": "2026-12-29T20:28",
-   "port": "Seattle",
-   "imo": "9461465"
   },
   {
    "vessel": "Noble Ace",
@@ -1020,6 +978,16 @@
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9284752"
+  },
+  {
+   "vessel": "LOTUS A",
+   "service": "CPNW",
+   "terminal": "T18",
+   "agent": "",
+   "eta": "2026-12-29T15:03",
+   "etd": "2027-01-01T15:03",
+   "port": "Seattle",
+   "imo": "9461465"
   },
   {
    "vessel": "SM SEOUL",
