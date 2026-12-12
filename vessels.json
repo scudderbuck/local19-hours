@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-11T17:45:05-08:00",
+ "updated": "2026-12-12T09:45:03-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -56,37 +56,6 @@
  },
  "vessels": [
   {
-   "vessel": "MATSON KODIAK",
-   "service": "Matson - AK",
-   "terminal": "WST",
-   "agent": "Matson",
-   "eta": "2026-12-05T14:00",
-   "etd": "2026-12-09T22:00",
-   "port": "Tacoma",
-   "imo": "8419166"
-  },
-  {
-   "vessel": "BARGE CENTERLINE",
-   "service": "",
-   "terminal": "T7",
-   "agent": "Centerline",
-   "eta": "2026-12-06T16:00",
-   "etd": "2026-12-12T06:00",
-   "port": "Tacoma",
-   "vessel_type": "Barge"
-  },
-  {
-   "vessel": "OCEAN FREEDOM",
-   "service": "",
-   "terminal": "EB1",
-   "agent": "Inchcape",
-   "eta": "2026-12-07T21:30",
-   "etd": "2026-12-11T18:00",
-   "port": "Tacoma",
-   "vessel_type": "Multipurpose",
-   "imo": "9122825"
-  },
-  {
    "vessel": "VIENNA EXPRESS",
    "service": "WC4/TP5",
    "terminal": "Husky",
@@ -108,27 +77,6 @@
    "imo": "9702431"
   },
   {
-   "vessel": "CMA CGM FORT JAMES",
-   "service": "Ad Hoc",
-   "terminal": "T18",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-09T06:00",
-   "etd": "2026-12-10T18:00",
-   "port": "Seattle",
-   "imo": "9966764"
-  },
-  {
-   "vessel": "MIDNIGHT SUN",
-   "service": "",
-   "terminal": "TOTE",
-   "agent": "Tote Maritime Alaska Inc",
-   "eta": "2026-12-09T15:00",
-   "etd": "2026-12-10T01:00",
-   "port": "Tacoma",
-   "vessel_type": "Multipurpose",
-   "imo": "7307110"
-  },
-  {
    "vessel": "Carolyn",
    "service": "",
    "terminal": "T2",
@@ -140,16 +88,6 @@
    "imo": "9693355"
   },
   {
-   "vessel": "MSC CARLOTTA",
-   "service": "Ad Hoc",
-   "terminal": "T5",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-10T07:00",
-   "etd": "2026-12-12T04:00",
-   "port": "Seattle",
-   "imo": "9756731"
-  },
-  {
    "vessel": "MOL COURAGE",
    "service": "PN3",
    "terminal": "WUT",
@@ -158,28 +96,6 @@
    "etd": "2026-12-13T04:00",
    "port": "Tacoma",
    "imo": "9321263"
-  },
-  {
-   "vessel": "PATARA",
-   "service": "",
-   "terminal": "Blair",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-10T18:00",
-   "etd": "2026-12-11T16:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9491898"
-  },
-  {
-   "vessel": "OCEAN FREEDOM",
-   "service": "",
-   "terminal": "T7",
-   "agent": "Inchcape",
-   "eta": "2026-12-10T22:00",
-   "etd": "2026-12-11T20:00",
-   "port": "Tacoma",
-   "vessel_type": "Multipurpose",
-   "imo": "9122825"
   },
   {
    "vessel": "Santa Ace",
@@ -193,26 +109,6 @@
    "imo": "9951977"
   },
   {
-   "vessel": "MATSON TACOMA",
-   "service": "Ad Hoc",
-   "terminal": "WST",
-   "agent": "Matson",
-   "eta": "2026-12-11T06:00",
-   "etd": "2026-12-11T22:00",
-   "port": "Tacoma",
-   "imo": "8419154"
-  },
-  {
-   "vessel": "MANULANI",
-   "service": "Matson - HI2",
-   "terminal": "WST",
-   "agent": "Matson",
-   "eta": "2026-12-11T09:00",
-   "etd": "2026-12-12T03:00",
-   "port": "Tacoma",
-   "imo": "9273674"
-  },
-  {
    "vessel": "ONE FRONTIER",
    "service": "FP2",
    "terminal": "Husky",
@@ -221,16 +117,6 @@
    "etd": "2026-12-16T09:00",
    "port": "Tacoma",
    "imo": "9934383"
-  },
-  {
-   "vessel": "NORTH STAR WALRUS ACE",
-   "service": "",
-   "terminal": "TOTE",
-   "agent": "Tote Maritime Alaska Inc Norton Lilly International",
-   "eta": "2026-12-11T15:00",
-   "etd": "2026-12-12T01:00",
-   "port": "Tacoma",
-   "vessel_type": "Ro-Ro Car Carrier"
   },
   {
    "vessel": "EVER SHINE",
@@ -853,6 +739,16 @@
    "imo": "9367190"
   },
   {
+   "vessel": "NORTH STAR",
+   "service": "Tote - AK2",
+   "terminal": "TOTE",
+   "agent": "",
+   "eta": "2026-12-25T13:00",
+   "etd": "2026-12-26T01:00",
+   "port": "Tacoma",
+   "imo": "9978676"
+  },
+  {
    "vessel": "MSC YUKTA X",
    "service": "Chinook",
    "terminal": "T5",
@@ -883,6 +779,15 @@
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9620683"
+  },
+  {
+   "vessel": "R.J. PFEIFFER",
+   "service": "Matson - AK",
+   "terminal": "WST",
+   "agent": "Matson",
+   "eta": "2026-12-27T16:00",
+   "etd": "2026-12-29T03:00",
+   "port": "Tacoma"
   },
   {
    "vessel": "MSC FIRENZE",
@@ -925,6 +830,16 @@
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9731640"
+  },
+  {
+   "vessel": "BUDAPEST EXPRESS",
+   "service": "WC4/TP5",
+   "terminal": "Husky",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-28T15:00",
+   "etd": "2026-12-31T18:00",
+   "port": "Tacoma",
+   "imo": "9450430"
   },
   {
    "vessel": "COSCO VENICE",
@@ -1008,6 +923,171 @@
    "etd": "2027-01-01T14:21",
    "port": "Seattle",
    "imo": "9226047"
+  },
+  {
+   "vessel": "GLOVIS COMPANION",
+   "service": "",
+   "terminal": "Blair",
+   "agent": "Norton Lilly International",
+   "eta": "2027-01-02T06:00",
+   "etd": "2027-01-02T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9460899"
+  },
+  {
+   "vessel": "CMA CGM SILVERSTONE",
+   "service": "",
+   "terminal": "EB1",
+   "agent": "Norton Lilly International",
+   "eta": "2027-01-02T06:00",
+   "etd": "2027-01-02T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9953793"
+  },
+  {
+   "vessel": "ISTRA ACE",
+   "service": "",
+   "terminal": "EB1",
+   "agent": "Norton Lilly International",
+   "eta": "2027-01-02T06:00",
+   "etd": "2027-01-02T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9318503"
+  },
+  {
+   "vessel": "THALATTA DUGONG ACE",
+   "service": "",
+   "terminal": "EB1",
+   "agent": "Norton Lilly International Norton Lilly International",
+   "eta": "2027-01-03T06:00",
+   "etd": "2027-01-03T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier Car Carrier"
+  },
+  {
+   "vessel": "MSC MARIA RENATA",
+   "service": "Chinook",
+   "terminal": "T5",
+   "agent": "",
+   "eta": "2027-01-03T20:00",
+   "etd": "2027-01-04T20:00",
+   "port": "Seattle",
+   "imo": "1031147"
+  },
+  {
+   "vessel": "LAKE QARAOUN LAKE QARAOUN",
+   "service": "",
+   "terminal": "EB1",
+   "agent": "Norton Lilly International Norton Lilly International",
+   "eta": "2027-01-04T06:00",
+   "etd": "2027-01-04T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier Car Carrier"
+  },
+  {
+   "vessel": "CMA CGM ARKANSAS",
+   "service": "CPNW",
+   "terminal": "T18",
+   "agent": "",
+   "eta": "2027-01-04T14:34",
+   "etd": "2027-01-07T14:34",
+   "port": "Seattle",
+   "imo": "9722651"
+  },
+  {
+   "vessel": "DUGONG ACE",
+   "service": "",
+   "terminal": "EB1",
+   "agent": "Norton Lilly International",
+   "eta": "2027-01-04T19:00",
+   "etd": "2027-01-05T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9777838"
+  },
+  {
+   "vessel": "TIRRANNA",
+   "service": "",
+   "terminal": "EB1",
+   "agent": "Norton Lilly International",
+   "eta": "2027-01-06T06:00",
+   "etd": "2027-01-06T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9377523"
+  },
+  {
+   "vessel": "MSC ELIANA",
+   "service": "CLX",
+   "terminal": "T5",
+   "agent": "",
+   "eta": "2027-01-07T11:15",
+   "etd": "2027-01-08T08:15",
+   "port": "Seattle",
+   "imo": "1013171"
+  },
+  {
+   "vessel": "CAPE KORTIA",
+   "service": "CLX",
+   "terminal": "T5",
+   "agent": "",
+   "eta": "2027-01-07T13:00",
+   "etd": "2027-01-08T10:00",
+   "port": "Seattle",
+   "imo": "9727613"
+  },
+  {
+   "vessel": "MSC UNITE VI",
+   "service": "Mustang",
+   "terminal": "T5",
+   "agent": "",
+   "eta": "2027-01-07T19:00",
+   "etd": "2027-01-08T07:00",
+   "port": "Seattle",
+   "imo": "9116589"
+  },
+  {
+   "vessel": "OOCL NEW YORK",
+   "service": "PNW1",
+   "terminal": "T18",
+   "agent": "",
+   "eta": "2027-01-07T22:57",
+   "etd": "2027-01-09T07:57",
+   "port": "Seattle",
+   "imo": "9198109"
+  },
+  {
+   "vessel": "SUVA CHIEF",
+   "service": "EB Service 2",
+   "terminal": "T18",
+   "agent": "",
+   "eta": "2027-01-08T02:18",
+   "etd": "2027-01-09T03:18",
+   "port": "Seattle",
+   "imo": "9861897"
+  },
+  {
+   "vessel": "SM QINGDAO",
+   "service": "",
+   "terminal": "T18",
+   "agent": "",
+   "eta": "2027-01-08T04:37",
+   "etd": "2027-01-09T07:37",
+   "port": "Seattle",
+   "imo": "9395939"
+  },
+  {
+   "vessel": "ANL WARRNAMBOOL",
+   "service": "Oceania",
+   "terminal": "T18",
+   "agent": "",
+   "eta": "2027-01-09T02:00",
+   "etd": "2027-01-10T14:00",
+   "port": "Seattle",
+   "imo": "9440772"
   }
  ]
 }

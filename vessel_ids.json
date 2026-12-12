@@ -7,6 +7,10 @@
   "checked": "2026-10-19",
   "imo": "9978602"
  },
+ "ANL WARRNAMBOOL": {
+  "checked": "2026-12-12",
+  "imo": "9440772"
+ },
  "AQUAMARINE ACE": {
   "checked": "2026-11-21",
   "imo": "9397987"
@@ -46,6 +50,10 @@
  "CANVASBACK": {
   "checked": "2026-10-19",
   "imo": "1033535"
+ },
+ "CAPE KORTIA": {
+  "checked": "2026-12-12",
+  "imo": "9727613"
  },
  "CAPE SAN JUAN": {
   "checked": "2026-11-05",
@@ -111,6 +119,10 @@
   "checked": "2026-11-07",
   "imo": "9299654"
  },
+ "CMA CGM SILVERSTONE": {
+  "checked": "2026-12-12",
+  "imo": "9953793"
+ },
  "CORNEILLE": {
   "checked": "2026-10-19",
   "imo": "9409170"
@@ -142,6 +154,10 @@
  "DISCOVERY TRADER": {
   "checked": "2026-12-05",
   "imo": "1131662"
+ },
+ "DUGONG ACE": {
+  "checked": "2026-12-12",
+  "imo": "9777838"
  },
  "ENGIADINA": {
   "checked": "2026-10-19",
@@ -323,6 +339,10 @@
   "checked": "2026-10-19",
   "imo": "9515474"
  },
+ "ISTRA ACE": {
+  "checked": "2026-12-12",
+  "imo": "9318503"
+ },
  "JOSCO NINGZHOU": {
   "checked": "2026-10-26",
   "imo": "1068853"
@@ -338,6 +358,10 @@
  "KM VANCOUVER": {
   "checked": "2026-11-07",
   "imo": "9767560"
+ },
+ "LAKE QARAOUN LAKE QARAOUN": {
+  "checked": "2026-12-12",
+  "imo": null
  },
  "LAKE TAZAWA": {
   "checked": "2026-11-21",
@@ -503,6 +527,10 @@
   "checked": "2026-10-17",
   "imo": "9745665"
  },
+ "MSC ELIANA": {
+  "checked": "2026-12-12",
+  "imo": "1013171"
+ },
  "MSC ELISABETTA": {
   "checked": "2026-10-24",
   "imo": "9954747"
@@ -558,6 +586,10 @@
  "MSC SOLA": {
   "checked": "2026-10-16",
   "imo": "9401104"
+ },
+ "MSC UNITE VI": {
+  "checked": "2026-12-12",
+  "imo": "9116589"
  },
  "MSC YUKTA X": {
   "checked": "2026-10-16",
@@ -771,6 +803,10 @@
   "checked": "2026-11-07",
   "imo": "9321720"
  },
+ "THALATTA DUGONG ACE": {
+  "checked": "2026-12-12",
+  "imo": null
+ },
  "THEBEN": {
   "checked": "2026-10-24",
   "imo": "9722302"
@@ -782,6 +818,10 @@
  "THEMISA": {
   "checked": "2026-10-19",
   "imo": "9722314"
+ },
+ "TIRRANNA": {
+  "checked": "2026-12-12",
+  "imo": "9377523"
  },
  "TONGALA": {
   "checked": "2026-10-19",
