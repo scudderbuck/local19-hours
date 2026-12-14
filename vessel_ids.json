@@ -28,7 +28,7 @@
   "imo": "9332925"
  },
  "ARISTEIA": {
-  "checked": "2026-10-26",
+  "checked": "2026-12-14",
   "imo": null
  },
  "BARGE CENTERLINE": {
@@ -242,6 +242,10 @@
  "EXPRESS ROME": {
   "checked": "2026-10-16",
   "imo": "9484936"
+ },
+ "FEDERAL IBIS": {
+  "checked": "2026-12-14",
+  "imo": "1139729"
  },
  "FRANKFURT EXPRESS": {
   "checked": "2026-10-19",
@@ -706,6 +710,10 @@
  "PRABHU MIHIKA": {
   "checked": "2026-11-21",
   "imo": null
+ },
+ "PVT LYRA": {
+  "checked": "2026-12-14",
+  "imo": "9640102"
  },
  "R.J. PFEIFFER": {
   "checked": "2026-12-14",
