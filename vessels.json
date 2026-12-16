@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-15T23:45:03-08:00",
+ "updated": "2026-12-16T10:45:04-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -147,17 +147,6 @@
    "imo": "8419142"
   },
   {
-   "vessel": "GLOVIS NOBLE",
-   "service": "",
-   "terminal": "EB1",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-16T03:30",
-   "etd": "2026-12-16T16:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "1044352"
-  },
-  {
    "vessel": "MIDNIGHT SUN",
    "service": "",
    "terminal": "TOTE",
@@ -181,10 +170,10 @@
   {
    "vessel": "GLOVIS NOBLE",
    "service": "",
-   "terminal": "T7",
+   "terminal": "EB1",
    "agent": "Norton Lilly International",
-   "eta": "2026-12-16T17:00",
-   "etd": "2026-12-17T04:00",
+   "eta": "2026-12-16T18:30",
+   "etd": "2026-12-17T03:00",
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "1044352"
@@ -202,7 +191,7 @@
   },
   {
    "vessel": "MSC PISA",
-   "service": "Chinook",
+   "service": "Ad Hoc",
    "terminal": "T5",
    "agent": "Norton Lilly International",
    "eta": "2026-12-17T00:01",
@@ -231,6 +220,17 @@
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9303170"
+  },
+  {
+   "vessel": "GLOVIS NOBLE",
+   "service": "",
+   "terminal": "T7",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-17T05:00",
+   "etd": "2026-12-17T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "1044352"
   },
   {
    "vessel": "COSCO JEDDAH",
@@ -274,7 +274,7 @@
   },
   {
    "vessel": "ONE MANHATTAN",
-   "service": "FP2",
+   "service": "Ad Hoc",
    "terminal": "Husky",
    "agent": "Norton Lilly International",
    "eta": "2026-12-17T15:00",
@@ -989,26 +989,14 @@
    "imo": "1031214"
   },
   {
-   "vessel": "DUGONG ACE",
+   "vessel": "DUGONG ACE TIRRANNA",
    "service": "",
    "terminal": "EB1",
    "agent": "Norton Lilly International",
    "eta": "2027-01-04T19:00",
    "etd": "2027-01-05T18:00",
    "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9777838"
-  },
-  {
-   "vessel": "TIRRANNA",
-   "service": "",
-   "terminal": "EB1",
-   "agent": "Norton Lilly International",
-   "eta": "2027-01-06T06:00",
-   "etd": "2027-01-06T18:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9377523"
+   "vessel_type": "Car Carrier Car Carrier"
   },
   {
    "vessel": "MSC MARIA MARILYN X",
