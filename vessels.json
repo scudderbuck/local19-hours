@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-17T09:45:04-08:00",
+ "updated": "2026-12-17T13:45:03-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -96,16 +96,6 @@
    "imo": "9450442"
   },
   {
-   "vessel": "YM PLUM",
-   "service": "PN1",
-   "terminal": "WUT",
-   "agent": "INCHCAPE",
-   "eta": "2026-12-15T06:00",
-   "etd": "2026-12-17T04:00",
-   "port": "Tacoma",
-   "imo": "9198264"
-  },
-  {
    "vessel": "EVER STEADY",
    "service": "TPN",
    "terminal": "PCT",
@@ -169,17 +159,6 @@
    "imo": "9978999"
   },
   {
-   "vessel": "SWIFT ACE",
-   "service": "",
-   "terminal": "Blair",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-17T04:00",
-   "etd": "2026-12-17T16:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9338838"
-  },
-  {
    "vessel": "GRAND DUKE",
    "service": "",
    "terminal": "EB1",
@@ -232,6 +211,16 @@
    "imo": "9770763"
   },
   {
+   "vessel": "YM WEALTH",
+   "service": "PN3",
+   "terminal": "WUT",
+   "agent": "INCHCAPE",
+   "eta": "2026-12-17T14:00",
+   "etd": "2026-12-19T18:00",
+   "port": "Tacoma",
+   "imo": "9278088"
+  },
+  {
    "vessel": "CYPRESS",
    "service": "CPNW",
    "terminal": "T18",
@@ -250,16 +239,6 @@
    "etd": "2026-12-21T18:00",
    "port": "Tacoma",
    "imo": "9689615"
-  },
-  {
-   "vessel": "YM WEALTH",
-   "service": "PN3",
-   "terminal": "WUT",
-   "agent": "INCHCAPE",
-   "eta": "2026-12-17T15:00",
-   "etd": "2026-12-19T18:00",
-   "port": "Tacoma",
-   "imo": "9278088"
   },
   {
    "vessel": "MORNING LAURA",
@@ -313,17 +292,6 @@
    "etd": "2026-12-19T03:00",
    "port": "Tacoma",
    "imo": "9268538"
-  },
-  {
-   "vessel": "NORTH STAR",
-   "service": "",
-   "terminal": "TOTE",
-   "agent": "Tote Maritime Alaska Inc",
-   "eta": "2026-12-18T15:00",
-   "etd": "2026-12-19T01:00",
-   "port": "Tacoma",
-   "vessel_type": "Multipurpose",
-   "imo": "9978676"
   },
   {
    "vessel": "OOCL SEATTLE",
@@ -387,16 +355,6 @@
    "etd": "2026-12-21T04:00",
    "port": "Seattle",
    "imo": "9401051"
-  },
-  {
-   "vessel": "ONE MAJESTY",
-   "service": "PN1",
-   "terminal": "WUT",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-20T15:00",
-   "etd": "2026-12-22T18:00",
-   "port": "Tacoma",
-   "imo": "9424912"
   },
   {
    "vessel": "MORNING CREST",
@@ -534,6 +492,16 @@
    "imo": "9361809"
   },
   {
+   "vessel": "GREEN OCEAN",
+   "service": "Ad Hoc",
+   "terminal": "T7",
+   "agent": "INCHCAPE",
+   "eta": "2026-12-23T06:00",
+   "etd": "2026-12-24T16:00",
+   "port": "Tacoma",
+   "imo": "9301665"
+  },
+  {
    "vessel": "MATSON ANCHORAGE",
    "service": "Matson - AK",
    "terminal": "WST",
@@ -553,16 +521,6 @@
    "port": "Tacoma",
    "vessel_type": "Multipurpose",
    "imo": "7307110"
-  },
-  {
-   "vessel": "GREEN OCEAN",
-   "service": "Ad Hoc",
-   "terminal": "EB1",
-   "agent": "INCHCAPE",
-   "eta": "2026-12-24T06:00",
-   "etd": "2026-12-24T16:00",
-   "port": "Tacoma",
-   "imo": "9301665"
   },
   {
    "vessel": "YM THRONE",
@@ -658,14 +616,14 @@
    "imo": "9312585"
   },
   {
-   "vessel": "ONE MODERN",
+   "vessel": "ONE MAJESTY",
    "service": "PN1",
    "terminal": "WUT",
    "agent": "Norton Lilly International",
    "eta": "2026-12-26T06:00",
-   "etd": "2026-12-28T04:00",
+   "etd": "2026-12-27T18:00",
    "port": "Tacoma",
-   "imo": "9475636"
+   "imo": "9424912"
   },
   {
    "vessel": "NORTH STAR",
@@ -771,6 +729,16 @@
    "imo": "9450430"
   },
   {
+   "vessel": "ONE MODERN",
+   "service": "PN1",
+   "terminal": "WUT",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-28T18:00",
+   "etd": "2026-12-30T16:00",
+   "port": "Tacoma",
+   "imo": "9475636"
+  },
+  {
    "vessel": "CRYSTAL ACE",
    "service": "",
    "terminal": "Blair",
@@ -831,6 +799,16 @@
    "etd": "2027-01-02T05:00",
    "port": "Tacoma",
    "imo": "9300441"
+  },
+  {
+   "vessel": "MATSON KODIAK",
+   "service": "Matson - AK",
+   "terminal": "WST",
+   "agent": "",
+   "eta": "2026-12-30T07:00",
+   "etd": "2026-12-30T19:00",
+   "port": "Tacoma",
+   "imo": "8419166"
   },
   {
    "vessel": "COSCO VENICE",
