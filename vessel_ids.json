@@ -368,7 +368,7 @@
   "imo": "9767560"
  },
  "LAKE QARAOUN LAKE QARAOUN": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-19",
   "imo": null
  },
  "LAKE TAZAWA": {
@@ -820,7 +820,7 @@
   "imo": "9321720"
  },
  "THALATTA DUGONG ACE": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-19",
   "imo": null
  },
  "THEBEN": {
@@ -934,5 +934,9 @@
  "YM WELLHEAD": {
   "checked": "2026-11-28",
   "imo": "9684665"
+ },
+ "YM WORLD": {
+  "checked": "2026-12-19",
+  "imo": "9684653"
  }
 }
