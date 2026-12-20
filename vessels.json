@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-19T20:45:03-08:00",
+ "updated": "2026-12-20T03:45:07-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -77,6 +77,16 @@
    "imo": "9951977"
   },
   {
+   "vessel": "YM WEALTH",
+   "service": "PN3",
+   "terminal": "WUT",
+   "agent": "INCHCAPE",
+   "eta": "2026-12-17T14:00",
+   "etd": "2026-12-19T18:00",
+   "port": "Tacoma",
+   "imo": "9278088"
+  },
+  {
    "vessel": "ONE MANHATTAN",
    "service": "Ad Hoc",
    "terminal": "Husky",
@@ -87,10 +97,21 @@
    "imo": "9689615"
   },
   {
+   "vessel": "JUPITER SPIRIT",
+   "service": "",
+   "terminal": "Blair",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-17T18:00",
+   "etd": "2026-12-19T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9509401"
+  },
+  {
    "vessel": "OOCL SEATTLE",
    "service": "PNW1",
    "terminal": "T18",
-   "agent": "Inchcape",
+   "agent": "INCHCAPE",
    "eta": "2026-12-19T15:00",
    "etd": "2026-12-20T18:00",
    "port": "Seattle",
@@ -299,7 +320,7 @@
    "vessel": "GREEN OCEAN",
    "service": "Ad Hoc",
    "terminal": "T7",
-   "agent": "Inchcape",
+   "agent": "INCHCAPE",
    "eta": "2026-12-23T06:00",
    "etd": "2026-12-24T16:00",
    "port": "Tacoma",
@@ -538,7 +559,7 @@
    "vessel": "LYRA LEADER",
    "service": "",
    "terminal": "Blair",
-   "agent": "Inchcape",
+   "agent": "INCHCAPE",
    "eta": "2026-12-29T06:00",
    "etd": "2026-12-29T18:00",
    "port": "Tacoma",
@@ -1052,26 +1073,6 @@
    "etd": "2027-01-18T14:30",
    "port": "Tacoma",
    "imo": "9415727"
-  },
-  {
-   "vessel": "MSC BOSTON",
-   "service": "CLX",
-   "terminal": "T5",
-   "agent": "",
-   "eta": "2027-01-16T01:30",
-   "etd": "2027-01-16T22:30",
-   "port": "Seattle",
-   "imo": "9979010"
-  },
-  {
-   "vessel": "SM PORTLAND",
-   "service": "",
-   "terminal": "T18",
-   "agent": "",
-   "eta": "2027-01-16T19:00",
-   "etd": "2027-01-17T22:00",
-   "port": "Seattle",
-   "imo": "9409027"
   }
  ]
 }
