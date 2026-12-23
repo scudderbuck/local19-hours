@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-23T01:45:04-08:00",
+ "updated": "2026-12-23T10:45:07-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -57,7 +57,7 @@
  "vessels": [
   {
    "vessel": "ONE MANHATTAN",
-   "service": "FP2",
+   "service": "Ad Hoc",
    "terminal": "Husky",
    "agent": "Norton Lilly International",
    "eta": "2026-12-17T15:00",
@@ -85,16 +85,6 @@
    "port": "Aberdeen",
    "eta_time": false,
    "imo": "9169328"
-  },
-  {
-   "vessel": "EVER MILD",
-   "service": "",
-   "terminal": "PCT",
-   "agent": "BEN LINE",
-   "eta": "2026-12-21T04:55",
-   "etd": "2026-12-22T16:00",
-   "port": "Tacoma",
-   "imo": "9935284"
   },
   {
    "vessel": "MSC PISA",
@@ -148,16 +138,6 @@
    "imo": "9330707"
   },
   {
-   "vessel": "MATSON TACOMA",
-   "service": "Ad Hoc",
-   "terminal": "WST",
-   "agent": "Matson",
-   "eta": "2026-12-23T02:30",
-   "etd": "2026-12-23T22:00",
-   "port": "Tacoma",
-   "imo": "8419154"
-  },
-  {
    "vessel": "MATE",
    "service": "Oceania",
    "terminal": "T18",
@@ -166,6 +146,16 @@
    "etd": "2026-12-24T04:00",
    "port": "Seattle",
    "imo": "9644990"
+  },
+  {
+   "vessel": "EVER MEED",
+   "service": "",
+   "terminal": "PCT",
+   "agent": "",
+   "eta": "2026-12-23T15:00",
+   "etd": "2026-12-25T15:00",
+   "port": "Tacoma",
+   "imo": "9935258"
   },
   {
    "vessel": "MIDNIGHT SUN",
@@ -192,10 +182,21 @@
    "vessel": "GREEN OCEAN RJ PFEIFFER",
    "service": "Ad Hoc Ad Hoc",
    "terminal": "T7",
-   "agent": "INCHCAPE",
+   "agent": "Inchcape",
    "eta": "2026-12-24T07:00",
    "etd": "2026-12-24T18:00",
    "port": "Tacoma"
+  },
+  {
+   "vessel": "LAKE TAZAWA",
+   "service": "",
+   "terminal": "EB1",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-24T12:30",
+   "etd": "2026-12-26T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9953810"
   },
   {
    "vessel": "Belfast",
@@ -239,27 +240,6 @@
    "etd": "2026-12-30T04:00",
    "port": "Tacoma",
    "imo": "9792694"
-  },
-  {
-   "vessel": "EVER MEED",
-   "service": "",
-   "terminal": "PCT",
-   "agent": "BEN LINE",
-   "eta": "2026-12-26T04:00",
-   "etd": "2026-12-27T17:00",
-   "port": "Tacoma",
-   "imo": "9935258"
-  },
-  {
-   "vessel": "LAKE TAZAWA",
-   "service": "",
-   "terminal": "EB1",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-26T05:00",
-   "etd": "2026-12-27T18:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9953810"
   },
   {
    "vessel": "EVER ELITE",
@@ -352,16 +332,6 @@
    "imo": "9868431"
   },
   {
-   "vessel": "EVER SMILE",
-   "service": "TPN",
-   "terminal": "PCT",
-   "agent": "",
-   "eta": "2026-12-28T00:00",
-   "etd": "2026-12-29T00:00",
-   "port": "Tacoma",
-   "imo": "9300415"
-  },
-  {
    "vessel": "MORNING CREST",
    "service": "",
    "terminal": "EB1",
@@ -371,6 +341,16 @@
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9252204"
+  },
+  {
+   "vessel": "EVER SMILE",
+   "service": "TPN",
+   "terminal": "PCT",
+   "agent": "BEN LINE",
+   "eta": "2026-12-28T05:00",
+   "etd": "2026-12-30T05:00",
+   "port": "Tacoma",
+   "imo": "9300415"
   },
   {
    "vessel": "SANTA RITA",
@@ -417,7 +397,7 @@
    "vessel": "LYRA LEADER",
    "service": "",
    "terminal": "Blair",
-   "agent": "INCHCAPE",
+   "agent": "Inchcape",
    "eta": "2026-12-29T06:00",
    "etd": "2026-12-29T18:00",
    "port": "Tacoma",
@@ -1006,6 +986,26 @@
    "etd": "2027-01-16T16:00",
    "port": "Seattle",
    "imo": "9199268"
+  },
+  {
+   "vessel": "ONE SPRINTER",
+   "service": "FP2",
+   "terminal": "Husky",
+   "agent": "",
+   "eta": "2027-01-15T08:00",
+   "etd": "2027-01-19T03:00",
+   "port": "Tacoma",
+   "imo": "9975650"
+  },
+  {
+   "vessel": "ONE MAESTRO",
+   "service": "PN1",
+   "terminal": "WUT",
+   "agent": "",
+   "eta": "2027-01-15T08:30",
+   "etd": "2027-01-18T14:30",
+   "port": "Tacoma",
+   "imo": "9415727"
   }
  ]
 }
