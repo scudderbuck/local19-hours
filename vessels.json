@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-24T16:45:05-08:00",
+ "updated": "2026-12-25T01:45:06-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -9,7 +9,7 @@
    "credit": "Port of Grays Harbor vessel schedule",
    "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTpAomeTT0eQnICFNJZD2-7wMPnOBeK_3wGTR_Uf2FOr7UibmUqkliQyL2A9QuzSC_VvbBS7rVo3dpD/pub?output=csv",
    "parsed": 11,
-   "current": 7,
+   "current": 6,
    "latest": "2027-01-11"
   },
   "Olympia": {
@@ -55,17 +55,6 @@
   }
  },
  "vessels": [
-  {
-   "vessel": "Grand Pace",
-   "service": "",
-   "terminal": "T4",
-   "agent": "",
-   "eta": "2026-12-21T00:00",
-   "etd": null,
-   "port": "Aberdeen",
-   "eta_time": false,
-   "imo": "9169328"
-  },
   {
    "vessel": "Federal Ibis",
    "service": "",
