@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-26T08:45:05-08:00",
+ "updated": "2026-12-26T13:45:04-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -64,16 +64,6 @@
    "etd": "2026-12-26T18:00",
    "port": "Tacoma",
    "imo": "9424912"
-  },
-  {
-   "vessel": "MSC CARMELITA",
-   "service": "Ad Hoc",
-   "terminal": "T5",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-24T06:00",
-   "etd": "2026-12-27T18:00",
-   "port": "Seattle",
-   "imo": "9946879"
   },
   {
    "vessel": "LAKE TAZAWA",
@@ -160,14 +150,14 @@
    "imo": "9312585"
   },
   {
-   "vessel": "MANULANI",
-   "service": "",
-   "terminal": "WST",
-   "agent": "",
-   "eta": "2026-12-26T10:00",
-   "etd": "2026-12-26T18:00",
-   "port": "Tacoma",
-   "imo": "9273674"
+   "vessel": "MSC CARMELITA",
+   "service": "Ad Hoc",
+   "terminal": "T5",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-26T16:00",
+   "etd": "2026-12-28T05:00",
+   "port": "Seattle",
+   "imo": "9946879"
   },
   {
    "vessel": "MSC FIRENZE",
@@ -220,6 +210,16 @@
    "imo": "9300415"
   },
   {
+   "vessel": "ONE MODERN",
+   "service": "PN1",
+   "terminal": "WUT",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-28T05:00",
+   "etd": "2026-12-30T04:00",
+   "port": "Tacoma",
+   "imo": "9475636"
+  },
+  {
    "vessel": "SM MUMBAI",
    "service": "",
    "terminal": "T18",
@@ -240,24 +240,15 @@
    "imo": "9309942"
   },
   {
-   "vessel": "BUDAPEST EXPRESS",
-   "service": "WC4/TP5",
-   "terminal": "Husky",
+   "vessel": "MORNING CLAIRE",
+   "service": "",
+   "terminal": "T7",
    "agent": "Norton Lilly International",
-   "eta": "2026-12-28T15:00",
-   "etd": "2026-12-31T18:00",
+   "eta": "2026-12-28T06:00",
+   "etd": "2026-12-29T18:00",
    "port": "Tacoma",
-   "imo": "9450430"
-  },
-  {
-   "vessel": "ONE MODERN",
-   "service": "PN1",
-   "terminal": "WUT",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-28T18:00",
-   "etd": "2026-12-30T16:00",
-   "port": "Tacoma",
-   "imo": "9475636"
+   "vessel_type": "Car Carrier",
+   "imo": "9620683"
   },
   {
    "vessel": "MORNING CLAIRE",
@@ -291,6 +282,16 @@
    "imo": "9484405"
   },
   {
+   "vessel": "BUDAPEST EXPRESS",
+   "service": "WC4/TP5",
+   "terminal": "Husky",
+   "agent": "Norton Lilly International",
+   "eta": "2026-12-29T18:00",
+   "etd": "2027-01-02T10:30",
+   "port": "Tacoma",
+   "imo": "9450430"
+  },
+  {
    "vessel": "EVER MACH",
    "service": "",
    "terminal": "PCT",
@@ -321,17 +322,6 @@
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9731640"
-  },
-  {
-   "vessel": "MORNING CLAIRE",
-   "service": "",
-   "terminal": "T7",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-30T06:00",
-   "etd": "2026-12-30T18:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9620683"
   },
   {
    "vessel": "OOCL OAKLAND",
@@ -1094,6 +1084,16 @@
    "etd": "2027-01-24T20:01",
    "port": "Seattle",
    "imo": "9348699"
+  },
+  {
+   "vessel": "MANULANI",
+   "service": "",
+   "terminal": "WST",
+   "agent": "",
+   "eta": "2027-01-23T10:00",
+   "etd": "2027-01-23T18:00",
+   "port": "Tacoma",
+   "imo": "9273674"
   }
  ]
 }
