@@ -607,6 +607,15 @@ body.gopen{overflow:hidden}
 #v-travel table.tvt td{padding:6px 2px;border-bottom:1px solid var(--bd);vertical-align:middle}
 #v-travel table.tvt td:last-child{text-align:right;white-space:nowrap}
 #v-travel table.tvt input{width:6.5em;text-align:right;margin:0}
+.tvday{display:flex;gap:8px;margin-top:10px}
+.tvday.hide,.tvts.hide,.tvoff.hide{display:none}
+.tvday button{flex:1;min-height:46px;border-radius:10px;font-weight:700}
+.tvday button[aria-pressed="true"]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tvts{margin-top:12px;border:1px solid var(--bd);border-radius:10px;padding:8px 10px}
+.tvts h4{margin:0 0 4px}
+.tvoff{font-weight:700;margin-top:6px}
+.tvsubrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.tvsubrow input{width:6.5em;text-align:right;margin:0}
 #v-travel .tvmw{display:flex;align-items:center;gap:10px;margin-top:10px;min-height:48px;font-weight:700}
 #v-travel .tvmw input{width:26px;height:26px;margin:0;flex:0 0 auto}
 #v-travel .tvacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -679,6 +688,7 @@ body.gopen{overflow:hidden}
 <div class="mut" style="margin-top:4px" id="rhint">Auto-filled from contract; edit to override.</div>
 <div class="row"><div><label for="trv">Travel <span class="mut">(hours)</span></label><input type="number" id="trv" step="0.25" min="0" inputmode="decimal" placeholder="optional"></div>
 <div><label for="mi">Miles</label><input type="number" id="mi" step="0.1" min="0" inputmode="decimal" placeholder="optional"></div></div>
+<label for="sub">Subsistence <span class="mut">($, not wages)</span></label><input type="number" id="sub" step="0.01" min="0" inputmode="decimal" placeholder="optional">
 <div class="mut" style="margin-top:4px" id="tmhint" aria-live="polite">Travel is paid at half the basic straight-time rate. Mileage is a reimbursement, separate from wages.</div>
 <label for="note">Notes</label><input id="note">
 </div>
@@ -695,19 +705,23 @@ body.gopen{overflow:hidden}
 <div class="card" id="tvCalc"><div id="tvRoute" style="font-weight:800;font-size:1.1rem">Pick the port you worked today.</div>
 <div id="tvBody" class="hide">
 <table class="tvt">
-<tr><td><label for="tvOW" style="margin:0">One-way miles</label><div class="mut tvest" id="tvMiNote"></div></td><td><input type="number" id="tvOW" step="0.1" min="0" inputmode="decimal"></td></tr>
+<tr><td><label for="tvOW" style="margin:0">One-way miles</label><div class="mut tvest" id="tvMiNote"></div><div class="tvoff hide" id="tvOff"></div></td><td><input type="number" id="tvOW" step="0.1" min="0" inputmode="decimal"></td></tr>
 <tr><td><label for="tvRT" style="margin:0">Round-trip miles</label><div class="mut">2 × one-way</div></td><td><input type="number" id="tvRT" step="0.1" min="0" inputmode="decimal"></td></tr>
 <tr><td><label for="tvH" style="margin:0">Travel hours</label><div class="mut">Supp. IV 5.11, nearest ¼ hr</div></td><td><input type="number" id="tvH" step="0.25" min="0" inputmode="decimal"></td></tr>
 <tr><td>Travel pay <span class="mut" id="tvRate"></span></td><td id="tvPay"></td></tr>
 <tr id="tvMiRow"><td>Mileage reimbursement <span class="mut" id="tvMR"></span><div class="mut">Not wages</div></td><td id="tvMiPay"></td></tr>
 </table>
+<div class="tvsubrow" id="tvSubRow"><div><label for="tvSub" style="margin:0">Subsistence <span class="mut">($, not wages)</span></label><div class="mut" id="tvSubNote"></div></div><input type="number" id="tvSub" step="0.01" min="0" inputmode="decimal" placeholder="optional"></div>
+<div class="tvday hide" id="tvDayW" role="group" aria-label="First day or additional day"><button type="button" data-day="first" aria-pressed="true">First day</button><button type="button" data-day="add" aria-pressed="false">Additional day</button></div>
 <label class="tvmw" for="tvMileOn"><input type="checkbox" id="tvMileOn" checked> Include mileage</label>
+<label class="tvmw" for="tvSubOn"><input type="checkbox" id="tvSubOn"> Include subsistence</label>
+<div class="tvts hide" id="tvTS"><h4>Time Sheet Entries</h4><table class="tvt" id="tvTSb"></table><div class="mut" id="tvSeason" style="margin-top:4px"></div></div>
 <div class="mut" id="tvMileNote">Turn off when mileage isn't paid for this trip. Only travel hours go on the shift.</div>
 <div class="mut" id="tvSame" style="margin-top:6px"></div>
 <div class="tvacts"><button type="button" class="p" id="tvAdd">➕ Add to shift</button><button type="button" id="tvSetLast">Set as last port worked</button></div>
 <div class="mut" id="tvMsg" role="status" aria-live="polite" style="margin-top:6px"></div>
 </div></div>
-<div class="card"><p class="mut" style="margin:0">Miles between ports are <b>estimates</b> until the hall's travel numbers are added. Tap a miles box to correct it; your number is saved for that pair of ports. Travel time is paid at one-half the basic straight-time rate (Supp. IV 5.11). Mileage uses round-trip miles × your mileage rate and is a reimbursement, separate from wages.</p></div>
+<div class="card"><p class="mut" style="margin:0">Routes on the official Washington Area inter-port travel schedule (effective Oct 1, 2026) load that schedule's round-trip miles, travel time, transportation allowance and subsistence. Other miles between ports are <b>estimates</b>. Tap a miles box to correct it; your number is saved for that pair of ports. Travel time is paid at one-half the basic straight-time rate (Supp. IV 5.11). Mileage uses round-trip miles × your mileage rate and is a reimbursement, separate from wages.</p><p class="mut" id="tvLate" style="margin:6px 0 0"><b>Travel pay, mileage and subsistence are paid 1 payroll week late</b>, like PGP, CWOG and holiday pay. Subsistence is not wages.</p></div>
 </section>
 <section id="v-week" class="hide"></section>
 <section id="v-hist" class="hide"></section>
@@ -874,7 +888,7 @@ body.gopen{overflow:hidden}
    Before any version's migration code below touches storage, every app key (all localStorage keys starting "l19") is copied in memory;
    on a version change that copy is saved to a separate IndexedDB database ("l19safety", last 6 kept) so Backup > "Restore previous data" can bring it back.
    Nothing here ever deletes or renames an app key. */
-var L19_BOOT_VER="v154",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
+var L19_BOOT_VER="v156",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
 function l19Keys(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("l19")===0&&k!==L19_VER_KEY)o[k]=localStorage.getItem(k);}}catch(e){}return o;}
 var l19Boot={prev:null,snap:null,err:null};
 try{if(typeof localStorage!=="undefined"){l19Boot.prev=localStorage.getItem(L19_VER_KEY);if(l19Boot.prev!==L19_BOOT_VER){var s0=l19Keys();if(Object.keys(s0).length)l19Boot.snap=s0;else{try{localStorage.setItem(L19_VER_KEY,L19_BOOT_VER);}catch(e){}}}}}catch(e){}
@@ -1195,6 +1209,13 @@ const PAY_CHECK_DAYS=7,PAY_LATE_WEEKS=1,CWOG_STALE="2027-07-03";
 function wkxCwog(e){return !!e&&isCwog(e)&&isWknd(e.date);}
 function wkxPgp(m){return !!m&&isWknd(m.date);}
 function payCheckLate(ds){return addDays(weekStart(ds),6+PAY_CHECK_DAYS*(1+PAY_LATE_WEEKS));}
+/* v155: travel pay and mileage reimbursement for a payroll week are paid 1 payroll week late, like PGP, CWOG and holiday pay (payCheckLate).
+   Travel pay is still earnings and mileage is still a reimbursement; only the check timing moves. */
+function travelWeek(all,ws){const l=weekEntries(all||[],ws).filter(e=>e&&!wkxCwog(e));let tp=0,mp=0,th=0,mi=0,n=0,sb=0;
+ for(const e of l){const a=travelPay(e),b=mileagePay(e);if(a!=null)tp+=a;if(b!=null)mp+=b;th+=num(e.travel);mi+=num(e.miles);sb+=Math.max(0,num(e.subsistence));if(num(e.travel)>0||num(e.miles)>0||num(e.subsistence)>0)n++;}
+ return{ws,n,travel:rd2(th),miles:rd2(mi),travelPay:rd2(tp),milePay:rd2(mp),subsistence:rd2(sb),check:payCheckLate(ws),has:n>0};}
+function regCheck(ws){return addDays(ws,6+PAY_CHECK_DAYS);}
+function travelBits(x,noPay){return [x.travel>0?"Travel "+r2(x.travel)+"h"+(!noPay&&x.travelPay?" · "+money(x.travelPay):""):"",x.miles>0?r2(x.miles)+" mi"+(!noPay&&x.milePay?" · "+money(x.milePay)+" mileage reimbursement (not wages)":""):"",x.subsistence>0?"Subsistence"+(!noPay?" "+money(x.subsistence):"")+" (not wages)":""].filter(Boolean).join(" · ");}
 function chkLabel(ds){const d=parseDate(ds);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getDate();}
 function cwogDays(all,a,b,wk){return (all||[]).filter(e=>e&&isCwog(e)&&typeof e.date==="string"&&(wk||!isWknd(e.date))&&(!a||e.date>=a)&&(!b||e.date<=b)).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0);}
 function cwogSummary(all,a,b,today){const l=cwogDays(all,a,b),by={};let tot=0;
@@ -1206,19 +1227,19 @@ function pgpChecks(all,pgp,today){pgp=(pgp||[]).filter(m=>!wkxPgp(m));const ws={
 /* v126: PGP TRACKER numbers (reuses PGP_EST / earnOf / prevQuarter; nothing new is stored). Calendar quarters. */
 function curQuarter(ds){const d=parseDate(ds),q=Math.floor(d.getMonth()/3);return{a:fmtDate(new Date(d.getFullYear(),q*3,1)),b:fmtDate(new Date(d.getFullYear(),q*3+3,0))};}
 function pgpTrack(all,today,pgp){pgp=(pgp||[]).filter(m=>!wkxPgp(m));const inR=(l,a,b)=>(l||[]).filter(e=>e&&typeof e.date==="string"&&e.date>=a&&e.date<=b),est=pgpEstimate(all,today),cq=curQuarter(today),ye=today.slice(0,4),
- lq=inR(all,est.q.a,est.q.b),cl=inR(all,cq.a,today<cq.b?today:cq.b),yl=inR(all,ye+"-01-01",today);
+ lq=inR(all,est.q.a,est.q.b),cl=inR(all,cq.a,today<cq.b?today:cq.b),pyY=payrollYear(today),yl=inR(all,pyY.start,today);/* v155: Year to date = PMA payroll year */
  return{last:{q:est.q,earn:est.qEarn,hours:rd2(summarize(lq).hours),weeks:est.weeks,pgpDays:inR(pgp,est.q.a,est.q.b).length},
   est:{ok:est.ok,pct:PGP_EST.pct,weeks:PGP_EST.weeks,minWeeks:PGP_EST.minWeeks,quarter:est.ok?Math.round(est.qEarn*PGP_EST.pct*100)/100:0,perWeek:est.ok?est.per:0},
-  cur:{q:cq,earn:earnOf(cl),hours:rd2(summarize(cl).hours),pgpDays:inR(pgp,cq.a,cq.b).length},ytd:{year:ye,earn:earnOf(yl),hours:rd2(summarize(yl).hours)}};}
+  cur:{q:cq,earn:earnOf(cl),hours:rd2(summarize(cl).hours),pgpDays:inR(pgp,cq.a,cq.b).length},ytd:{year:pyY.y,start:pyY.start,end:pyY.end,earn:earnOf(yl),hours:rd2(summarize(yl).hours)}};}
 function qLabel(q){const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],a=parseDate(q.a),b=parseDate(q.b);return M[a.getMonth()]+"–"+M[b.getMonth()]+" "+b.getFullYear();}
-/* v116: QUALIFYING HOURS. PMA payroll year = Saturday-Friday payroll weeks; ends on the last Friday before Dec 25 (matches the published Dec 24, 2022 - Dec 22, 2023 year; rule inferred: verify).
+/* v116: QUALIFYING HOURS. PMA payroll year = Saturday-Friday payroll weeks; v155: ends on the last Friday on or before Dec 25 (was: the last Friday before Dec 25). Matches the published Dec 24, 2022 - Dec 22, 2023 year; rule inferred: verify).
    Qualifying hours = "all hours for which pay is received, except vacation hours, paid holiday hours and Pay Guarantee Plan hours" (PCLCD 7.21), so each shift counts its PAID hours (v138 holiday pay of 8h/10h basic ST is not a logged shift and is not added here)
    (guarantee hours included) and CWOG counts its 10 paid hours (verify); travel time is not counted (verify). PGP days are never counted.
    Pension (ILWU-PMA Pension Plan SPD): 800 h = qualifying year (partial credit = hours/1,300); 1,300 h = full year. Pension hours ALSO include PGP, vacation, holiday and 3rd-shift credits.
    Vacation (PCLCD 7.111, under 60, average port hours 1,300+): 800 h = 1-week basic, 1,300 h = 2-week basic (other ports/age 60+ need fewer: verify).
    Extra weeks (7.121-7.124), years = past years with at least a 1-week basic vacation: +1 at 8 yrs (needs the 2-week basic), +1 at 17, +1 at 23, +1 at 25 (needs a 1-week basic). */
 const QUAL={partial:800,full:1300},QY_KEY="l19.qualYears",VAC_EXTRA=[[8,2],[17,1],[23,1],[25,1]];
-function pyEnd(y){const d=new Date(y,11,24);while(d.getDay()!==5)d.setDate(d.getDate()-1);return fmtDate(d);}
+function pyEnd(y){const d=new Date(y,11,25);/* v155: last Friday on or before Dec 25 */while(d.getDay()!==5)d.setDate(d.getDate()-1);return fmtDate(d);}
 function payrollYear(ds){let y=+ds.slice(0,4);if(ds>pyEnd(y))y++;return{y,start:addDays(pyEnd(y-1),1),end:pyEnd(y)};}
 function qualHours(e){return !e||wkxCwog(e)?0:isCwog(e)?num(e.hours):paidHours(e);}
 function vacBasic(h){return h>=QUAL.full?2:h>=QUAL.partial?1:0;}
@@ -1456,8 +1477,8 @@ function entryPay(e){if(wkxCwog(e))return 0;const r=e.rate==null||e.rate===""?nu
  const o=e.otRate==null||e.otRate===""?r*OT_RATIO(e.shift):num(e.otRate);if(isWknd(e))return Math.round(paidHours(e)*wkndRate(e,r,o)*100)/100;if(holAuto(e))return Math.round(paidHours(e)*o*100)/100;const ot=effOT(e),reg=Math.max(0,paidHours(e)-ot);
  return Math.round((reg*r+ot*o)*100)/100;}
 /* hours = total paid hours incl. OT; OT is the portion of hours that is overtime */
-function summarize(list){list=list.filter(e=>!wkxCwog(e));const t={hours:0,ot:0,pay:0,anyPay:false,travel:0,miles:0,travelPay:0,milePay:0,byPier:{},byJob:{},count:list.length};
- for(const e of list){t.hours+=num(e.hours);t.ot+=effOT(e);t.travel+=num(e.travel);t.miles+=num(e.miles);
+function summarize(list){list=list.filter(e=>!wkxCwog(e));const t={hours:0,ot:0,pay:0,anyPay:false,travel:0,miles:0,travelPay:0,milePay:0,subsistence:0,byPier:{},byJob:{},count:list.length};
+ for(const e of list){t.hours+=num(e.hours);t.ot+=effOT(e);t.travel+=num(e.travel);t.miles+=num(e.miles);t.subsistence=Math.round((t.subsistence+Math.max(0,num(e.subsistence)))*100)/100;
   {const tp=travelPay(e),mp=mileagePay(e);if(tp!=null)t.travelPay=Math.round((t.travelPay+tp)*100)/100;if(mp!=null)t.milePay=Math.round((t.milePay+mp)*100)/100;}
   const p=entryPay(e);if(p!=null){t.pay+=p;t.anyPay=true;}
   const bp=t.byPier[e.pier||"?"]=t.byPier[e.pier||"?"]||{hours:0,ot:0,pay:0,anyPay:false};
@@ -1521,7 +1542,7 @@ function weekText(all,ws,opts){const nopay=!!(opts&&opts.noPay);const list=weekE
  for(const e of list){const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][parseDate(e.date).getDay()];
   let s=wd+" "+e.date.slice(5)+" "+e.shift+": "+r2(num(e.hours))+"h";if(effOT(e))s+=" (OT "+r2(effOT(e))+")";if(e.nl)s+=" [Night list ×1.3]";if(isCwog(e))s+=" [CWOG: 10-hr guarantee, no work supplied; "+cwogSplit(e)+"]";else if(isWknd(e))s+=" [Weekend: all hours OT"+(e.shift==="3rd"?"; 3rd shift at 1.8x":"")+"]";else if(holAuto(e))s+=" [Holiday: "+e.hol+", all hours OT]";else if(isHol(e))s+=" [Holiday: "+holLabel(e.date)+"]";if(isStopWork(e.date,curLocal())&&swNight(e.shift))s+=" [Stop work meeting night]";
   s+=" – "+[e.pier,e.employer,e.vessel,jobLabel(e.job)].filter(Boolean).join(", ");
-  if(num(e.travel)>0||num(e.miles)>0)s+=" ["+[num(e.travel)>0?"travel "+r2(num(e.travel))+"h":"",num(e.miles)>0?r2(num(e.miles))+" mi":""].filter(Boolean).join(", ")+"]";
+  if(num(e.travel)>0||num(e.miles)>0||num(e.subsistence)>0)s+=" ["+[num(e.travel)>0?"travel "+r2(num(e.travel))+"h":"",num(e.miles)>0?r2(num(e.miles))+" mi":"",num(e.subsistence)>0?"subsistence "+money(num(e.subsistence))+" (not wages)":""].filter(Boolean).join(", ")+"]";
   if(upApplies(e.job)&&upLabel(e.upSlot))s+=" ["+upLabel(e.upSlot)+"]";
   const p=nopay?null:entryPay(e);if(p!=null)s+=" – "+money(p);L.push(s);}
  if(list.length){L.push("","Total hours: "+r2(t.hours),"OT hours: "+r2(t.ot));
@@ -1529,12 +1550,13 @@ function weekText(all,ws,opts){const nopay=!!(opts&&opts.noPay);const list=weekE
   if(t.anyPay&&!nopay)L.push("Pay (entered rates, gross est.): "+money(t.pay));
   if(!nopay&&t.travelPay)L.push("Travel pay (½ basic straight time): "+money(t.travelPay));
   if(!nopay&&t.milePay)L.push("Mileage reimbursement (not wages): "+money(t.milePay));
+  if(!nopay&&t.subsistence)L.push("Subsistence (not wages): "+money(t.subsistence));
   L.push("","By pier:");for(const k in t.byPier){const b=t.byPier[k];L.push("  "+k+": "+r2(b.hours)+"h"+(b.ot?" (OT "+r2(b.ot)+")":"")+(b.anyPay&&!nopay?" "+money(b.pay):""));}
   L.push("By job:");for(const k in t.byJob){const b=t.byJob[k];L.push("  "+k+": "+r2(b.hours)+"h"+(b.ot?" (OT "+r2(b.ot)+")":"")+(b.anyPay&&!nopay?" "+money(b.pay):""));}}
  if(pgw.length){const fl=opts&&opts.filed!=null?!!opts.filed:!!pgpFiledMap()[ws];L.push("","PGP available, no job ("+pgw.length+"): "+pgw.map(m=>pgpDay(m)+(pgpConflict(m,all)?" (shift logged – check)":"")).join(", "),"PGP paper filed at hall: "+(fl?"yes":"not yet"),PGP_REMIND);}
  return L.join("\n");}
 function csvCell(v){v=v==null?"":String(v);if(/^[=+\-@\t\r]/.test(v)&&isNaN(Number(v)))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
-const CSV_COLS=["date","shift","pier","employer","vessel","job","jobCode","jobName","start","end","hours","ot","rate","otRate","travel","travelRate","travelPay","miles","mileRate","mileagePay","note","upSlot"];
+const CSV_COLS=["date","shift","pier","employer","vessel","job","jobCode","jobName","start","end","hours","ot","rate","otRate","travel","travelRate","travelPay","miles","mileRate","mileagePay","subsistence","note","upSlot"];
 const NOPAY_COLS=["rate","otRate","travelRate","travelPay","mileRate","mileagePay"];
 function toCSV(all,pg){const rows=[CSV_COLS.join(",")];const pr=m=>CSV_COLS.map(c=>csvCell(c==="date"?m.date:c==="shift"?pgpShLabel(m.sh):c==="job"?PGP_JOB:c==="jobName"?"PGP":c==="hours"||c==="ot"?0:c==="note"?[m.note,pgpConflict(m,all)?"shift logged same date/shift – check":""].filter(Boolean).join("; "):"")).join(",");
  const pgs=pgpClean(pg||[]).sort((a,b)=>a.date<b.date?-1:1);let pi=0;for(const e of [...all].sort((a,b)=>a.date<b.date?-1:1)){while(pi<pgs.length&&pgs[pi].date<=e.date)rows.push(pr(pgs[pi++]));
@@ -1547,7 +1569,7 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 /* ===== v30 features: pure logic (tested in node) ===== */
 const rd2=x=>Math.round(x*100)/100;
 /* ===== v35: travel/mileage, report, rates version, year summary, tour (pure, tested in node) ===== */
-const APP_VERSION="v154",CACHE_VERSION="l19hours-v154"; /* v154: calendar shows Day/Night shift for PGP and CWOG availability, in colors distinct from worked shifts, plus a "Must sign in at hall" note. */ /* v153: calendar shows CWOG for clerk locals and PGP for non-clerk locals. */ /* v152: Travel tab (port-to-port travel time + mileage from the last port worked). */ /* keep CACHE_VERSION equal to the cache name in sw.js */
+const APP_VERSION="v156",CACHE_VERSION="l19hours-v156"; /* v156: official WA inter-port travel schedule (eff. Oct 1, 2026) + subsistence. v155: PMA payroll year ends the last Friday on or before Dec 25 (2027 starts Sat Dec 26, 2026); travel pay and mileage are paid 1 payroll week late. */ /* v154: calendar shows Day/Night shift for PGP and CWOG availability, in colors distinct from worked shifts, plus a "Must sign in at hall" note. */ /* v153: calendar shows CWOG for clerk locals and PGP for non-clerk locals. */ /* v152: Travel tab (port-to-port travel time + mileage from the last port worked). */ /* keep CACHE_VERSION equal to the cache name in sw.js */
 /* v151: on-phone safety copies trimmed to the newest 3 (was up to ~80 across kinds); automatic copies at most every 30 min; no separate daily checkpoint; app-start copy only when data changed. */
 /* v150: UT man = Skill 1 pay (same as Sweeper), 8 h default; one-time fill of blank-rate saved UT man shifts. */
 /* v149: Founding Tester pass. Lifetime-free hook for a future paywall. Stored on this phone (l19.foundingTester: tester id + date) and included in backups with other l19.* settings. The app stores only SHA-256 hashes of personal codes, mapped to labels T01–T12. A revoked-list array can turn a code off in a later version. Redeem is single-use across devices via Firestore testerClaims (create-only). */
@@ -1747,7 +1769,7 @@ function yearSummary(all,year){const y=String(year),l=(all||[]).filter(e=>e&&typ
   months.push({month:k,label:MON[m-1],hours:rd2(mt.hours),ot:rd2(mt.ot),days:new Set(ml.map(e=>e.date)).size,shifts:ml.length,pay:payTotal(mt),hasPay:hasPay(mt),miles:rd2(mt.miles),milePay:mt.milePay});}
  const top=o=>Object.keys(o).map(k=>({name:k==="?"?"(none)":k,hours:rd2(o[k].hours),pay:rd2(o[k].pay),anyPay:o[k].anyPay})).sort((a,b)=>b.hours-a.hours||(a.name<b.name?-1:a.name>b.name?1:0)).slice(0,5);
  return {year:y,shifts:l.length,hours:rd2(t.hours),ot:rd2(t.ot),straight:rd2(t.hours-t.ot),days:new Set(l.map(e=>e.date)).size,
-  wages:rd2(t.pay),anyPay:t.anyPay,travelHours:rd2(t.travel),travelPay:t.travelPay,miles:rd2(t.miles),milePay:t.milePay,total:payTotal(t),hasPay:hasPay(t),
+  wages:rd2(t.pay),anyPay:t.anyPay,travelHours:rd2(t.travel),travelPay:t.travelPay,miles:rd2(t.miles),milePay:t.milePay,subsistence:rd2(t.subsistence),total:payTotal(t),hasPay:hasPay(t),
   topJobs:top(t.byJob),topPiers:top(t.byPier),months,
    /* v118: every job (not just top 5), shift-type breakdown, qualifying hours for the PMA payroll year named after this year */
    jobs:Object.keys(t.byJob).map(k=>({name:k==="?"?"(none)":k,hours:rd2(t.byJob[k].hours),pay:rd2(t.byJob[k].pay),anyPay:t.byJob[k].anyPay})).sort((a,b)=>b.hours-a.hours||(a.name<b.name?-1:1)),
@@ -1759,6 +1781,7 @@ function yearText(all,year,opts){const nopay=!!(opts&&opts.noPay),y=yearSummary(
  if(!nopay&&y.hasPay){L.push("Total pay (entered rates, gross est.): "+money(y.total));if(y.anyPay)L.push("  Shift wages: "+money(y.wages));if(y.travelPay)L.push("  Travel pay: "+money(y.travelPay));}
  if(y.travelHours)L.push("Travel hours: "+r2(y.travelHours));
  if(y.miles)L.push("Miles: "+r2(y.miles)+(!nopay&&y.milePay?" – mileage reimbursement (not wages): "+money(y.milePay):""));
+ if(y.subsistence)L.push("Subsistence (not wages): "+money(y.subsistence));
  L.push("","Qualifying hours ("+y.qual.y+" payroll year "+y.qual.start+" to "+y.qual.end+"): "+r2(y.qual.hours)+" – 800 partial year: "+(y.qual.need800?r2(y.qual.need800)+" to go":"reached")+"; 1,300 full year: "+(y.qual.need1300?r2(y.qual.need1300)+" to go":"reached"));
   L.push("","By shift:");y.shifts3.forEach(s=>{if(s.count)L.push("  "+s.label+": "+s.count+" shift"+(s.count===1?"":"s")+", "+r2(s.hours)+"h"+(!nopay&&s.anyPay?" "+money(s.pay):""));});
   L.push("","Jobs:");y.jobs.forEach(j=>L.push("  "+j.name+": "+r2(j.hours)+"h"+(!nopay&&j.anyPay?" "+money(j.pay):"")));
@@ -1770,9 +1793,9 @@ function yearCSV(all,year,opts){const nopay=!!(opts&&opts.noPay),y=yearSummary(a
  R.push(["total","Year "+y.year,y.hours,y.ot,y.days].concat(X(y.hasPay?y.total:"",y.miles,y.milePay)));
  y.months.forEach(m=>R.push(["month",m.month,m.hours,m.ot,m.days].concat(X(m.hasPay?m.pay:"",m.miles,m.milePay))));
  y.jobs.forEach(j=>R.push(["job",j.name,j.hours,"",""]));if(y.cwog.days)R.push(["cwog","CWOG days (estimate)",y.cwog.days*CWOG_HRS,"",y.cwog.days]);y.shifts3.forEach(s=>R.push(["shift",s.label,s.hours,s.ot,s.count]));R.push(["qualifying",y.qual.y+" payroll year "+y.qual.start+" to "+y.qual.end,y.qual.hours,"",""]);y.topPiers.forEach(j=>R.push(["pier",j.name,j.hours,"",""]));
- R.push(["travel","Travel hours",y.travelHours,"",""],["miles","Miles",y.miles,"",""]);
+ R.push(["travel","Travel hours",y.travelHours,"",""],["miles","Miles",y.miles,"",""]);if(y.subsistence)R.push(["subsistence","Subsistence (not wages)",y.subsistence,"",""]);
  let h=R.map(r=>r.map(csvCell).join(",")).join("\r\n");
- if(!nopay){h+="\r\n"+[["section","name","amount"],["pay","Shift wages",y.wages],["pay","Travel pay",y.travelPay],["pay","Total pay (wages + travel)",y.total],["reimbursement","Mileage (not wages)",y.milePay]].map(r=>r.map(csvCell).join(",")).join("\r\n");}
+ if(!nopay){h+="\r\n"+[["section","name","amount"],["pay","Shift wages",y.wages],["pay","Travel pay",y.travelPay],["pay","Total pay (wages + travel)",y.total],["reimbursement","Mileage (not wages)",y.milePay],["subsistence","Subsistence (not wages)",y.subsistence]].map(r=>r.map(csvCell).join(",")).join("\r\n");}
  return h;}
 
 function daysBetween(a,b){return Math.round((parseDate(b)-parseDate(a))/864e5);}
@@ -1829,11 +1852,14 @@ function stubParts(all,ws,pgp,opts){const lw=addDays(ws,-7*PAY_LATE_WEEKS),cur=w
  const ho=holPayOpts(opts),holWeek=holidaysPaidInWeek(ws),holPrev=holidayPaysOnCheck(all,ws,ho);
  const holNext=holWeek.filter(h=>holidayQualifies(all,h,ho)).map(h=>holidayPayItem(h,ho)),holUnqual=holWeek.filter(h=>!holidayQualifies(all,h,ho));
  const holHours=rd2(holPrev.reduce((a,x)=>a+x.hours,0)),holPay=holPrev.length?rd2(holPrev.reduce((a,x)=>a+x.pay,0)):null;
- return{ws,prevWs:lw,work:sum(work),cwogPrev:sum(cwPrev),cwogNext:sum(cwNow),pgpPrevDays:pgPrev,pgpNextDays:pgNow,list:work.concat(cwPrev),holPrev,holNext,holUnqual,holHours,holPay};}
+ const trNow=travelWeek(all,ws),trPrev=travelWeek(all,lw),trWork=rd2(work.reduce((a,e)=>a+(travelPay(e)||0),0));/* v155 */
+ return{trNow,trPrev,trWork,ws,prevWs:lw,work:sum(work),cwogPrev:sum(cwPrev),cwogNext:sum(cwNow),pgpPrevDays:pgPrev,pgpNextDays:pgNow,list:work.concat(cwPrev),holPrev,holNext,holUnqual,holHours,holPay};}
 function stubCompare(all,ws,gh,gp,opts){const noPay=!!(opts&&opts.noPay),parts=stubParts(all,ws,opts&&opts.pgp,opts),t=summarize(parts.list),logH=rd2(parts.work.hours+parts.cwogPrev.hours+parts.holHours),hasH=gh!=null&&gh!==""&&isFinite(parseFloat(gh)),dH=hasH?rd2(num(gh)-logH):0;
  /* v117: logged gross = shift pay + travel pay (what a stub's gross includes; mileage is not wages). Hours are optional (gross-only check). */
  /* v138: plus previous week's holiday pay when qualified. */
- const hasPay=!noPay&&gp!=null&&gp!==""&&isFinite(parseFloat(gp)),baseP=t.anyPay?payTotal(t):null,logP=baseP==null&&parts.holPay==null?null:rd2((baseP||0)+(parts.holPay||0)),dP=hasPay&&logP!=null?rd2(num(gp)-logP):null;
+ /* v155: this check's gross = this week's shift wages (travel pay moved to next check) + last week's CWOG + last week's holiday pay + last week's travel pay. Mileage is a reimbursement, not gross wages. */
+ const trPrevP=parts.trPrev&&parts.trPrev.travelPay>0?parts.trPrev.travelPay:0;
+ const hasPay=!noPay&&gp!=null&&gp!==""&&isFinite(parseFloat(gp)),baseP=t.anyPay||trPrevP?rd2(t.pay+trPrevP):null,logP=baseP==null&&parts.holPay==null?null:rd2((baseP||0)+(parts.holPay||0)),dP=hasPay&&logP!=null?rd2(num(gp)-logP):null;
  const hOk=Math.abs(dH)<0.01,pOk=dP!=null&&Math.abs(dP)<=0.5;
  const hm=!hasH?"":hOk?"hours agree ("+r2(logH)+")":dH<0?"stub is short "+r2(-dH)+" hrs":"stub shows "+r2(dH)+" more hrs than your log";
  let pm="";if(hasPay){pm=logP==null?"no pay estimate in your log to compare":pOk?"pay agrees (within $0.50)":dP<0?"stub is short "+money(-dP):"stub is "+money(dP)+" over your log";}
@@ -1843,10 +1869,13 @@ function stubCompare(all,ws,gh,gp,opts){const noPay=!!(opts&&opts.noPay),parts=s
  return {logHours:logH,logPay:logP,dHours:dH,dPay:dP,status,hint,parts,msg:head+[hm,pm].filter(Boolean).join("; ")+"."};}
 /* v136: plain breakdown of what the log counts for this check (no estimated PGP money) */
 function stubPartsText(p,noPay){const md=d=>d.slice(5),m=x=>noPay||x==null?"":" · "+money(x),L=[];
- L.push("Work "+md(p.ws)+"–"+md(addDays(p.ws,6))+": "+r2(p.work.hours)+" paid hrs"+m(p.work.pay));
+ const trNowP=p.trWork||0,wWages=p.work.pay==null?null:rd2(p.work.pay-trNowP);/* v155: work line = shift wages only */
+ L.push("Work "+md(p.ws)+"–"+md(addDays(p.ws,6))+": "+r2(p.work.hours)+" paid hrs"+m(wWages));
+ if(p.trPrev&&p.trPrev.has)L.push("+ Travel from week of "+md(p.prevWs)+" (paid 1 payroll wk late)"+(p.trPrev.travelPay?" · travel pay"+(noPay?"":" "+money(p.trPrev.travelPay)):"")+(p.trPrev.milePay?" · mileage "+(noPay?r2(p.trPrev.miles)+" mi":money(p.trPrev.milePay)+" reimbursement, not wages"):"")+(p.trPrev.subsistence?" · Subsistence"+(noPay?"":" "+money(p.trPrev.subsistence))+" (not wages)":""));
  if(p.cwogPrev.n)L.push("+ CWOG from week of "+md(p.prevWs)+": "+r2(p.cwogPrev.hours)+" hrs"+m(p.cwogPrev.pay));
  if(p.holPrev&&p.holPrev.length)p.holPrev.forEach(x=>L.push(holidayPayLine(x,noPay)));
- const no=[];if(p.cwogNext.n)no.push("this week's CWOG ("+r2(p.cwogNext.hours)+" hrs, next check)");
+ const no=[];if(p.trNow&&p.trNow.has)no.push("this week's travel"+(p.trNow.travelPay&&!noPay?" pay "+money(p.trNow.travelPay):"")+(p.trNow.milePay&&!noPay?" + mileage "+money(p.trNow.milePay):"")+(p.trNow.subsistence&&!noPay?" + Subsistence "+money(p.trNow.subsistence)+" (not wages)":"")+" (next check "+chkLabel(p.trNow.check)+", 1 payroll wk late)");
+ if(p.cwogNext.n)no.push("this week's CWOG ("+r2(p.cwogNext.hours)+" hrs, next check)");
  if(p.holNext&&p.holNext.length)no.push("this week's holiday pay ("+p.holNext.map(x=>x.name+" "+r2(x.hours)+" hrs, next check").join("; ")+")");
  if(p.pgpPrevDays)no.push("PGP for week of "+md(p.prevWs)+" ("+p.pgpPrevDays+" day"+(p.pgpPrevDays===1?"":"s")+" – amount is only an estimate; if your stub includes it, expect it to show as over)");
  if(p.pgpNextDays)no.push("this week's PGP (next check)");
@@ -2846,7 +2875,7 @@ function tmHint(){const th=num($("trv").value),mi=num($("mi").value),p=[];
  $("tmhint").textContent=p.length?p.join(" · "):"Travel is paid at half the basic straight-time rate. Mileage is a reimbursement, separate from wages.";}
 $("trv").oninput=$("mi").oninput=tmHint;$("tier").addEventListener("change",tmHint);$("shift").addEventListener("change",otHint);$("date").addEventListener("change",applyDefaults);$("date").addEventListener("change",()=>{pgpUI();cwogWkUI();});$("date").addEventListener("input",()=>{pgpUI();cwogWkUI();});$("date").addEventListener("change",otHint);$("date").addEventListener("input",otHint);
 ["hrs","shift","job","jobC","st","en"].forEach(i=>$(i).addEventListener("input",guarHint));["shift","job"].forEach(i=>$(i).addEventListener("change",guarHint));
-function resetForm(){tvPendPort="";tvFilled=null;if(typeof tvBanner==="function")tvBanner();$("f").reset();editId=null;setToday();$("ot").value="";otHint();tmHint();$("pierC").classList.add("hide");$("jobC").classList.add("hide");setUp("");upShow();setX(false);
+function resetForm(){tvPendPort="";tvFilled=null;window.tvOfficialFill=false;if(typeof tvBanner==="function")tvBanner();$("f").reset();editId=null;setToday();$("ot").value="";otHint();tmHint();$("pierC").classList.add("hide");$("jobC").classList.add("hide");setUp("");upShow();setX(false);
  $("ftitle").textContent="Add shift";$("save").textContent="Save shift";$("cancel").classList.add("hide");
  {const dp=LS(DPIER,""),dj=LS(DJOB,"");if(dp&&PIERS.includes(dp))$("pier").value=dp;if(dj&&[...$("job").options].some(o=>o.value===dj))$("job").value=dj;upShow();}
  $("tier").value=curTier();
@@ -2861,10 +2890,11 @@ $("f").onsubmit=ev=>{ev.preventDefault();
  const cw=isCwog(job),otManual=cw?false:$("ot").value.trim()!=="";const ot=cw?0:otManual?num($("ot").value):autoOT(hours,$("shift").value,$("date").value);if(ot>hours){alert("OT hours can't exceed total hours.");return;}
  const e={id:editId||uid(),date:$("date").value,pier,employer:$("emp").value.trim(),vessel:$("ves").value.trim(),job,shift:$("shift").value,upSlot:upApplies(job)?upSlot:"",
   start:$("st").value,end:$("en").value,hours,ot,otManual,rate:$("rate").value,otRate:$("otrate").value,travel:$("trv").value,miles:$("mi").value,note:$("note").value.trim()};
+ {const sv=$("sub")?$("sub").value:"";if(num(sv)>0)e.subsistence=String(Math.round(num(sv)*100)/100);}
  {const po=tvPendPort||(editId?((entries.find(x=>x.id===editId)||{}).port||""):"");if(po)e.port=tvNorm(po);else delete e.port;} /* v152 */
  {const hl=holLabel(e.date);if(hl)e.hol=hl;}if(nlApplies({local:curLocal(),on:nightListOn(),shift:e.shift,job:e.job,date:e.date}))e.nl=1;
  {const old=editId?entries.find(x=>x.id===editId):null;
-  if(num(e.travel)>0)e.travelRate=old&&hasV(old.travelRate)?old.travelRate:r4(travelRateFor($("tier").value,e.date));
+  if(num(e.travel)>0)e.travelRate=old&&hasV(old.travelRate)?old.travelRate:(window.tvOfficialFill?TV_OFF_TT:r4(travelRateFor($("tier").value,e.date)));
   if(num(e.miles)>0)e.mileRate=old&&hasV(old.mileRate)?old.mileRate:r4(CFG.mileRate);}
  const i=entries.findIndex(x=>x.id===e.id);if(i>=0)entries[i]=e;else entries.push(e);
  save();if(e.port)tvLastSet(e.port);tvPendPort="";localStorage.setItem(lastKey,JSON.stringify({rate:e.rate,otRate:e.otRate}));
@@ -2876,8 +2906,8 @@ function editEntry(id,from){tvPendPort="";tvFilled=null;if(typeof tvBanner==="fu
  if(known||!e.job){$("job").value=e.job||"";$("jobC").classList.add("hide");}else{$("job").value="__c";$("jobC").value=e.job;$("jobC").classList.remove("hide");}
  setUp(e.upSlot);upShow();setUp(upApplies(e.job)?e.upSlot:"");cwogUI(false);
  $("emp").value=e.employer||"";$("ves").value=e.vessel||"";$("shift").value=e.shift;$("st").value=e.start||"";$("en").value=e.end||"";
- rateDirty=true;$("hrs").value=e.hours;$("ot").value=(e.otManual!=null?e.otManual:num(e.ot)>0)?e.ot:"";$("rate").value=e.rate||"";$("otrate").value=e.otRate||"";$("trv").value=e.travel||"";$("mi").value=e.miles||"";$("note").value=e.note||"";
- tmHint();setX(!!(e.travel||e.miles||e.note||e.employer||e.vessel||e.start||e.end||(e.otManual!=null?e.otManual:num(e.ot)>0)));otHint();
+ rateDirty=true;$("hrs").value=e.hours;$("ot").value=(e.otManual!=null?e.otManual:num(e.ot)>0)?e.ot:"";$("rate").value=e.rate||"";$("otrate").value=e.otRate||"";$("trv").value=e.travel||"";$("mi").value=e.miles||"";if($("sub"))$("sub").value=e.subsistence||"";$("note").value=e.note||"";
+ tmHint();setX(!!(e.travel||e.miles||e.subsistence||e.note||e.employer||e.vessel||e.start||e.end||(e.otManual!=null?e.otManual:num(e.ot)>0)));otHint();
  $("ftitle").textContent="Edit shift";$("save").textContent="Update shift";$("cancel").classList.remove("hide");pageTop();}
 function pgpWeekHtml(ws){if(!pgpOn(curLocal()))return "";const w=pgpWeek(pgpList(),ws),fl=!!pgpFiledMap()[ws];
  const pe=pgpEstimate(entries,ws);
@@ -2887,8 +2917,8 @@ function renderWeek(){const list=weekEntries(entries,wk),t=summarize(list),we=ad
  const grp=o=>Object.keys(o).map(k=>`<tr><td>${esc(k)}</td><td>${r2(o[k].hours)}h${o[k].ot?` (OT ${r2(o[k].ot)})`:""}${o[k].anyPay?" "+money(o[k].pay):""}</td></tr>`).join("");
 $("v-week").innerHTML=`<div class="card nav"><button id="pw" aria-label="Previous week">◀</button><div class="t">${wk.slice(5)} → ${we.slice(5)}<div class="mut">Sat–Fri · ${wk.slice(0,4)}</div></div><button id="nw" aria-label="Next week">▶</button></div>
  <div class="stats"><div class="stat pri"><b>${r2(t.hours)}</b><span>Hours</span></div><div class="stat"><b>${r2(t.ot)}</b><span>OT</span></div><div class="stat"><b>${hasPay(t)?money(payTotal(t)).replace(/\.00$/,""):"–"}</b><span>Pay est.</span></div></div>${payChkHtml(wk)}
- ${list.length?`<div class="card">${t.travel||t.miles?`<div class="mut" style="margin-bottom:8px">${[t.travel?"Travel "+r2(t.travel)+"h"+(!hidePay&&t.travelPay?" · "+money(t.travelPay):""):"",t.miles?r2(t.miles)+" mi"+(!hidePay&&t.milePay?" · "+money(t.milePay)+" reimbursement (not wages)":""):""].filter(Boolean).join(" · ")}</div>`:""}<h4 style="margin-top:0">By pier</h4><table>${grp(t.byPier)}</table><h4>By job</h4><table>${grp(t.byJob)}</table></div>`:'<div class="card mut">No shifts this week.</div>'}
- ${pgpWeekHtml(wk)}${weekHolHtml(wk)}${weekHolPayHtml(wk)}${weekSwHtml(wk)}<div class="row" style="margin-bottom:12px">${weekShareOn(curLocal())?'<button class="p" id="sh">Share week</button>':""}<button id="tw">This week</button></div><button type="button" id="wcal" class="dcal" style="margin:0 0 12px">📅 Calendar with logged jobs</button>
+ ${list.length?`<div class="card">${t.travel||t.miles||t.subsistence?`<div class="mut" style="margin-bottom:8px">${[t.travel?"Travel "+r2(t.travel)+"h"+(!hidePay&&t.travelPay?" · "+money(t.travelPay):""):"",t.miles?r2(t.miles)+" mi"+(!hidePay&&t.milePay?" · "+money(t.milePay)+" reimbursement (not wages)":""):"",t.subsistence?"Subsistence"+(!hidePay?" "+money(t.subsistence):"")+" (not wages)":""].filter(Boolean).join(" · ")}</div>`:""}<h4 style="margin-top:0">By pier</h4><table>${grp(t.byPier)}</table><h4>By job</h4><table>${grp(t.byJob)}</table></div>`:'<div class="card mut">No shifts this week.</div>'}
+ ${weekTravelHtml(wk)}${pgpWeekHtml(wk)}${weekHolHtml(wk)}${weekHolPayHtml(wk)}${weekSwHtml(wk)}<div class="row" style="margin-bottom:12px">${weekShareOn(curLocal())?'<button class="p" id="sh">Share week</button>':""}<button id="tw">This week</button></div><button type="button" id="wcal" class="dcal" style="margin:0 0 12px">📅 Calendar with logged jobs</button>
  ${list.length?`<div class="card">${list.map(e=>`<div class="ent"><div><b>${e.date.slice(5)} · ${esc(e.shift)}</b> · ${r2(num(e.hours))}h${effOT(e)?` (OT ${r2(effOT(e))})`:""}${guarNote(e)?` <span class="badge">${guarNote(e)}</span>`:""}${e.nl?` <span class="badge nlg">Night list ×1.3</span>`:""}${isCwog(e)?` <span class="badge cwg">CWOG</span> <span class="cwsp">${esc(cwogSplit(e))}</span>`:isWknd(e)?` <span class="badge">Wknd OT</span>`:""}${isHol(e)?` <span class="badge hol">${esc(holShort(e.date))}${holAuto(e)?" · OT":""}</span>`:""}${isStopWork(e.date,curLocal())&&swNight(e.shift)?` <span class="badge sw">Stop work night</span>`:""}<div class="mut">${esc([e.pier,jobLabel(e.job)].filter(Boolean).join(" · "))}${upApplies(e.job)&&upLabel(e.upSlot)?`<span class="badge">${e.upSlot==="first"?"1st up AM":"2nd up PM"}</span>`:""}</div></div>
  <div class="acts"><button data-e="${e.id}" aria-label="Edit">✎</button><button class="d" data-x="${e.id}" aria-label="Delete">🗑</button></div></div>`).join("")}</div>`:""}`;
  $("v-week").insertAdjacentHTML("beforeend",upHolHtml(todayS()));
@@ -2938,6 +2968,11 @@ function weekHolHtml(ws){const we=addDays(ws,6),l=[];for(let i=0;i<7;i++){const 
  if(!l.length)return"";const notes=l.filter(h=>h.paid).map(h=>{const q=holidayQualifies(entries,h),id=holAvailId(h);
   return `<div class="holq"><div>${esc(holNiceName(h))}: ${q?"Holiday pay: next week's check":"not qualified yet: work or be available 2 days, or check 1,300+ hrs"}</div><div class="chk"><input type="checkbox" class="holAvail" data-hol="${esc(id)}" id="hav-${esc(id)}"${holAvailStored(h)?" checked":""}><label for="hav-${esc(id)}">I was available 2+ days this week</label></div></div>`;}).join("");
  return `<div class="card holb" id="wkHol"><b>🎉 Contract holiday${l.length>1?"s":""} this week</b><ul class="holl">${l.map(holItem).join("")}</ul><div>Shifts saved on a holiday (or its observed Monday) pay all hours at the OT rate.</div>${notes}</div>`;}
+/* v155: Week tab travel timing */
+function weekTravelHtml(ws){const now=travelWeek(entries,ws),prev=travelWeek(entries,addDays(ws,-7*PAY_LATE_WEEKS));if(!now.has&&!prev.has)return "";const L=[];
+ if(prev.has)L.push('<div id="wkTrvPrev"><b>+ Travel from week of '+prev.ws.slice(5)+' on this week\'s check</b> ('+esc(chkLabel(regCheck(ws)))+'): '+esc(travelBits(prev,hidePay))+'</div>');
+ if(now.has)L.push('<div id="wkTrvLate"'+(prev.has?' style="margin-top:6px"':'')+'><b>This week\'s travel</b>: '+esc(travelBits(now,hidePay))+'<div class="mut">Paid 1 payroll week late · expected check '+esc(chkLabel(now.check))+'</div></div>');
+ return '<div class="card" id="wkTrv">'+L.join("")+'</div>';}
 function weekHolPayHtml(ws){const prev=holidayPaysOnCheck(entries,ws);if(!prev.length)return"";
  return `<div class="card holb" id="wkHolPay">${prev.map(x=>`<div>${esc(holidayPayLine(x,hidePay))}</div>`).join("")}</div>`;}
 function upHolHtml(today){const l=upcomingHolidays(today,4),sw=nextStopWork(today,curLocal(),2);return `<div class="card" id="upHol"><h3 style="margin-top:0">Upcoming contract holidays</h3>${l.length?`<ul class="holl">${l.map(holItem).join("")}</ul>`:`<p class="mut">No holidays left in the 2022-2028 contract.</p>`}${sw.length?`<div class="swb" id="upSw"><b>◆ ${SW_LABEL}</b> (Local 19, second Thursday): ${sw.map(d=>esc(shDate(d))).join(", ")}. No 2nd/3rd shift work; day shift unaffected.</div>`:""}<p class="mut" style="margin:6px 0 0">Holidays on a Saturday or Sunday are observed on Monday (Sec. 5.21), and that Monday is the payroll week used for holiday pay. Work on a holiday is overtime (Sec. 2.1). Paid holiday pay is 8 hours at the basic stevedore straight-time rate, or 10 hours at the basic clerk rate if your local is a clerks local (Local 52 and other clerk locals). It is added to next week's paycheck check if you logged work on 2 different days in the holiday's payroll week (CWOG-only days don't count), if you mark “I was available 2+ days this week” on the holiday week, or if you turn on “I had 1,300+ qualifying hours last year” in Backup. You do not have to work the holiday itself. That holiday pay is not counted toward vacation hours.</p></div>`;}
@@ -2946,11 +2981,13 @@ function monthHolHtml(m){const y=m.slice(0,4),l=holidaysInYear(y).filter(h=>h.da
 function pgpRow(m){return `<div class="he pgqh"><div><div class="l1"><span><span class="badge pgqg">PGP</span> Available, no job</span></div><div class="l2">${pgpShLabel(m.sh)} · 0h · ${wkxPgp(m)?"Weekend: not paid":"not a paid shift"}${m.note?" · "+esc(m.note):""}${pgpConflict(m,entries)?` <span class="badge sw">⚠ shift logged – check</span>`:""}</div></div><button type="button" class="d" data-pgx="${esc(m.id)}" aria-label="Delete PGP day ${esc(pgpDay(m))}">🗑</button></div>`;}
 function entRow(e){if(e._pgp)return pgpRow(e._pgp);const p=hidePay||wkxCwog(e)?null:entryPay(e),up=upApplies(e.job)&&upLabel(e.upSlot)?`<span class="badge">${e.upSlot==="first"?"1st up AM":"2nd up PM"}</span>`:"";
  return `<button type="button" class="he" data-h="${esc(e.id)}"><div class="l1"><span>${esc(jobLabel(e.job)||"(no job)")}</span><span>${r2(num(e.hours))}h${p!=null?" · "+money(p):""}</span></div><div class="l2">${e.nl?`<span class="badge nlg">Night list ×1.3</span> `:""}${wkxCwog(e)?`<span class="badge sw">Weekend: not paid</span> `:""}${isCwog(e)?`<span class="badge cwg">CWOG</span> <span class="cwsp">${esc(cwogSplit(e))}</span>${e.pier?" · ":""}`:""}${esc([e.pier,isCwog(e)?"":e.shift+" shift"].filter(Boolean).join(" · "))}${up}${effOT(e)?` · OT ${r2(effOT(e))}`:""}${guarNote(e)?` · ${guarNote(e)}`:""}${isHol(e)?` <span class="badge hol">${esc(holShort(e.date))}${holAuto(e)?" · OT":""}</span>`:""}</div>${trvLine(e)}</button>`;}
-function trvLine(e){const th=num(e.travel),mi=num(e.miles);if(!(th>0||mi>0))return "";const tp=travelPay(e),mp=mileagePay(e);
- return `<div class="l2">${[th>0?"Travel "+r2(th)+"h"+(!hidePay&&tp!=null?" · "+money(tp):""):"",mi>0?r2(mi)+" mi"+(!hidePay&&mp!=null?" · "+money(mp)+" reimb.":""):""].filter(Boolean).join(" · ")}</div>`;}
-function entPayLines(e){const w=entryPay(e),tp=travelPay(e),mp=mileagePay(e),th=num(e.travel),mi=num(e.miles);if(w==null&&!(th>0)&&!(mi>0))return "";
+function trvLine(e){const th=num(e.travel),mi=num(e.miles),sb=num(e.subsistence);if(!(th>0||mi>0||sb>0))return "";const tp=travelPay(e),mp=mileagePay(e);
+ return `<div class="l2">${[th>0?"Travel "+r2(th)+"h"+(!hidePay&&tp!=null?" · "+money(tp):""):"",mi>0?r2(mi)+" mi"+(!hidePay&&mp!=null?" · "+money(mp)+" reimb.":""):"",sb>0?"Subsistence"+(!hidePay?" "+money(sb):"")+" (not wages)":"","paid 1 payroll wk late · check "+chkLabel(payCheckLate(e.date))].filter(Boolean).join(" · ")}</div>`;}
+function entPayLines(e){const w=entryPay(e),tp=travelPay(e),mp=mileagePay(e),th=num(e.travel),mi=num(e.miles),sb=num(e.subsistence);if(w==null&&!(th>0)&&!(mi>0)&&!(sb>0))return "";
  const L=[];if(!hidePay&&w!=null)L.push(["Shift wages",money(w)]);if(isWknd(e)&&w!=null)L.push([wkndNote(e.shift),""]);if(th>0)L.push(["Travel "+r2(th)+"h"+(hidePay?"":" × "+money(travelRateOf(e))),hidePay||tp==null?"":money(tp)]);
  if(mi>0)L.push(["Mileage "+r2(mi)+" mi (reimbursement)",hidePay||mp==null?"":money(mp)]);
+ if(sb>0)L.push(["Subsistence (not wages)",hidePay?"":money(sb)]);
+ if(th>0||mi>0||sb>0)L.push(["Paid 1 payroll week late · expected check "+chkLabel(payCheckLate(e.date)),""]);/* v155 */
  return `<table class="mut" style="font-size:.9375rem">${L.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>`;}
 function openEntry(id){const e=entries.find(x=>x.id===id);if(!e)return;const o=document.createElement("div");o.className="sheet";
  o.innerHTML=`<div><h3>${esc(shDate(e.date))} · ${esc(jobLabel(e.job)||"Shift")}</h3><div class="mut">${r2(num(e.hours))}h · ${esc(e.shift)} · ${esc(e.pier||"")}</div>${entPayLines(e)}<button class="p" data-m="e">Edit</button><button data-m="cb">↩ Call back (fill a new shift)</button><button data-m="r">↻ Repeat on another date…</button><button class="d" data-m="d">Delete</button><button data-m="x">Cancel</button></div>`;
@@ -3628,7 +3665,7 @@ document.addEventListener("click",ev=>{if(ev.target&&ev.target.closest&&ev.targe
 function renderStub(box){const stubs=stubsGet(),cur=stubs.find(s=>s.week===wk)||{},we=addDays(wk,6);
  const row=s=>{const c=stubCompare(entries,s.week,s.hours,s.pay,{noPay:hidePay,pgp:stubPgp()});return `<div class="ent"><div><b>${s.week.slice(5)} → ${addDays(s.week,6).slice(5)}</b> · stub ${r2(num(s.hours))}h${!hidePay&&s.pay!==""&&s.pay!=null?" · "+money(num(s.pay)):""}<div class="mut">${esc(c.msg)}${c.hint?" "+esc(c.hint):""}</div></div><div class="acts"><button data-sx="${esc(s.week)}" class="d" aria-label="Delete stub check ${esc(s.week)}">🗑</button></div></div>`;};
  const past=[...stubs].sort((a,b)=>a.week<b.week?1:-1);
- box.innerHTML=`<div class="card"><h3>Pay stub check</h3><p class="mut" style="margin:0 0 4px">Week ${wk.slice(5)} → ${we.slice(5)} (Sat–Fri, the week shown above). Enter the totals printed on your stub. Compared with paid hours (shift minimums included) plus last week's CWOG and last week's holiday pay, which are paid on this check.</p>
+ box.innerHTML=`<div class="card"><h3>Pay stub check</h3><p class="mut" style="margin:0 0 4px">Week ${wk.slice(5)} → ${we.slice(5)} (Sat–Fri, the week shown above). Enter the totals printed on your stub. Compared with paid hours (shift minimums included) plus last week's CWOG, last week's holiday pay and last week's travel pay, which are paid on this check. This week's travel pay is paid on next week's check.</p>
  <label for="sth_h">Gross hours on stub <span class="mut">(optional)</span></label><input type="number" id="sth_h" step="0.01" min="0" inputmode="decimal" value="${cur.hours!=null?esc(cur.hours):""}">
  ${hidePay?'<p class="mut" id="sthn">Hours only mode is on, so pay is not compared.</p>':`<label for="sth_p">Gross pay on stub ($)</label><input type="number" id="sth_p" step="0.01" min="0" inputmode="decimal" value="${cur.pay!=null?esc(cur.pay):""}">`}
  <div class="row" style="margin-top:12px"><button type="button" class="p" id="sthGo">Check and save</button></div>
@@ -3659,7 +3696,7 @@ function qualCard(){const s=qualStats(entries,todayS()),ys=LS(QY_KEY,""),has=ys!
  <div class="ql1" id="qvac">${vac}</div>
  <div class="row qyr" id="qyRow"><button type="button" id="qyBtn">${has?"Change years ("+fmtN(y)+")":"Set qualifying years"}</button></div>
  <div class="row qyr hide" id="qyEd"><input type="number" id="qyIn" min="0" max="60" step="1" inputmode="numeric" aria-label="Qualifying years so far" value="${has?esc(ys):""}"><button type="button" class="p" id="qySave">Save</button></div>
- <details class="qdet"><summary>How it's counted</summary><p class="mut">Logged shifts only: paid hours of each shift, guarantee hours included (PCLCD 7.21). CWOG counts 10 hrs (verify). PGP, vacation and holiday pay don't count for vacation; the pension plan also counts PGP, vacation and holiday hours, so your pension total can be higher.</p><p class="mut">Pension: 800 hrs = qualifying year (partial credit), 1,300 = full year. Vacation: 800 = 1 week, 1,300 = 2 weeks (ports averaging 1,300+ hrs, under age 60; verify). Extra weeks: 8 yrs (with 2 weeks) +1, 17 +1, 23 +1, 25 +1 (PCLCD 7.12).</p><p class="mut">Payroll year = PMA Sat–Fri weeks, ending the last Friday before Dec 25 (verify).</p></details></div>`;}
+ <details class="qdet"><summary>How it's counted</summary><p class="mut">Logged shifts only: paid hours of each shift, guarantee hours included (PCLCD 7.21). CWOG counts 10 hrs (verify). PGP, vacation and holiday pay don't count for vacation; the pension plan also counts PGP, vacation and holiday hours, so your pension total can be higher.</p><p class="mut">Pension: 800 hrs = qualifying year (partial credit), 1,300 = full year. Vacation: 800 = 1 week, 1,300 = 2 weeks (ports averaging 1,300+ hrs, under age 60; verify). Extra weeks: 8 yrs (with 2 weeks) +1, 17 +1, 23 +1, 25 +1 (PCLCD 7.12).</p><p class="mut">Payroll year = PMA Sat–Fri weeks, ending the last Friday on or before Dec 25 (verify).</p></details></div>`;}
 function qlFit(){document.querySelectorAll(".ql1").forEach(el=>{el.style.fontSize="";let f=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+1&&f>11&&n++<30){f-=.5;el.style.fontSize=f+"px";}});}
 document.addEventListener("click",ev=>{const id=ev.target&&ev.target.id;if(id==="cwCal"){openCalPop("hist",null);return;}if(id==="qyBtn"){$("qyRow").classList.add("hide");$("qyEd").classList.remove("hide");$("qyIn").focus();}
  if(id==="qySave"){const v=$("qyIn").value.trim();if(v===""){localStorage.removeItem(QY_KEY);}else LSset(QY_KEY,String(Math.max(0,Math.min(60,Math.round(num(v))))));const c=$("qual");if(c){c.outerHTML=qualCard();qlFit();}}});
@@ -3673,7 +3710,7 @@ function pgpCard(){const T=pgpTrack(entries,todayS(),pgpList()),on=pgpOn(curLoca
  <div class="ql1" style="margin-top:10px"><b>This quarter so far</b> <span class="mut">· ${P(T.cur.q)}</span></div>
  <div class="ql1"><span class="big">${m?fmtN(T.cur.hours)+" hrs":money(T.cur.earn)}</span> <span class="mut">${m?"":"· "+fmtN(T.cur.hours)+" hrs"}${on&&T.cur.pgpDays?" · "+T.cur.pgpDays+" PGP day"+(T.cur.pgpDays===1?"":"s"):""}</span></div>
  ${ck.length?`<div class="ql1" style="margin-top:6px"><b>PGP checks</b> <span class="mut">· paid 1 payroll wk late</span></div>`+ck.map(c=>`<div class="ql1">${chkLabel(c.check)}: <b>${c.est==null?"–":money(c.est)}</b> <span class="mut">· wk of ${c.ws.slice(5).replace("-","/")} · ${c.days} day${c.days===1?"":"s"}</span></div>`).join(""):""}
- <div class="ql1" style="margin-top:10px"><b>Year to date</b> <span class="mut">· ${T.ytd.year}</span></div>
+ <div class="ql1" style="margin-top:10px"><b>Year to date</b> <span class="mut">· ${T.ytd.year} payroll year YTD</span></div>
  <div class="ql1"><span class="big">${m?fmtN(T.ytd.hours)+" hrs":money(T.ytd.earn)}</span> <span class="mut">${m?"":"· "+fmtN(T.ytd.hours)+" hrs"}</span></div>
  <div class="ql1 mut" style="margin-top:8px">Estimate: may differ from your check</div></div>`;}
 /* v153: CWOG is a clerk guarantee: calendar CWOG UI only for clerk locals (kind "clerk": 52, 40, 63, 34). Non-clerk locals get the PGP calendar UI instead. */
@@ -5507,7 +5544,7 @@ window.addEventListener("online",()=>{if(!g("v-chat").classList.contains("hide")
 const tvToday=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate());};
 const tvHidePay=()=>{try{return localStorage.getItem("l19.hidepay")==="1";}catch(e){return false;}};
 const tvEl=id=>document.getElementById(id),tvEsc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
-var tvTo="",tvToOther=false,tvFromPick="",tvEdit={},tvInc=true,tvFilled=null;
+var tvTo="",tvToOther=false,tvFromPick="",tvEdit={},tvInc=true,tvFilled=null,tvDay="first",tvSubOn=null,tvSubEdit=null,tvMileTouched=false;
 function tvFromOpts(list,cur){return list.map(p=>'<option'+(p===cur?" selected":"")+'>'+tvEsc(p)+'</option>').join("")+(list.includes(cur)||!cur?"":'<option selected>'+tvEsc(cur)+'</option>');}
 function tvRender(resetFrom){
  const home=tvHomePort(),last=tvLastGet(),ports=tvPorts(home);
@@ -5521,7 +5558,12 @@ function tvRender(resetFrom){
  tvEl("tvOtherW").classList.toggle("hide",!tvToOther);
  tvShow();
 }
-function tvCurrent(){const to=tvToOther?tvNorm(tvEl("tvOther").value):tvTo;return tvCalc(tvEl("tvFrom").value,to,tvMilesGet(),{...tvEdit,includeMiles:tvInc},curTier(),tvToday(),CFG.mileRate);}
+function tvShiftDate(){const d=tvEl("date");const v=d&&d.value;return /^\d{4}-\d{2}-\d{2}$/.test(v||"")?v:tvToday();}
+function tvCurrent(){const to=tvToOther?tvNorm(tvEl("tvOther").value):tvTo;
+ const opt={...tvEdit,day:tvDay,includeSub:tvSubOn==null?undefined:tvSubOn};
+ if(tvSubEdit!=null)opt.subsistence=tvSubEdit;
+ if(tvDay==="add"&&!tvMileTouched)opt.includeMiles=false;else opt.includeMiles=tvInc;
+ return tvCalc(tvEl("tvFrom").value,to,tvMilesGet(),opt,curTier(),tvShiftDate(),CFG.mileRate);}
 function tvShow(){
  const to=tvToOther?tvNorm(tvEl("tvOther").value):tvTo,body=tvEl("tvBody");
  if(!to){tvEl("tvRoute").textContent=tvToOther?"Type the other port's name.":"Pick the port you worked today.";body.classList.add("hide");return;}
@@ -5529,7 +5571,8 @@ function tvShow(){
  tvEl("tvRoute").textContent=c.from+" → "+c.to;
  const set=(id,v)=>{const el=tvEl(id);if(document.activeElement!==el)el.value=v==null?"":String(v);};
  set("tvOW",c.oneWay);set("tvRT",c.rt);set("tvH",c.hours);
- tvEl("tvMiNote").textContent=c.same?"":!c.known&&!c.edited?"No estimate for this pair – enter miles":c.edited?"Your saved miles":"Estimate – tap to edit";
+ tvEl("tvMiNote").textContent=c.same?"":c.official?"Round trip, official":!c.known&&!c.edited?"No estimate for this pair – enter miles":c.edited?"Your saved miles":"Estimate – tap to edit";
+ const offEl=tvEl("tvOff");if(offEl){offEl.classList.toggle("hide",!c.official);offEl.textContent=c.official?TV_OFF_LABEL:"";}
  tvEl("tvRate").textContent="("+r2(c.hours||0)+"h × "+money(c.rate)+", ½ basic)";
  tvEl("tvPay").textContent=tvHidePay()?r2(c.hours||0)+"h":money(c.travelPay);
  tvEl("tvMileOn").checked=c.includeMiles;
@@ -5537,8 +5580,25 @@ function tvShow(){
  tvEl("tvMiPay").textContent=!c.includeMiles?"Off":tvHidePay()?r2(c.rt||0)+" mi":money(c.milePay);
  tvEl("tvMiRow").style.opacity=c.includeMiles?"1":".55";
  tvEl("tvSame").textContent=c.same?"Same port as From: no new travel (0h, $0).":"";
+ const subEl=tvEl("tvSub");if(subEl&&document.activeElement!==subEl)subEl.value=c.subAmt>0||tvSubEdit!=null?String(c.subAmt||""):"";
+ const subOn=tvEl("tvSubOn");if(subOn)subOn.checked=!!c.includeSub;
+ const sn=tvEl("tvSubNote");if(sn)sn.textContent=c.official?(c.overnight?"$360 overnight (lodging + meals)":"$45 per day"):"Optional, not wages";
+ const dayW=tvEl("tvDayW");if(dayW){dayW.classList.toggle("hide",!c.overnight);dayW.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.day===(c.additional?"add":"first")?"true":"false"));}
+ const ts=tvEl("tvTS"),tb=tvEl("tvTSb");
+ if(ts&&tb){ts.classList.toggle("hide",!c.official);
+  if(c.official){const hp=tvHidePay();
+   const rows=[
+    ["Travel Time (TT)",r2(c.hours||0)+"h × "+money(c.rate)+"/hr",hp?r2(c.hours||0)+"h":money(c.travelPay)],
+    ["Trans Allowance (mileage)",c.includeMiles?r2(c.rt||0)+" mi × $"+Number(c.mileRate).toFixed(3).replace(/0$/,""):(c.additional?"Additional day: round-trip allowance not paid again":"Off"),!c.includeMiles?"Off":hp?r2(c.rt||0)+" mi":money(c.milePay)],
+    ["Subsistence",c.includeSub?"Not wages":"Off",!c.includeSub?"Off":hp?"On":money(c.subsistence||0)]
+   ];
+   if(c.split){rows.push(["Non-Taxable allowance",c.split.season,hp?"":money(c.split.nonTax||0)]);rows.push(["Taxable allowance",c.additional?"Additional day":"First day",hp?"":money(c.split.taxable||0)]);}
+   tb.innerHTML=rows.map(r=>"<tr><td>"+tvEsc(r[0])+"<div class='mut'>"+tvEsc(r[1])+"</div></td><td>"+tvEsc(r[2])+"</td></tr>").join("");
+   const se=tvEl("tvSeason");if(se)se.textContent=(c.overnight?(c.additional?"Additional day":"First day")+" · ":"")+"Season: "+(c.split?c.split.season:"")+". Subsistence is not wages. Paid 1 payroll week late.";
+  }
+ }
 }
-function tvResetEdits(){tvEdit={};}
+function tvResetEdits(){tvEdit={};tvDay="first";tvSubOn=null;tvSubEdit=null;tvMileTouched=false;tvInc=true;}
 if(typeof document!=="undefined")(function tvInit(){
  if(!tvEl("v-travel"))return;
  tvEl("tvChips").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const p=b.dataset.p;tvResetEdits();tvEl("tvMsg").textContent="";
@@ -5546,23 +5606,26 @@ if(typeof document!=="undefined")(function tvInit(){
  tvEl("tvOther").addEventListener("input",()=>{tvResetEdits();tvShow();});
  tvEl("tvFrom").addEventListener("change",()=>{tvFromPick=tvEl("tvFrom").value;tvResetEdits();tvShow();});
  tvEl("tvOW").addEventListener("input",()=>{const v=tvEl("tvOW").value;tvEdit={oneWay:v};const c=tvCurrent();
-  if(c.from&&c.to&&c.from!==c.to&&hasV(v)){const o=tvMilesGet();o[tvPairKey(c.from,c.to)]=Math.max(0,num(v));tvMilesSet(o);}
+  if(c.from&&c.to&&c.from!==c.to&&hasV(v)&&!c.official){const o=tvMilesGet();o[tvPairKey(c.from,c.to)]=Math.max(0,num(v));tvMilesSet(o);}
   tvShow();});
  tvEl("tvRT").addEventListener("input",()=>{tvEdit={rt:tvEl("tvRT").value};tvShow();});
  tvEl("tvH").addEventListener("input",()=>{tvEdit={...tvEdit,hours:tvEl("tvH").value};tvShow();});
- tvEl("tvMileOn").addEventListener("change",()=>{tvInc=tvEl("tvMileOn").checked;tvShow();});
+ tvEl("tvMileOn").addEventListener("change",()=>{tvInc=tvEl("tvMileOn").checked;tvMileTouched=true;tvShow();});
+ tvEl("tvSubOn").addEventListener("change",()=>{tvSubOn=tvEl("tvSubOn").checked;tvShow();});
+ tvEl("tvSub").addEventListener("input",()=>{tvSubEdit=tvEl("tvSub").value;if(tvSubOn==null&&hasV(tvSubEdit)&&num(tvSubEdit)>0)tvSubOn=true;tvShow();});
+ tvEl("tvDayW").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;tvDay=b.dataset.day==="add"?"add":"first";tvMileTouched=false;if(tvDay==="first")tvInc=true;tvShow();});
  tvEl("tvHomeB").addEventListener("click",()=>{tvLastSet(tvHomePort());tvFromPick="";tvResetEdits();tvRender(true);tvEl("tvMsg").textContent="Last port worked reset to home port ("+tvHomePort()+").";});
  tvEl("tvSetLast").addEventListener("click",()=>{const c=tvCurrent();if(!c.to)return;tvLastSet(c.to);tvFromPick="";tvRender(true);tvEl("tvMsg").textContent="Last port worked set to "+c.to+".";});
  tvEl("tvAdd").addEventListener("click",()=>{const c=tvCurrent();if(!c.to)return;const f=tvShiftFill(c);
   tvEl("cancel").click(); /* leaves edit mode, if any, and resets the form */
   show("add");setX(true);
-  tvEl("trv").value=f.travel;tvEl("mi").value=f.miles;tmHint();
-  tvPendPort=f.port;tvFilled={...f,from:c.from,inc:c.includeMiles};tvBanner();
+  tvEl("trv").value=f.travel;tvEl("mi").value=f.miles;if(tvEl("sub"))tvEl("sub").value=f.subsistence||"";tmHint();
+  tvPendPort=f.port;tvFilled={...f,from:c.from,inc:c.includeMiles,sub:f.subsistence,official:!!c.official};window.tvOfficialFill=!!c.official;tvBanner();
   try{tvEl("tvBan").scrollIntoView({block:"start"});}catch(e){}});
 })();
 function tvBanner(){const el=tvEl("tvBan");if(!el)return;if(!tvFilled){el.classList.add("hide");el.innerHTML="";return;}
  const f=tvFilled;el.classList.remove("hide");
- el.innerHTML="<b>Travel filled from the Travel tab</b><br>"+tvEsc(f.from)+" → "+tvEsc(f.port)+": Travel "+(f.travel?tvEsc(f.travel):"0")+"h"+(f.inc?", Miles "+(f.miles?tvEsc(f.miles):"0")+" (round trip)":", mileage off (Miles left blank)")+". Saved when you save this shift; then "+tvEsc(f.port)+" becomes your last port worked.";}
+ el.innerHTML="<b>Travel filled from the Travel tab</b><br>"+tvEsc(f.from)+" → "+tvEsc(f.port)+": Travel "+(f.travel?tvEsc(f.travel):"0")+"h"+(f.inc?", Miles "+(f.miles?tvEsc(f.miles):"0")+" (round trip)":", mileage off (Miles left blank)")+(f.sub?", Subsistence $"+tvEsc(f.sub)+" (not wages)":"")+". Saved when you save this shift; then "+tvEsc(f.port)+" becomes your last port worked.";}
 
 if(typeof window!=="undefined")window.tvRender=tvRender;
 
@@ -5608,11 +5671,59 @@ if(typeof window!=="undefined"){window.l19Shop=function(){shopFit();};window.add
 
 
 /* ===== v152: Travel tab. Port-to-port travel time + mileage, counted from the last port worked (PCLCD Supp. IV 5.11-5.12). ===== */
-const TV_PORTS=["Seattle","Tacoma","Everett","Olympia","Anacortes","Bellingham","Port Angeles","Aberdeen","Longview","Vancouver WA","Portland"];
+const TV_PORTS=["Seattle","Tacoma","Everett","Olympia","Anacortes","Bellingham","Port Angeles","Port Townsend","Port Gamble","Aberdeen","Longview","Vancouver WA","Portland"];
 /* One-way road miles: ESTIMATES from public road routing, not the hall's travel numbers. Every pair can be edited on the Travel tab. */
 const TV_MI=[[0,33,35,62,83,95,139,112,131,166,170],[33,0,61,33,109,121,110,82,102,137,141],[35,61,0,90,50,62,167,139,159,194,198],[62,33,90,0,139,150,122,52,71,107,111],[83,109,50,139,0,40,88,188,207,242,247],[95,121,62,150,40,0,120,200,219,254,258],[139,110,167,122,88,120,0,146,188,223,227],[112,82,139,52,188,200,146,0,101,136,141],[131,102,159,71,207,219,188,101,0,41,46],[166,137,194,107,242,254,223,136,41,0,5],[170,141,198,111,247,258,227,141,46,5,0]];
+
+/* v156: official WASHINGTON AREA INTER-PORT TRAVEL SCHEDULE, LONGSHORE RATES, effective October 1, 2026. All amounts are ROUND-TRIP.
+   Transportation $0.760/mi, Travel Time $29.43/hr, Subsistence lodging $225.00/night, meals $45.00/meal.
+   Row: [round-trip miles, travel-time hours, transportation allowance, subsistence, split].
+   split null = $45 subsistence, all days: Non-Taxable = transportation allowance, Taxable = subsistence.
+   split [season, first-day non-taxable subsistence part, additional-day non-taxable, taxable, season label]:
+     first day Non-Taxable = transportation allowance + first-day part; additional day drops the round-trip transportation allowance. */
+const TV_OFF_LABEL="Official WA schedule (eff. Oct 1, 2026)",TV_OFF_TT=29.43,TV_OFF_MI=0.76;
+const TV_OFF={
+ "Seattle":{
+  "Aberdeen":[220,5.5,167.20,360,[["A",217,217,143,"Sep 1 – Jun 30"],["S",236,236,124,"Jul 1 – Aug 31"]]],
+  "Anacortes":[156,4,118.56,360,[["Y",176,176,184,"All year"]]],
+  "Bellingham":[174,4.5,132.24,360,[["Y",176,176,184,"All year"]]],
+  "Everett":[60,2.25,45.60,45,null],
+  "Olympia":[120,3.75,91.20,45,null],
+  "Port Angeles":[217,4.75,164.92,360,[["A",218,218,142,"Sep 1 – Jun 30"],["S",312,312,48,"Jul 1 – Aug 31"]]],
+  "Port Gamble":[142,3.25,107.92,45,null],
+  "Port Townsend":[169,3.75,128.44,360,[["A",218,218,142,"Sep 1 – Jun 30"],["S",312,312,48,"Jul 1 – Aug 31"]]],
+  "Tacoma":[60,2.25,45.60,45,null]},
+ "Port Gamble":{
+  "Aberdeen":[243,5.25,184.68,360,[["A",217,217,143,"Sep 1 – Jun 30"],["S",236,236,124,"Jul 1 – Aug 31"]]],
+  "Anacortes":[215,4.75,163.40,360,[["Y",176,176,184,"All year"]]],
+  "Bellingham":[262,5.5,199.12,360,[["Y",176,176,184,"All year"]]],
+  "Everett":[138,3.25,104.88,45,null],
+  "Olympia":[189,4.25,143.64,360,[["W",224,224,136,"Sep 1 – May 31"],["U",251,251,109,"Jun 1 – Aug 31"]]],
+  "Port Angeles":[112,2.75,85.12,45,null],
+  "Seattle":[142,3.25,107.92,45,null],
+  "Tacoma":[146,3.25,110.96,45,null]}};
+function tvOfficial(from,to){from=tvNorm(from);to=tvNorm(to);if(!from||!to||from===to)return null;
+ let hub=null,dest=null,row=null;
+ if(TV_OFF[from]&&TV_OFF[from][to]){hub=from;dest=to;row=TV_OFF[from][to];}
+ else if(TV_OFF[to]&&TV_OFF[to][from]){hub=to;dest=from;row=TV_OFF[to][from];}
+ if(!row)return null;
+ return{hub,dest,rt:row[0],hours:row[1],trans:row[2],sub:row[3],overnight:row[3]>=360,splits:row[4]};}
+function tvSeasonKey(kind,date){const md=String(date||"").slice(5,10);const m=+md.slice(0,2),d=+md.slice(3,5);if(!(m>=1&&m<=12))return null;
+ const n=m*100+d;
+ if(kind==="A")return (n>=901||n<=630)?"A":"S";
+ if(kind==="S")return (n>=701&&n<=831)?"S":"A";
+ if(kind==="W")return (n>=901||n<=531)?"W":"U";
+ if(kind==="U")return (n>=601&&n<=831)?"U":"W";
+ return "Y";}
+function tvSplit(off,date,additional){if(!off)return null;
+ if(!off.splits){const nt=additional?0:off.trans;return{season:"All days",nonTax:Math.round(nt*100)/100,taxable:off.sub,additional:!!additional,label:"All days"};}
+ const kind=off.splits[0][0];const key=tvSeasonKey(kind,date)||off.splits[0][0];
+ const sp=off.splits.find(x=>x[0]===key)||off.splits[0];
+ const subNT=additional?sp[2]:sp[1];
+ const nonTax=Math.round(((additional?0:off.trans)+subNT)*100)/100;
+ return{season:sp[4],nonTax,taxable:sp[3],additional:!!additional,label:sp[4],subNonTax:subNT};}
 const TV_LAST_KEY="l19.travelLast",TV_MI_KEY="l19.travelMiles";
-const TV_ALIAS={"vancouver, wa":"Vancouver WA","vancouver wa":"Vancouver WA","aberdeen / grays harbor":"Aberdeen","grays harbor":"Aberdeen","pt angeles":"Port Angeles","port angeles":"Port Angeles"};
+const TV_ALIAS={"vancouver, wa":"Vancouver WA","vancouver wa":"Vancouver WA","aberdeen / grays harbor":"Aberdeen","grays harbor":"Aberdeen","pt angeles":"Port Angeles","port angeles":"Port Angeles","pt townsend":"Port Townsend","port townsend":"Port Townsend","pt gamble":"Port Gamble","port gamble":"Port Gamble"};
 function tvNorm(p){p=String(p==null?"":p).trim().replace(/\s+/g," ").slice(0,60);if(!p)return"";const a=TV_ALIAS[p.toLowerCase()];if(a)return a;const k=TV_PORTS.find(x=>x.toLowerCase()===p.toLowerCase());return k||p;}
 function tvHomePort(n){const L=LOCALS[localId(n===undefined?curLocal():n)];return tvNorm(L&&L.port)||"Seattle";}
 function tvPorts(home){const l=TV_PORTS.slice();home=tvNorm(home);if(home&&!l.includes(home))l.unshift(home);return l;}
@@ -5621,28 +5732,60 @@ function tvPairKey(a,b){return [tvNorm(a),tvNorm(b)].sort((x,y)=>x.localeCompare
 function tvTravelHours(rt){rt=num(rt);if(!(rt>0))return 0;const h=rt<=70?rt/35:70/35+(rt-70)/55;return Math.round(h*4)/4;}
 function tvMilesClean(o){const out={};if(!o||typeof o!=="object"||Array.isArray(o))return out;for(const k of Object.keys(o)){const v=parseFloat(o[k]);if(typeof k==="string"&&k.includes("|")&&k.length<=130&&isFinite(v)&&v>=0&&v<=5000)out[k]=Math.round(v*10)/10;}return out;}
 function tvOneWay(a,b,ov){a=tvNorm(a);b=tvNorm(b);if(!a||!b)return null;if(a===b)return 0;ov=ov||{};const k=tvPairKey(a,b);if(Object.prototype.hasOwnProperty.call(ov,k))return ov[k];
- const i=TV_PORTS.indexOf(a),j=TV_PORTS.indexOf(b);return i>=0&&j>=0?TV_MI[i][j]:null;}
+ const i=TV_PORTS.indexOf(a),j=TV_PORTS.indexOf(b);return i>=0&&j>=0&&TV_MI[i]&&TV_MI[i][j]!=null?TV_MI[i][j]:null; /* v156: ports added without an estimate row */}
 function tvIsOverride(a,b,ov){return !!(ov&&Object.prototype.hasOwnProperty.call(ov,tvPairKey(a,b)));}
 /* One trip. opt: {oneWay, rt, hours} edits for this trip only; includeMiles:false = mileage not paid on this trip. */
 function tvCalc(from,to,ov,opt,tier,date,mileRate){opt=opt||{};from=tvNorm(from);to=tvNorm(to);
- const est=tvOneWay(from,to,ov),same=!!from&&from===to;
+ const off=tvOfficial(from,to),same=!!from&&from===to;
+ const est=off?Math.round(off.rt/2*10)/10:tvOneWay(from,to,ov);
  let ow=hasV(opt.oneWay)?Math.max(0,num(opt.oneWay)):est;
- let rt=hasV(opt.rt)?Math.max(0,num(opt.rt)):(ow==null?null:Math.round(ow*2*10)/10);
+ let rt=hasV(opt.rt)?Math.max(0,num(opt.rt)):(off&&!hasV(opt.oneWay)?off.rt:(ow==null?null:Math.round(ow*2*10)/10));
  if(ow==null&&rt!=null)ow=Math.round(rt/2*10)/10;
  if(same&&!hasV(opt.oneWay)&&!hasV(opt.rt)){ow=0;rt=0;}
- const hrs=hasV(opt.hours)?Math.max(0,num(opt.hours)):(rt==null?null:tvTravelHours(rt));
- const rate=travelRateFor(tier,date),mr=hasV(mileRate)?num(mileRate):MILE_DEFAULT,inc=opt.includeMiles!==false;
- return{from,to,same,oneWay:ow,rt,hours:hrs,estimate:est,edited:tvIsOverride(from,to,ov),known:est!=null,includeMiles:inc,
-  rate,travelPay:hrs>0?Math.round(hrs*rate*100)/100:0,mileRate:mr,milePay:inc&&rt>0?Math.round(rt*mr*100)/100:0};}
+ const milesEdited=hasV(opt.oneWay)||hasV(opt.rt);
+ let hrs;
+ if(hasV(opt.hours))hrs=Math.max(0,num(opt.hours));
+ else if(off&&!milesEdited)hrs=off.hours;
+ else hrs=rt==null?null:tvTravelHours(rt);
+ const additional=!!(off&&off.overnight&&opt.day==="add");
+ const rate=off&&!hasV(opt.hours)?TV_OFF_TT:travelRateFor(tier,date);
+ const mr=off?TV_OFF_MI:(hasV(mileRate)?num(mileRate):MILE_DEFAULT);
+ let inc=opt.includeMiles!==false;
+ if(additional&&opt.includeMiles!==true)inc=false; /* additional day drops the one-time round-trip transportation allowance */
+ if(additional&&opt.keepMilesOff)inc=false;
+ const subDefault=off?off.sub:0;
+ const subAmt=hasV(opt.subsistence)?Math.max(0,num(opt.subsistence)):subDefault;
+ const subOn=opt.includeSub==null?!!off:!!opt.includeSub;
+ const subsistence=subOn&&subAmt>0?Math.round(subAmt*100)/100:0;
+ let split=null;
+ if(off){
+  split=tvSplit(off,date,additional);
+  if(!inc)split={...split,nonTax:Math.round((split.nonTax-(additional?0:off.trans))*100)/100};
+  if(!subOn||!(subAmt>0)){split={...split,nonTax:inc&&!additional?off.trans:0,taxable:0};}
+  else if(Math.abs(subAmt-off.sub)>0.001){
+   /* edited subsistence: keep the official taxable share only when the amount is unchanged; otherwise show the entered amount as subsistence */
+   split={...split,taxable:Math.round(subAmt*100)/100,editedSub:true};
+  }
+  if(inc&&!additional&&Math.abs((rt||0)-off.rt)>0.05){
+   const trans=Math.round((rt||0)*TV_OFF_MI*100)/100;
+   split={...split,nonTax:Math.round((split.nonTax-off.trans+trans)*100)/100};
+  }
+ }
+ const transAllow=off?off.trans:(rt>0?Math.round(rt*mr*100)/100:0);
+ const milePay=inc&&rt>0?Math.round((off&&!milesEdited?off.trans:rt*mr)*100)/100:0;
+ return{from,to,same,oneWay:ow,rt,hours:hrs,estimate:est,edited:!off&&tvIsOverride(from,to,ov),known:est!=null,includeMiles:inc,
+  rate,travelPay:hrs>0?Math.round(hrs*rate*100)/100:0,mileRate:mr,milePay,
+  official:!!off,officialLabel:off?TV_OFF_LABEL:"",overnight:!!(off&&off.overnight),additional,day:additional?"add":"first",
+  subsistence,subAmt,includeSub:subOn,split,transAllow,off};}
 /* What "Add to shift" puts in the shift form: travel hours always; miles only when mileage is included ("" = blank). */
-function tvShiftFill(c){const h=c&&c.hours>0?String(Math.round(c.hours*100)/100):"";const m=c&&c.includeMiles&&c.rt>0?String(Math.round(c.rt*10)/10):"";return{travel:h,miles:m,port:c?c.to:""};}
+function tvShiftFill(c){const h=c&&c.hours>0?String(Math.round(c.hours*100)/100):"";const m=c&&c.includeMiles&&c.rt>0?String(Math.round(c.rt*10)/10):"";const sb=c&&c.includeSub&&c.subsistence>0?String(Math.round(c.subsistence*100)/100):"";return{travel:h,miles:m,subsistence:sb,port:c?c.to:""};}
 function tvLastGet(){let v="";try{v=localStorage.getItem(TV_LAST_KEY)||"";}catch(e){}return tvNorm(v)||tvHomePort();}
 function tvLastSet(p){p=tvNorm(p);try{if(p)localStorage.setItem(TV_LAST_KEY,p);else localStorage.removeItem(TV_LAST_KEY);}catch(e){}return tvLastGet();}
 function tvMilesGet(){try{return tvMilesClean(JSON.parse(localStorage.getItem(TV_MI_KEY)||"{}"));}catch(e){return{};}}
 function tvMilesSet(o){try{localStorage.setItem(TV_MI_KEY,JSON.stringify(tvMilesClean(o)));}catch(e){}}
 var tvPendPort="";
 
-if(typeof module!=="undefined")module.exports={dayInfo,reminderStatus,pgpRemStatus,jobHrs,jobDefHours,hrsMaxHint,DEFH_10,DEFH_CRANE,stubLine,PGP_EST,prevQuarter,earnOf,pgpEstimate,qLabel,QUAL,QY_KEY,pyEnd,payrollYear,qualHours,vacBasic,vacWeeks,qualStats,cwogMigrate,hootMigrate,hootOldPay,wkndRate,PGP_KEY,PGPF_KEY,PGP_LABEL,PGP_REMIND,PGP_JOB,pgpOn,pgpSh,pgpConflict,pgpWeek,pgpClean,pgpMerge,pgpDay,NL_X,NL_KEY,nlApplies,CWOG_JOB,CWOG_HRS,CWOG_RATE,CWOG_RATE2,CWOG_PAY,cwogPayFor,isCwog,cwogSplit,l19Keys,L19_BOOT_VER,pegsOn,LOCAL_REGIONS,localRegion,MAIN_LOCALS,OUT_LOCALS,OUT_PIERS,OUT_EXTRA,TAC_JOBS,isStopWork,firstThursday,secondThursday,nextStopWork,SW_LOCALS,SW_LABEL,SW_WARN,HOL_DEFS,HOL_TERM,HOL_CHAVEZ,holidaysInYear,holidaysOn,isHol,holLabel,holShort,holAuto,upcomingHolidays,holRuleDate,LOCALS,LOCAL_IDS,LOCAL_KEY,localId,curLocal,localPiers,localTitle,SEA_PIERS,TAC_PIERS,localJobGroups,jobSelectHtml,CLERK_JOBS,WBF_JOBS,WBF_RATES,HOME_TERMS,shipGroups,travelRateOf,RATE_PERIODS,ratePeriod,PCL_JOBS,rateForDate,GEAR_IMG_MAX,GEAR_MAX,GEAR_LISTS,GEAR_SUB,GEAR_ONE,GEAR_KEY_RE,GEAR_GUIDE,GEAR_PHOTOS,GEAR_PULL,gearHidden,gearMigrate,gearLinkList,gearNorm,gearKey,gearTxt,gearClean,gearEmpty,gearDoc,gearSummary,gearWhen,gearImgOk,gearStoreClean,gearStoreMerge,gearGuideHtml,PIER_HOURS,PIER_HOURS_SRC,pierKey,pierHours,ndDraftClean,ndDraftEmpty,needOrphans,needPhotoName,pegSnapName,pegSnapModel,PEG_BOARDS,PEG_MAX,pegDim,pegKey,pegNum,pegBoardNew,pegBoardClean,pegsClean,pegDropped,pegResize,pegsMerge,pegWhen,pegText,PEG_DEF,PEG_COLORS,PEG_JOBS,PEG_UNDO,PEG_GLOBAL_DEFAULT,PEG_GLOBALS,PEG_PRESET,PEG_PRESET_NEW,PEG_PRESET_COLOR,PEG_PRESET_ID,pegPresetMissing,pegPresetAdd,pegFlexRemove,pegFlexBoardsRemove,PEG_FLEX_GONE,pegBoardPegsSeed,PEG_BOARD_PEGS,pegJobLink,PEG_CHIP_SHORT,pegHint,pegTakePrefill,pegsSeed,pegBoardOrder,BULL_ROWS,BULL_COLS,BULL_SEED,bullSeedPegs,bullSeedBoard,bullNamesParse,bullNamesExport,bullStats,bullZoomClamp,bullFitScale,bullZoomPref,pegBullMigrate,pegAbbr,pegPlaceTake,pegColOp,pegSlipMove,pegSlipUndo,pegTradeNew,pegTradeEnd,pegTradeAt,pegTradeMarkText,pegSwapSlips,pegDayAdd,pegDayDiff,pegGlobalPlaceTake,pegSeq,pegKeyNum,pegGlobalNext,pegGlobalAdvance,pegGlobalPlace,pegGlobalTake,pegGlobalUndo,pegGlobalAdd,pegGlobalRename,pegGlobalRemove,pegGlobalDeleteTake,pegGlobalDays,pegGlobalsOn,pegBoardDeleted,pegOrder,pegNext,pegJobAdd,pegJobEdit,pegJobRemove,pegAdvance,pegPlace,pegTake,pegUndo,pegTakeEdit,pegTakeDelete,pegTakeDays,pegDateLong,pegBoardText,EQ_NAME,EQ_ID,EQ_MAX,EQ_MARK,EQ_KIND,EQ_SEED,EQ_V60_SEED,pegSwipeDir,pegSwipeTarget,pegNavLabel,eqSlot,eqUnseed,eqUnitKey,eqSlotId,eqSlotDoc,eqSlotFromDoc,eqWithSlots,eqStructKey,eqDiff,eqRevert,eqSeed,eqClean,eqSections,eqSet,eqClearSlot,eqRestore,eqClear,eqCount,eqRowAdd,eqRowEdit,eqRowRemove,eqRowMove,eqStamp,eqShareBuild,eqIsDoc,eqFromDoc,eqMerge,eqText,eqSnapModel,splashMs,L19_SPLASH,l19SplashTiming,RATES,defaultRates,jobClass,OT_RATIO,calcHours,weekStart,addDays,summarize,weekText,toCSV,validImport,mergeEntries,entryPay,paidHours,guarMin,guarNote,autoOT,effOT,isWknd,OT_THRESH,jobLabel,weekEntries,periodRange,shiftPeriod,periodLabel,periodEntries,periodTotals,histGroups,monthGrid,dayTotals,searchEntries,searchActive,JOBS,SEATTLE_JOBS,seattleJob,jobCode,upApplies,upLabel,letterKey,letterExpired,telHref,cleanPhone,needText,needsClean,needsMerge,needsGroups,needDateLong,NEED_PORTS,vesselPort,needRef,needShips,needBerth,needPierNote,NEED_SHIP_DAYS,shipWin,shipDedupe,shipTag,portNote,PORT_STAY,PORT_SRC,NO_PUBLIC_SCHED,TERM_NAMES,letterLabel,letterTitle,fitSize,lvFitScale,lvMaxScale,lvClampScale,lvClampPan,lvZoomAt,lvDoubleTap,LETTER_KEEP_DAYS,shipsOnDay,shipSummary,shipGroups,trackUrl,backupDue,backupAgo,stubCompare,stubParts,stubPartsText,isClerkLocal,holPayHours,holPayDate,holPayOpts,workedDaysInWeek,holidaysPaidInWeek,holidayQualifies,holidayPayItem,holidayPaysForWeek,holidayPaysOnCheck,holidayPayLine,holNiceName,holAvailId,holAvailStored,holAvailSet,holAvailOn,HOL_SHORT,HOL_QUAL_KEY,HOL_AVAIL_KEY,HOL_PAY_LS,HOL_PAY_CLERK,milestones,MILESTONES,tierFromHours,effectiveTier,setupNeeded,TIERS,topCombos,lastShift,repeatDefaultDate,repeatCopy,csvForExport,validPin,genSalt,hashPin,verifyPin,shouldLock,reminderStatus,msUntil,daysBetween,cleanEntries,histMonths,histYears,monthLabel,APP_VERSION,CACHE_VERSION,RATES_VERSION,shareId,shareBuild,shareFromDoc,shareToBoard,shareWhere,roleLabel,roleCanDelete,roleCanChange,rolePeople,SHARE_TAKES,MILE_DEFAULT,CFG,travelRateFor,basicST,travelPay,mileagePay,payTotal,reportText,ratesBannerDue,TOUR_CARDS,tourCards,weekShareOn,tourDue,yearSummary,yearText,yearCSV};
+if(typeof module!=="undefined")module.exports={dayInfo,reminderStatus,pgpRemStatus,jobHrs,jobDefHours,hrsMaxHint,DEFH_10,DEFH_CRANE,stubLine,PGP_EST,prevQuarter,earnOf,pgpEstimate,qLabel,QUAL,QY_KEY,pyEnd,payrollYear,travelWeek,travelBits,regCheck,qualHours,vacBasic,vacWeeks,qualStats,cwogMigrate,hootMigrate,hootOldPay,wkndRate,PGP_KEY,PGPF_KEY,PGP_LABEL,PGP_REMIND,PGP_JOB,pgpOn,pgpSh,pgpConflict,pgpWeek,pgpClean,pgpMerge,pgpDay,NL_X,NL_KEY,nlApplies,CWOG_JOB,CWOG_HRS,CWOG_RATE,CWOG_RATE2,CWOG_PAY,cwogPayFor,isCwog,cwogSplit,l19Keys,L19_BOOT_VER,pegsOn,LOCAL_REGIONS,localRegion,MAIN_LOCALS,OUT_LOCALS,OUT_PIERS,OUT_EXTRA,TAC_JOBS,isStopWork,firstThursday,secondThursday,nextStopWork,SW_LOCALS,SW_LABEL,SW_WARN,HOL_DEFS,HOL_TERM,HOL_CHAVEZ,holidaysInYear,holidaysOn,isHol,holLabel,holShort,holAuto,upcomingHolidays,holRuleDate,LOCALS,LOCAL_IDS,LOCAL_KEY,localId,curLocal,localPiers,localTitle,SEA_PIERS,TAC_PIERS,localJobGroups,jobSelectHtml,CLERK_JOBS,WBF_JOBS,WBF_RATES,HOME_TERMS,shipGroups,travelRateOf,RATE_PERIODS,ratePeriod,PCL_JOBS,rateForDate,GEAR_IMG_MAX,GEAR_MAX,GEAR_LISTS,GEAR_SUB,GEAR_ONE,GEAR_KEY_RE,GEAR_GUIDE,GEAR_PHOTOS,GEAR_PULL,gearHidden,gearMigrate,gearLinkList,gearNorm,gearKey,gearTxt,gearClean,gearEmpty,gearDoc,gearSummary,gearWhen,gearImgOk,gearStoreClean,gearStoreMerge,gearGuideHtml,PIER_HOURS,PIER_HOURS_SRC,pierKey,pierHours,ndDraftClean,ndDraftEmpty,needOrphans,needPhotoName,pegSnapName,pegSnapModel,PEG_BOARDS,PEG_MAX,pegDim,pegKey,pegNum,pegBoardNew,pegBoardClean,pegsClean,pegDropped,pegResize,pegsMerge,pegWhen,pegText,PEG_DEF,PEG_COLORS,PEG_JOBS,PEG_UNDO,PEG_GLOBAL_DEFAULT,PEG_GLOBALS,PEG_PRESET,PEG_PRESET_NEW,PEG_PRESET_COLOR,PEG_PRESET_ID,pegPresetMissing,pegPresetAdd,pegFlexRemove,pegFlexBoardsRemove,PEG_FLEX_GONE,pegBoardPegsSeed,PEG_BOARD_PEGS,pegJobLink,PEG_CHIP_SHORT,pegHint,pegTakePrefill,pegsSeed,pegBoardOrder,BULL_ROWS,BULL_COLS,BULL_SEED,bullSeedPegs,bullSeedBoard,bullNamesParse,bullNamesExport,bullStats,bullZoomClamp,bullFitScale,bullZoomPref,pegBullMigrate,pegAbbr,pegPlaceTake,pegColOp,pegSlipMove,pegSlipUndo,pegTradeNew,pegTradeEnd,pegTradeAt,pegTradeMarkText,pegSwapSlips,pegDayAdd,pegDayDiff,pegGlobalPlaceTake,pegSeq,pegKeyNum,pegGlobalNext,pegGlobalAdvance,pegGlobalPlace,pegGlobalTake,pegGlobalUndo,pegGlobalAdd,pegGlobalRename,pegGlobalRemove,pegGlobalDeleteTake,pegGlobalDays,pegGlobalsOn,pegBoardDeleted,pegOrder,pegNext,pegJobAdd,pegJobEdit,pegJobRemove,pegAdvance,pegPlace,pegTake,pegUndo,pegTakeEdit,pegTakeDelete,pegTakeDays,pegDateLong,pegBoardText,EQ_NAME,EQ_ID,EQ_MAX,EQ_MARK,EQ_KIND,EQ_SEED,EQ_V60_SEED,pegSwipeDir,pegSwipeTarget,pegNavLabel,eqSlot,eqUnseed,eqUnitKey,eqSlotId,eqSlotDoc,eqSlotFromDoc,eqWithSlots,eqStructKey,eqDiff,eqRevert,eqSeed,eqClean,eqSections,eqSet,eqClearSlot,eqRestore,eqClear,eqCount,eqRowAdd,eqRowEdit,eqRowRemove,eqRowMove,eqStamp,eqShareBuild,eqIsDoc,eqFromDoc,eqMerge,eqText,eqSnapModel,splashMs,L19_SPLASH,l19SplashTiming,RATES,defaultRates,jobClass,OT_RATIO,calcHours,weekStart,addDays,summarize,weekText,toCSV,validImport,mergeEntries,entryPay,paidHours,guarMin,guarNote,autoOT,effOT,isWknd,OT_THRESH,jobLabel,weekEntries,periodRange,shiftPeriod,periodLabel,periodEntries,periodTotals,histGroups,monthGrid,dayTotals,searchEntries,searchActive,JOBS,SEATTLE_JOBS,seattleJob,jobCode,upApplies,upLabel,letterKey,letterExpired,telHref,cleanPhone,needText,needsClean,needsMerge,needsGroups,needDateLong,NEED_PORTS,vesselPort,needRef,needShips,needBerth,needPierNote,NEED_SHIP_DAYS,shipWin,shipDedupe,shipTag,portNote,PORT_STAY,PORT_SRC,NO_PUBLIC_SCHED,TERM_NAMES,letterLabel,letterTitle,fitSize,lvFitScale,lvMaxScale,lvClampScale,lvClampPan,lvZoomAt,lvDoubleTap,LETTER_KEEP_DAYS,shipsOnDay,shipSummary,shipGroups,trackUrl,backupDue,backupAgo,stubCompare,stubParts,stubPartsText,isClerkLocal,holPayHours,holPayDate,holPayOpts,workedDaysInWeek,holidaysPaidInWeek,holidayQualifies,holidayPayItem,holidayPaysForWeek,holidayPaysOnCheck,holidayPayLine,holNiceName,holAvailId,holAvailStored,holAvailSet,holAvailOn,HOL_SHORT,HOL_QUAL_KEY,HOL_AVAIL_KEY,HOL_PAY_LS,HOL_PAY_CLERK,milestones,MILESTONES,tierFromHours,effectiveTier,setupNeeded,TIERS,topCombos,lastShift,repeatDefaultDate,repeatCopy,csvForExport,validPin,genSalt,hashPin,verifyPin,shouldLock,reminderStatus,msUntil,daysBetween,cleanEntries,histMonths,histYears,monthLabel,APP_VERSION,CACHE_VERSION,RATES_VERSION,shareId,shareBuild,shareFromDoc,shareToBoard,shareWhere,roleLabel,roleCanDelete,roleCanChange,rolePeople,SHARE_TAKES,MILE_DEFAULT,CFG,travelRateFor,basicST,travelPay,mileagePay,payTotal,reportText,ratesBannerDue,TOUR_CARDS,tourCards,weekShareOn,tourDue,yearSummary,yearText,yearCSV};
 if(typeof module!=="undefined")Object.assign(module.exports,{L19_NEW_ORIGIN,L19_NEW_HOSTS,L19_MOVE_MARK,L19_HASH_MAX,L19_MSG_READY,L19_MSG_PAYLOAD,L19_MSG_ACK,l19Esc,l19SafeHref,l19SetGunzip,l19PeggIsUserData,l19EquipIsUserData,l19MoveRole,l19IsLoopback,l19TrustedMoveSource,l19TrustedMoveDest,l19ToBase64Url,l19FromBase64Url,l19BackupObject,l19StubOk,l19DestHasUserData,l19ValidateMovePayload,l19PartsFromPayload,l19MovePlan,l19MoveApply,l19EncodeMoveHash,l19DecodeMoveBytes,l19ParseMoveHash,l19ParseMoveMessage,l19MoveNoticeHtml,l19MoveCardHtml,l19MoveRestoreHtml,l19MoveSuccessHtml,l19PreviewKind});
 if(typeof module!=="undefined")Object.assign(module.exports,{L19_SAFE_MAX,L19_AUTO_GAP,l19PruneList});
 if(typeof module!=="undefined")Object.assign(module.exports,{UT_RATE_FLAG,utRateMigrate,utRateTier,utRateLoadMigrate});
@@ -5650,7 +5793,7 @@ if(typeof module!=="undefined")Object.assign(module.exports,{FT_KEY,FT_CODES,FT_
 if(typeof document!=="undefined"&&document.getElementById("tsz")){(function(){var K="l19TextSize",d=document.documentElement;function ap(v){if(v==="normal")d.removeAttribute("data-ts");else d.setAttribute("data-ts",v);document.querySelectorAll("#tsz button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.ts===v))})}
 var v="normal";try{v=localStorage.getItem(K)||"normal"}catch(e){}ap(v);
 document.querySelectorAll("#tsz button").forEach(function(b){b.onclick=function(){try{localStorage.setItem(K,b.dataset.ts)}catch(e){}ap(b.dataset.ts)}});})();}
-if(typeof module!=="undefined")Object.assign(module.exports,{TV_PORTS,TV_MI,TV_LAST_KEY,TV_MI_KEY,tvNorm,tvHomePort,tvPorts,tvPairKey,tvTravelHours,tvMilesClean,tvOneWay,tvIsOverride,tvCalc,tvShiftFill,tvLastGet,tvLastSet,tvMilesGet,tvMilesSet,l19SettingsExport,l19SettingsImport});
+if(typeof module!=="undefined")Object.assign(module.exports,{TV_PORTS,TV_MI,TV_LAST_KEY,TV_MI_KEY,tvNorm,tvHomePort,tvPorts,tvPairKey,tvTravelHours,tvMilesClean,tvOneWay,tvIsOverride,tvCalc,tvShiftFill,tvLastGet,tvLastSet,tvMilesGet,tvMilesSet,l19SettingsExport,l19SettingsImport,TV_OFF,TV_OFF_LABEL,TV_OFF_TT,tvOfficial,tvSplit,tvSeasonKey});
 </script>
 <script data-goatcounter="https://longshorelife.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
