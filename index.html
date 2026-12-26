@@ -761,8 +761,12 @@ body.gopen{overflow:hidden}
 <p class="bkre"><b>Reinstalling or new phone?</b> Back up first.</p>
 <div class="row"><button id="exj" class="p">Back up now (JSON)</button></div>
 <label for="imp">Import JSON backup</label><input type="file" id="imp" accept=".json,application/json">
+<label for="impCsv">Import CSV (transfer from another app)</label><input type="file" id="impCsv" accept=".csv,text/csv,text/comma-separated-values,application/vnd.ms-excel">
+<p class="mut" style="margin:4px 0 0">Moving your hours over from another app or a spreadsheet? Save them as a CSV file and import it here. Longshore Life CSV exports work too. The first row needs column names, including a date column (Date, Work Date&hellip;). Columns like Shift, Pier or Location, Job or Role, Hours, OT, Rate and Notes are matched automatically.</p>
+<div class="row" style="margin-top:8px"><button type="button" id="csvTpl">Download sample CSV</button></div>
 <div class="chk" style="margin-top:12px"><input type="checkbox" id="merge" checked><span>Merge with existing <i class="lbp">(uncheck to replace all)</i></span></div>
 <p id="msg" class="mut"></p>
+<div id="csvDisc" class="hide" role="status" aria-live="polite" style="margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid #d9a400;background:rgba(217,164,0,.12)"><b id="csvDiscH"></b><p id="csvDiscU" class="mut" style="margin:6px 0 0"></p><ul id="csvDiscL" style="margin:6px 0 0;padding-left:20px"></ul><button type="button" id="csvDiscCopy" style="width:100%;margin-top:8px">Copy report</button></div>
 <button class="d" id="wipe" style="width:100%">Delete all data</button></div>
 <div class="card" id="safeCard"><h3>Restore previous data</h3>
 <p class="mut" style="margin-top:0">The app keeps safety copies on this phone automatically: after every change, once a day, before each update, import and restore. If something looks wrong, restore one here. No reinstall needed. These copies are lost if this site's data is cleared or the phone is lost, so still use Back up now (JSON) for an off-phone copy.</p><p id="saveStat" class="mut" aria-live="polite"></p>
@@ -888,7 +892,7 @@ body.gopen{overflow:hidden}
    Before any version's migration code below touches storage, every app key (all localStorage keys starting "l19") is copied in memory;
    on a version change that copy is saved to a separate IndexedDB database ("l19safety", last 6 kept) so Backup > "Restore previous data" can bring it back.
    Nothing here ever deletes or renames an app key. */
-var L19_BOOT_VER="v156",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
+var L19_BOOT_VER="v157",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
 function l19Keys(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("l19")===0&&k!==L19_VER_KEY)o[k]=localStorage.getItem(k);}}catch(e){}return o;}
 var l19Boot={prev:null,snap:null,err:null};
 try{if(typeof localStorage!=="undefined"){l19Boot.prev=localStorage.getItem(L19_VER_KEY);if(l19Boot.prev!==L19_BOOT_VER){var s0=l19Keys();if(Object.keys(s0).length)l19Boot.snap=s0;else{try{localStorage.setItem(L19_VER_KEY,L19_BOOT_VER);}catch(e){}}}}}catch(e){}
@@ -1566,10 +1570,171 @@ function validImport(o){const arr=Array.isArray(o)?o:o&&Array.isArray(o.entries)
 function mergeEntries(cur,inc){const m=new Map(cur.map(e=>[e.id,e]));for(const e of inc)m.set(e.id,e);return [...m.values()];}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 
+/* ===== v157: Import CSV (transfer hours from another app or spreadsheet) ===== */
+function parseCSVRows(text){text=String(text==null?"":text);if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+ const first=text.split(/\r?\n/).find(l=>l.trim()!=="")||"";let delim=",";
+ if(/^sep=./i.test(first.trim())){delim=first.trim()[4];text=text.replace(/^\s*sep=.\r?\n/i,"");}
+ else{const c=(first.match(/,/g)||[]).length,s=(first.match(/;/g)||[]).length,tb=(first.match(/\t/g)||[]).length;if(s>c&&s>=tb)delim=";";else if(tb>c&&tb>s)delim="\t";}
+ const rows=[];let r=[],f="",q=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}
+  else if(ch==='"'&&f==="")q=true;
+  else if(ch===delim){r.push(f);f="";}
+  else if(ch==="\r"){if(text[i+1]==="\n")i++;r.push(f);rows.push(r);r=[];f="";}
+  else if(ch==="\n"){r.push(f);rows.push(r);r=[];f="";}
+  else f+=ch;}
+ if(f!==""||r.length){r.push(f);rows.push(r);}
+ return rows;}
+const csvHeadKey=h=>String(h==null?"":h).replace(/^\uFEFF/,"").toLowerCase().replace(/[\s_\-.#()/:]/g,"");
+const CSV_ALIAS={
+ date:["date","workdate","shiftdate","day","dateworked","workeddate","workday"],
+ shift:["shift","workshift","shiftnumber","shiftno","sh","shiftname"],
+ pier:["pier","terminal","port","location","dock","site","berth","workplace"],
+ employer:["employer","company","stevedore","firm"],
+ vessel:["vessel","ship","shipname"],
+ job:["job"],
+ jobCode:["jobcode","occupationcode","pmajobcode","code"],
+ jobName:["jobname","occupation","classification","role","position","worktype","category","skill","type","jobtitle","craft"],
+ start:["start","starttime","timein","in"],
+ end:["end","endtime","timeout","out"],
+ hours:["hours","totalhours","total","hrs","workedhours","hourworked","hoursworked","totalhrs"],
+ reg:["reghours","regularhours","reg","regular","st","straighttime","sthours","reghrs","regularhrs"],
+ ot:["ot","overtime","othours","othrs","overtimehours","oth","overtimehrs"],
+ rate:["rate","payrate","hourlyrate","hourly","wage","baserate","straighttimerate","strate"],
+ otRate:["otrate","overtimerate","othourlyrate"],
+ travel:["travel","travelhours","traveltime","tt","travelhrs"],
+ travelRate:["travelrate"],
+ miles:["miles","mileage","distance"],
+ mileRate:["milerate","mileagerate"],
+ subsistence:["subsistence","sub","perdiem","meals","subsist"],
+ note:["note","notes","memo","comments","comment","description","remarks"],
+ upSlot:["upslot","up"]};
+function csvHeaderMap(row){const keys=(row||[]).map(csvHeadKey),m={};
+ for(const f in CSV_ALIAS)for(const a of CSV_ALIAS[f]){const i=keys.indexOf(a);if(i>=0){m[f]=i;break;}}
+ return m;}
+const CSV_MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+function csvYear(y){y=String(y);if(y.length===2){const n=+y;return n>=70?1900+n:2000+n;}return +y;}
+function csvMkDate(y,m,d){y=+y;m=+m;d=+d;if(!(y>=1900&&y<=2199&&m>=1&&m<=12&&d>=1&&d<=31))return "";const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)return "";return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");}
+function parseCsvDate(v){let s=String(v==null?"":v).trim().replace(/^'+/,"");if(!s)return "";let m;
+ if((m=/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[T\s].*)?$/.exec(s)))return csvMkDate(m[1],m[2],m[3]);
+ if((m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4}|\d{2})(?:[T\s].*)?$/.exec(s)))return csvMkDate(csvYear(m[3]),m[1],m[2]);
+ if((m=/^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4}|\d{2})$/.exec(s))){const mo=CSV_MON[m[1].slice(0,4).toLowerCase()]||CSV_MON[m[1].slice(0,3).toLowerCase()];return mo?csvMkDate(csvYear(m[3]),mo,m[2]):"";}
+ if((m=/^(\d{1,2})(?:st|nd|rd|th)?[\s\-\/]+([A-Za-z]{3,9})\.?,?[\s\-\/]+(\d{4}|\d{2})$/.exec(s))){const mo=CSV_MON[m[2].slice(0,4).toLowerCase()]||CSV_MON[m[2].slice(0,3).toLowerCase()];return mo?csvMkDate(csvYear(m[3]),mo,m[1]):"";}
+ if(/^\d{5}$/.test(s)){const n=+s;if(n>20000&&n<80000){const dt=new Date(Date.UTC(1899,11,30)+n*86400000);return csvMkDate(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate());}}
+ return "";}
+function csvUnesc(v){v=String(v==null?"":v).trim();if(v[0]==="'"&&/^[=+\-@\t\r]/.test(v.slice(1)))v=v.slice(1);return v.trim();}
+function csvNumIn(v){v=csvUnesc(v).replace(/[$,\s]/g,"").replace(/(hours|hrs|hr|h)$/i,"");if(v==="")return null;if(/^\(.*\)$/.test(v))v="-"+v.slice(1,-1);const n=parseFloat(v);return isFinite(n)?n:NaN;}
+function csvShift(v){const s=csvUnesc(v).toLowerCase().replace(/shift|watch/g,"").replace(/[\s_\-.#]/g,"");
+ if(s==="")return "1st";
+ if(/^(1|1st|first|day|days|d)$/.test(s))return "1st";
+ if(/^(2|2nd|second|night|nights|n|swing)$/.test(s))return "2nd";
+ if(/^(3|3rd|third|hoot|graveyard|grave|owl)$/.test(s))return "3rd";
+ return null;}
+function csvTime(v){const s=csvUnesc(v);let m=/^(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap])?\.?m?\.?$/i.exec(s);if(!m){m=/^(\d{3,4})$/.exec(s);if(m){const x=m[1].padStart(4,"0");m=[s,x.slice(0,2),x.slice(2),""];}else return "";}
+ let h=+m[1];const mi=+m[2];if(m[3]){const p=m[3].toLowerCase();if(p==="p"&&h<12)h+=12;if(p==="a"&&h===12)h=0;}if(h>23||mi>59)return "";return String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0");}
+let CSV_JOBMAP=null;
+function csvJobMap(){if(CSV_JOBMAP)return CSV_JOBMAP;const exact=new Map(),byName=new Map(),byCode=new Map();
+ const put=(map,k,v)=>{k=String(k||"").toLowerCase().replace(/\s+/g," ").trim();if(k&&!map.has(k))map.set(k,v);};
+ const lists=[SEATTLE_JOBS,TAC_JOBS,CA_JOBS,PCL_JOBS,CLERK_JOBS,WBF_JOBS,CWOG_JOBS];
+ for(const L of lists)for(const j of L||[]){put(exact,j[0],j[0]);put(byName,j[0],j[0]);}
+ for(const g in JOBS)for(const [c,nm] of JOBS[g]){put(exact,c,c);put(byCode,c,c);put(byName,nm,c);put(byName,nm.replace(/\s*\(WA\)/,""),c);}
+ for(const L of lists)for(const j of L||[])if(j[1])put(byCode,j[1],j[0]);
+ put(byName,"cwog",CWOG_JOB);put(exact,CWOG_JOB,CWOG_JOB);
+ return CSV_JOBMAP={exact,byName,byCode};}
+function csvJob(job,code,name){const M=csvJobMap(),norm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim();
+ const cands=[job,code,name].map(csvUnesc).filter(Boolean);
+ for(const c of cands){const k=norm(c);if(M.exact.has(k))return M.exact.get(k);}
+ for(const c of cands){let k=norm(c);if(M.byName.has(k))return M.byName.get(k);
+  const m1=/^(\d{3,4})\b/.exec(k);if(m1&&M.byCode.has(m1[1].padStart(4,"0")))return M.byCode.get(m1[1].padStart(4,"0"));
+  const m2=/\((\d{3,4})\)\s*$/.exec(k);if(m2&&M.byCode.has(m2[1].padStart(4,"0")))return M.byCode.get(m2[1].padStart(4,"0"));
+  const k2=k.replace(/\s*\([^)]*\)\s*$/,"");if(k2!==k&&M.byName.has(k2))return M.byName.get(k2);}
+ return cands[0]||cands[1]||"";}
+function csvIsPgp(job,name){const a=csvUnesc(job).toLowerCase(),b=csvUnesc(name).toLowerCase();return a===PGP_JOB.toLowerCase()||/^pgp\b/.test(a)||b==="pgp"||/^pgp\b/.test(b);}
+const csvR2=n=>Math.round(n*100)/100;
+const csvNumStr=n=>String(csvR2(n));
+/* Parse a CSV of past shifts. Returns {ok,error,entries,pgp,skipped,rows,flags,unmappedCols}. Pure: does not touch saved data. */
+function entriesFromCSV(text){const all=parseCSVRows(text);const rows=[],rowNo=[];all.forEach((r,i)=>{if(r.some(c=>String(c).trim()!=="")){rows.push(r);rowNo.push(i+1);}});
+ const flags=[],unmappedCols=[];
+ let hi=-1,map=null;for(let i=0;i<Math.min(rows.length,15);i++){const m=csvHeaderMap(rows[i]);if(m.date!=null){hi=i;map=m;break;}}
+ if(hi<0)return {ok:false,error:"No date column found. The first row needs column names, including a date column (for example Date, Work Date or Shift Date).",entries:[],pgp:[],skipped:0,rows:0,flags,unmappedCols};
+ map._keys=rows[hi].map(csvHeadKey);
+ rows[hi].forEach((h,i)=>{const k=map._keys[i];if(String(h).trim()!==""&&!csvKnownHead(k)&&!unmappedCols.includes(String(h).trim()))unmappedCols.push(String(h).trim());});
+ const get=(r,f)=>map[f]==null?"":csvUnesc(r[map[f]]);
+ const out=[],pgp=[],seenP=new Set();let skipped=0,n=0;
+ for(let i=hi+1;i<rows.length;i++){const r=rows[i],c0=csvUnesc(r[0]),rn=rowNo[i];
+  if(/^paycheck check/i.test(c0)||/^(total|totals|grand total|summary)\b/i.test(c0))break;
+  n++;const rawD=csvUnesc(r[map.date]),date=parseCsvDate(r[map.date]);if(!date){skipped++;flags.push("Row "+rn+": skipped – "+(rawD?"date not recognized (\""+rawD+"\")":"missing date")+".");continue;}
+  const jobRaw=get(r,"job"),nameRaw=get(r,"jobName");
+  const shiftRaw=get(r,"shift"),shift=csvShift(shiftRaw);
+  if(csvIsPgp(jobRaw,nameRaw)){const sh=pgpSh(shift||(/^night/i.test(shiftRaw)?"night":"day")),k=date+"|"+sh;if(!seenP.has(k)){seenP.add(k);pgp.push({id:uid(),date,sh,note:get(r,"note").replace(/;?\s*shift logged same date\/shift – check\s*$/,"").slice(0,200),at:""});}continue;}
+  if(!shift){skipped++;flags.push("Row "+rn+" ("+date+"): skipped – shift not recognized (\""+shiftRaw+"\").");continue;}
+  const H=csvNumIn(get(r,"hours")),R=csvNumIn(get(r,"reg")),O=csvNumIn(get(r,"ot"));
+  if([H,R,O].some(x=>x!=null&&(isNaN(x)||x<0))){skipped++;flags.push("Row "+rn+" ("+date+"): skipped – hours/OT not a number.");continue;}
+  const start=csvTime(get(r,"start")),end=csvTime(get(r,"end"));
+  let hours=null;
+  if(H!=null)hours=H;else if(R!=null)hours=R+(O||0);else if(start&&end)hours=calcHours(start,end);else if(O!=null&&O>0)hours=O;
+  if(hours==null||!(hours>0)){skipped++;flags.push("Row "+rn+" ("+date+"): skipped – no hours.");continue;}
+  hours=csvR2(hours);
+  const job=csvJob(jobRaw,get(r,"jobCode"),nameRaw);
+  if(/^cwog$/i.test(nameRaw)&&hours===0){skipped++;continue;}
+  const e={id:uid(),date,pier:get(r,"pier"),employer:get(r,"employer"),vessel:get(r,"vessel"),job,shift,upSlot:"",start,end,hours,
+   ot:0,otManual:false,rate:"",otRate:"",travel:"",miles:"",note:get(r,"note")};
+  if(O!=null){e.ot=csvR2(Math.min(O,hours));e.otManual=true;}else e.ot=isCwog(job)?0:autoOT(hours,shift,date);
+  if(O!=null&&O>hours+0.001)flags.push("Row "+rn+" ("+date+"): OT "+csvR2(O)+" is more than total hours "+hours+"; OT kept at "+hours+".");
+  if(hours>24)flags.push("Row "+rn+" ("+date+"): hours "+hours+" is more than 24.");
+  const TT=(()=>{const ks=map._keys||[];const ih=ks.indexOf("hours")>=0?ks.indexOf("hours"):ks.indexOf("totalhours");const it=ks.indexOf("totalhours")>=0?ks.indexOf("totalhours"):ks.indexOf("total");if(ih<0||it<0||ih===it)return H;const v=csvNumIn(r[it]);return v!=null&&!isNaN(v)?v:H;})();if(R!=null&&O!=null&&TT!=null&&Math.abs(R+O-TT)>0.01&&!(H!=null&&TT===H&&Math.abs(R+O-H)<=0.01))flags.push("Row "+rn+" ("+date+"): regular "+csvR2(R)+" + OT "+csvR2(O)+" = "+csvR2(R+O)+", but total hours says "+csvR2(TT)+".");
+  const rt=csvNumIn(get(r,"rate"));if(rt!=null&&!isNaN(rt)&&rt>0)e.rate=String(rt);
+  const orr=csvNumIn(get(r,"otRate"));if(orr!=null&&!isNaN(orr)&&orr>0)e.otRate=String(orr);
+  const tv=csvNumIn(get(r,"travel"));if(tv!=null&&!isNaN(tv)&&tv>0){e.travel=csvNumStr(tv);const tr=csvNumIn(get(r,"travelRate"));if(tr!=null&&!isNaN(tr)&&tr>0)e.travelRate=String(tr);}
+  const mi=csvNumIn(get(r,"miles"));if(mi!=null&&!isNaN(mi)&&mi>0){e.miles=csvNumStr(mi);const mr=csvNumIn(get(r,"mileRate"));if(mr!=null&&!isNaN(mr)&&mr>0)e.mileRate=String(mr);}
+  const sb=csvNumIn(get(r,"subsistence"));if(sb!=null&&!isNaN(sb)&&sb>0)e.subsistence=csvNumStr(sb);
+  const up=get(r,"upSlot").toLowerCase();if(upApplies(job)&&(up==="first"||up==="second"))e.upSlot=up;
+  const hl=holLabel(date);if(hl)e.hol=hl;
+  csvCheckEntry(e,r,map,rn,flags);
+  out.push(e);}
+ if(!out.length&&!pgp.length)return {ok:false,error:"No valid shifts found in this CSV. Each row needs a date (like 2026-12-19 or 12/19/2026) and hours."+(skipped?" "+skipped+" row"+(skipped===1?" was":"s were")+" skipped.":""),entries:[],pgp:[],skipped,rows:n,flags,unmappedCols};
+ return {ok:true,error:"",entries:out,pgp,skipped,rows:n,flags,unmappedCols};}
+/* v157: Transfer discrepancy check for CSV import */
+const CSV_PAY_ALIAS={pay:["gross","pay","totalpay","wages","earnings","grosspay","totalgross","shiftpay"],travelPay:["travelpay"],mileagePay:["mileagepay","mileageallowance"]};
+const csvMoney=n=>(n<0?"-$"+Math.abs(n).toFixed(2):"$"+Number(n).toFixed(2));
+function csvKnownHead(k){if(!k)return true;for(const f in CSV_ALIAS)if(CSV_ALIAS[f].includes(k))return true;for(const f in CSV_PAY_ALIAS)if(CSV_PAY_ALIAS[f].includes(k))return true;return false;}
+function csvContractRates(job,shift,date){const out=[];const add=x=>{if(x!=null&&isFinite(x)&&!out.some(y=>Math.abs(y-x)<0.005))out.push(Math.round(x*100)/100);};
+ if(isCwog({job})){for(const k of ["day","night"]){add(CWOG_PAY[k].r);add(CWOG_PAY[k].o);}add(84.96);add(65.35);return {known:true,rates:out,cur:null};}
+ const g=jobClass(job);if(!g)return {known:false,rates:out,cur:null};
+ const P=ratePeriod(date);for(const PP of RATE_PERIODS)for(const [t] of TIERS){const a=defaultRates(job,shift,t,PP.id);if(a){add(a.rate);add(a.otRate);}}
+ const cur=[];for(const [t] of TIERS){const a=defaultRates(job,shift,t,date);if(a&&a.rate!=null)cur.push(a.rate);}
+ return {known:true,rates:out,cur,period:P&&P.label};}
+function csvCheckEntry(e,r,map,rowNo,flags){const tag="Row "+rowNo+" ("+e.date+")";
+ const col=f=>{for(const a of CSV_PAY_ALIAS[f]){const i=(map._keys||[]).indexOf(a);if(i>=0)return csvUnesc(r[i]);}return "";};
+ const pv=csvNumIn(col("pay"));
+ if(pv!=null&&!isNaN(pv)){const p=entryPay(e);if(p==null)flags.push(tag+": CSV pay "+csvMoney(pv)+" but Longshore Life can't calculate pay for this shift (no rate).");
+  else{const tp=travelPay(e)||0,mp=mileagePay(e)||0,cands=[p,p+tp,p+tp+mp];const best=cands.reduce((b,c)=>Math.abs(c-pv)<Math.abs(b-pv)?c:b,cands[0]);const d=Math.round((pv-best)*100)/100;
+   if(Math.abs(d)>0.05)flags.push(tag+": CSV pay "+csvMoney(pv)+" vs Longshore Life "+csvMoney(best)+" ("+(d>0?"+":"-")+csvMoney(Math.abs(d)).replace("$","$")+")");}}
+ const tv=csvNumIn(col("travelPay"));if(tv!=null&&!isNaN(tv)){const t=travelPay(e)||0,d=Math.round((tv-t)*100)/100;if(Math.abs(d)>0.05)flags.push(tag+": CSV travel pay "+csvMoney(tv)+" vs Longshore Life "+csvMoney(t)+" ("+(d>0?"+":"-")+"$"+Math.abs(d).toFixed(2)+")");}
+ const mv=csvNumIn(col("mileagePay"));if(mv!=null&&!isNaN(mv)){const m=mileagePay(e)||0,d=Math.round((mv-m)*100)/100;if(Math.abs(d)>0.05)flags.push(tag+": CSV mileage pay "+csvMoney(mv)+" vs Longshore Life "+csvMoney(m)+" ("+(d>0?"+":"-")+"$"+Math.abs(d).toFixed(2)+")");}
+ if(e.rate!==""&&e.job){const C=csvContractRates(e.job,e.shift,e.date),rv=num(e.rate);
+  if(C.known&&C.rates.length&&!C.rates.some(x=>Math.abs(x-rv)<=0.05)){const list=(C.cur&&C.cur.length?C.cur:C.rates);const near=list[0]; /* full-rate (4,001+) contract rate for that date + shift */
+   flags.push(tag+": CSV rate "+csvMoney(rv)+" vs contract rate "+csvMoney(near)+" ("+(C.period?C.period+", ":"")+(jobLabel(e.job)||e.job)+", "+e.shift+" shift)");}}
+}
+function csvTransferReport(res,extra){const flags=(res.flags||[]).concat(extra||[]),un=res.unmappedCols||[];
+ const L=["Longshore Life transfer check: "+(flags.length?flags.length+" discrepanc"+(flags.length===1?"y":"ies")+" flagged":"No discrepancies found")];
+ if(un.length)L.push("Columns not brought over: "+un.join(", "));
+ flags.forEach(x=>L.push("- "+x));return L.join("\n");}
+const csvSig=e=>[e.date,e.shift||"1st",String(e.pier||"").trim().toLowerCase(),String(e.employer||"").trim().toLowerCase(),String(e.vessel||"").trim().toLowerCase(),String(e.job||"").trim().toLowerCase(),csvR2(num(e.hours)),csvR2(effOT(e))].join("|");
+/* Merge imported shifts into current ones, skipping shifts already logged (same date, shift, pier, employer, vessel, job, hours and OT). */
+function csvMergeEntries(cur,inc){const have=new Map();for(const e of cur){const k=csvSig(e);have.set(k,(have.get(k)||0)+1);}
+ const used=new Map(),add=[];let dup=0;
+ for(const e of inc){const k=csvSig(e),u=used.get(k)||0;if(u<(have.get(k)||0)){used.set(k,u+1);dup++;continue;}add.push(e);}
+ return {entries:cur.concat(add),added:add.length,dup};}
+const CSV_SAMPLE_NAME="longshore-life-sample-shifts.csv";
+function csvSampleText(){return ["Date,Shift,Pier,Employer,Vessel,Job,Start,End,Hours,OT,Rate,Miles,Subsistence,Notes",
+ "12/19/2026,Day,Pier 5,,Example vessel,Stevedore,08:00,17:00,8,0,54.85,,,Sample row - replace with your shifts",
+ "\"Dec 20, 2026\",Night,Terminal 18,,,Lasher,,,9,1,,,,\"Regular Hours + Overtime Hours also work\""].join("\r\n")+"\r\n";}
+
 /* ===== v30 features: pure logic (tested in node) ===== */
 const rd2=x=>Math.round(x*100)/100;
 /* ===== v35: travel/mileage, report, rates version, year summary, tour (pure, tested in node) ===== */
-const APP_VERSION="v156",CACHE_VERSION="l19hours-v156"; /* v156: official WA inter-port travel schedule (eff. Oct 1, 2026) + subsistence. v155: PMA payroll year ends the last Friday on or before Dec 25 (2027 starts Sat Dec 26, 2026); travel pay and mileage are paid 1 payroll week late. */ /* v154: calendar shows Day/Night shift for PGP and CWOG availability, in colors distinct from worked shifts, plus a "Must sign in at hall" note. */ /* v153: calendar shows CWOG for clerk locals and PGP for non-clerk locals. */ /* v152: Travel tab (port-to-port travel time + mileage from the last port worked). */ /* keep CACHE_VERSION equal to the cache name in sw.js */
+const APP_VERSION="v157",CACHE_VERSION="l19hours-v157"; /* v156: official WA inter-port travel schedule (eff. Oct 1, 2026) + subsistence. v155: PMA payroll year ends the last Friday on or before Dec 25 (2027 starts Sat Dec 26, 2026); travel pay and mileage are paid 1 payroll week late. */ /* v154: calendar shows Day/Night shift for PGP and CWOG availability, in colors distinct from worked shifts, plus a "Must sign in at hall" note. */ /* v153: calendar shows CWOG for clerk locals and PGP for non-clerk locals. */ /* v152: Travel tab (port-to-port travel time + mileage from the last port worked). */ /* keep CACHE_VERSION equal to the cache name in sw.js */
 /* v151: on-phone safety copies trimmed to the newest 3 (was up to ~80 across kinds); automatic copies at most every 30 min; no separate daily checkpoint; app-start copy only when data changed. */
 /* v150: UT man = Skill 1 pay (same as Sweeper), 8 h default; one-time fill of blank-rate saved UT man shifts. */
 /* v149: Founding Tester pass. Lifetime-free hook for a future paywall. Stored on this phone (l19.foundingTester: tester id + date) and included in backups with other l19.* settings. The app stores only SHA-256 hashes of personal codes, mapped to labels T01–T12. A revoked-list array can turn a code off in a later version. Redeem is single-use across devices via Firestore testerClaims (create-only). */
@@ -2943,6 +3108,36 @@ $("imp").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;let txt0=""
  if(!mg)l19Guard.allow++;try{try{const o=JSON.parse(txt0);if(o&&Array.isArray(o.stubs)){const cur=stubsGet(),mp=new Map(cur.map(x=>[x.week,x]));o.stubs.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.week||"")).forEach(x=>mp.set(x.week,x));LSset(STB,JSON.stringify([...mp.values()]));}if(o&&num(o.startHours)>0&&num(LS(STH,"0"))===0){LSset(STH,String(num(o.startHours)));$("sth").value=num(o.startHours);}if(o&&(o.setupDone===true||inc.length))LSset(SUD,"1");if(o&&LS(TMODE,"")===""&&(o.tierMode==="auto"||o.tierMode==="manual"))LSset(TMODE,o.tierMode);if(o&&TIERS.some(x=>x[0]===o.tier)&&LS("l19hours.tier","")==="")LSset("l19hours.tier",o.tier);if(o&&PIERS.includes(o.defPier)&&!LS(DPIER,""))LSset(DPIER,o.defPier);if(o&&typeof o.defJob==="string"&&o.defJob&&!LS(DJOB,""))LSset(DJOB,o.defJob);if(o&&Array.isArray(o.needs)){const nm=$("merge").checked?needsMerge(needsList(),o.needs):needsClean(o.needs);LSset(NDK,JSON.stringify(nm));}if(o&&cleanPhone(o.ba)&&!LS(DSP,"")){LSset(DSP,cleanPhone(o.ba));}if(o&&hasV(o.mileRate)&&LS(MRK,"")===""){LSset(MRK,String(num(o.mileRate)));loadMileRate();}if(o&&o.tourDone===true)LSset(TOURK,"1");if(o&&o.settings)l19SettingsImport(o.settings,!$("merge").checked);if(o&&typeof o.foundingTester==="string"&&o.foundingTester&&(!($("merge")&&$("merge").checked)||!LS(FT_KEY,"")))LSset(FT_KEY,o.foundingTester);if(typeof ftUI==="function")ftUI();if(o&&Array.isArray(o.pgp))pgpSave($("merge").checked?pgpMerge(pgpList(),o.pgp):o.pgp);if(o&&o.pgpFiled&&typeof o.pgpFiled==="object"&&!Array.isArray(o.pgpFiled)){const fm=$("merge").checked?{...pgpFiledMap(),...o.pgpFiled}:o.pgpFiled;try{localStorage.setItem(PGPF_KEY,JSON.stringify(fm));}catch(e){}}if(o&&typeof o.ratesSeen==="string"&&o.ratesSeen&&!LS(RSEEN,""))LSset(RSEEN,o.ratesSeen);if(o&&o.pegs&&typeof o.pegs==="object"){LSset(PGK,JSON.stringify($("merge").checked?pegsMerge(lsJson(PGK,null),o.pegs):pegsClean(o.pegs)));if(o.pegsNight&&typeof o.pegsNight==="object")LSset(PGKN,JSON.stringify($("merge").checked&&lsJson(PGKN,null)?pegsMerge(lsJson(PGKN,null),o.pegsNight):pegsClean(o.pegsNight)));if(typeof pgD!=="undefined"){pgD=pegsLoad();pgClose();pgRender();}}if(o&&o.equip&&typeof o.equip==="object"){LSset(EQK,JSON.stringify($("merge").checked?eqMerge(lsJson(EQK,null),o.equip):eqClean(o.equip)));if(typeof eqB!=="undefined"){eqB=eqLoad();pgRender();}}if(o&&o.gear&&typeof o.gear==="object"){try{localStorage.setItem("l19.gear",JSON.stringify({v:1,cards:gearStoreMerge((lsJson("l19.gear",null)||{}).cards,o.gear)}));}catch(_){}}if(typeof renderNeeds==="function"){renderNeeds();renderDispatch();}if(typeof tierUI==="function")tierUI();}catch(_){}entries=$("merge").checked?mergeEntries(entries,inc):inc;cwogMigrate(entries);hootMigrate(entries);utRateMigrate(entries,utRateTier(entries));save();refreshEmp();$("msg").textContent="Imported "+inc.length+" entries.";}
  finally{if(!mg)l19Guard.allow--;}}
  catch(e){$("msg").textContent=e&&e.l19?"Import NOT saved: "+e.message:"Import failed: not a valid backup file.";}ev.target.value="";};
+function csvDiscShow(res,extra){const box=$("csvDisc");if(!box)return;const flags=((res&&res.flags)||[]).concat(extra||[]),un=(res&&res.unmappedCols)||[];
+ if(!res||(!res.ok&&!flags.length&&!un.length)){box.classList.add("hide");return;}
+ box.classList.remove("hide");const n=flags.length+un.length;const h=$("csvDiscH");
+ h.textContent=n?"Transfer check: "+n+" discrepanc"+(n===1?"y":"ies")+" flagged":"Transfer check: No discrepancies found";
+ box.style.borderColor=n?"#d9a400":"#3a9a5b";box.style.background=n?"rgba(217,164,0,.12)":"rgba(58,154,91,.10)";
+ const u=$("csvDiscU");u.textContent=un.length?"Columns not brought over: "+un.join(", "):"";u.style.display=un.length?"":"none";
+ const ul=$("csvDiscL"),show=flags.slice(0,15);ul.innerHTML=show.map(x=>"<li>"+esc(x)+"</li>").join("")+(flags.length>15?"<li>…and "+(flags.length-15)+" more (see Copy report)</li>":"");ul.style.display=flags.length?"":"none";
+ box.dataset.report=csvTransferReport(res,extra);}
+if($("csvDiscCopy"))$("csvDiscCopy").onclick=async()=>{const t=$("csvDisc").dataset.report||"";try{await navigator.clipboard.writeText(t);$("csvDiscCopy").textContent="Copied";setTimeout(()=>{$("csvDiscCopy").textContent="Copy report";},1500);}catch(e){prompt("Copy this report:",t);}};
+const csvImpApply=async(txt,mg)=>{const res=entriesFromCSV(txt);
+ if(!res.ok){$("msg").textContent="Import failed: "+res.error+" Nothing was changed.";csvDiscShow(res,[]);return res;}
+ const cur=entries,mres=mg?csvMergeEntries(cur,res.entries):{entries:res.entries,added:res.entries.length,dup:0};
+ const pgCur=pgpList();let pgNext=null,pgAdd=0;
+ if(res.pgp.length){if(mg){pgNext=pgpMerge(pgCur,res.pgp);pgAdd=pgNext.length-pgCur.length;}else{pgNext=pgpClean(res.pgp);pgAdd=pgNext.length;}}
+ const pl=(n,w)=>n+" "+w+(n===1?"":"s");
+ if(!confirm(mg?"Merge "+pl(res.entries.length,"shift")+(res.pgp.length?" and "+pl(res.pgp.length,"PGP day"):"")+" from this CSV with the "+cur.length+" on this phone?"+(mres.dup?" "+mres.dup+" already logged won't be added again.":""):"Replace ALL "+cur.length+" shifts on this phone with the "+pl(res.entries.length,"shift")+" in this CSV?"))return res;
+ try{await l19Protect("before import");}catch(pe){$("msg").textContent="Couldn't save a safety copy first, so nothing was imported.";return res;}
+ if(!mg)l19Guard.allow++;
+ try{entries=mres.entries;cwogMigrate(entries);hootMigrate(entries);utRateMigrate(entries,utRateTier(entries));save();if(pgNext)pgpSave(pgNext);if(entries.length)LSset(SUD,"1");refreshEmp();
+  try{renderWeek();renderHist();}catch(_){}
+  let msg=mg?"Imported "+pl(mres.added,"shift"):"Imported "+pl(res.entries.length,"shift")+" (replaced "+pl(cur.length,"shift")+")";
+  const bits=[];if(mg&&mres.dup)bits.push(mres.dup+" already logged");if(res.skipped)bits.push(res.skipped+" skipped");
+  if(bits.length)msg+=" ("+bits.join(", ")+")";msg+=".";
+  if(res.pgp.length)msg+=" PGP days: "+(mg?pgAdd+" added"+(res.pgp.length-pgAdd?", "+(res.pgp.length-pgAdd)+" already saved":"")+".":pgAdd+" saved.");
+  $("msg").textContent=msg;const extra=[];if(mg&&mres.dup)extra.push(mres.dup+" row"+(mres.dup===1?"":"s")+" matched shifts already logged and "+(mres.dup===1?"was":"were")+" not added again (Merge).");csvDiscShow(res,extra);}
+ catch(e){$("msg").textContent=e&&e.l19?"Import NOT saved: "+e.message:"Import failed: couldn't save the imported shifts.";}
+ finally{if(!mg)l19Guard.allow--;}
+ return res;};
+if($("impCsv"))$("impCsv").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const txt=await f.text();await csvImpApply(txt,$("merge").checked);}catch(e){$("msg").textContent="Import failed: couldn't read this CSV file.";}ev.target.value="";};
+if($("csvTpl"))$("csvTpl").onclick=async()=>{const r=await shareFile(CSV_SAMPLE_NAME,"text/csv",csvSampleText());if($("msg"))$("msg").textContent=r==="cancel"?"":r==="shared"?"Sample CSV shared.":"Sample CSV downloaded.";};
 $("wipe").onclick=()=>{if(confirm("Delete ALL shifts on this device? Export a backup first.")&&confirm("Really delete everything?")){entries=[];save();LSset(STB,"[]");LSset(NDK,"[]");try{localStorage.removeItem(PGK);localStorage.removeItem(PGKN);}catch(e){}pgD=pegsLoad();pgClose();pgRender();lAll().then(a=>(a||[]).filter(r=>String(r.k).startsWith("peg|")).forEach(r=>lDel(r.id))).then(refreshPegPic).catch(()=>{});renderNeeds();$("msg").textContent="All data deleted.";}};
 /* v66: every page, sheet and overlay opens at the top of the screen. pageTop() resets the window (and the
    scrolling element), overlays added to <body> get their own scroll box reset, and Chrome's own scroll
@@ -5794,6 +5989,7 @@ if(typeof document!=="undefined"&&document.getElementById("tsz")){(function(){va
 var v="normal";try{v=localStorage.getItem(K)||"normal"}catch(e){}ap(v);
 document.querySelectorAll("#tsz button").forEach(function(b){b.onclick=function(){try{localStorage.setItem(K,b.dataset.ts)}catch(e){}ap(b.dataset.ts)}});})();}
 if(typeof module!=="undefined")Object.assign(module.exports,{TV_PORTS,TV_MI,TV_LAST_KEY,TV_MI_KEY,tvNorm,tvHomePort,tvPorts,tvPairKey,tvTravelHours,tvMilesClean,tvOneWay,tvIsOverride,tvCalc,tvShiftFill,tvLastGet,tvLastSet,tvMilesGet,tvMilesSet,l19SettingsExport,l19SettingsImport,TV_OFF,TV_OFF_LABEL,TV_OFF_TT,tvOfficial,tvSplit,tvSeasonKey});
+if(typeof module!=="undefined")Object.assign(module.exports,{parseCSVRows,csvHeaderMap,parseCsvDate,csvShift,csvJob,entriesFromCSV,csvMergeEntries,csvSig,csvSampleText,CSV_SAMPLE_NAME,csvTransferReport,csvContractRates});
 </script>
 <script data-goatcounter="https://longshorelife.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
