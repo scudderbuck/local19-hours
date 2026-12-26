@@ -20,9 +20,9 @@ function visibleChunks(src){
 }
 
 t("version is v152 and the service worker cache name matches",()=>{
-  A.ok(html.includes('var L19_BOOT_VER="v152"'));
-  A.ok(html.includes('const APP_VERSION="v152",CACHE_VERSION="l19hours-v152"'));
-  A.ok(sw.includes('const C="l19hours-v152"'));
+  A.ok(html.includes('var L19_BOOT_VER="v153"'));
+  A.ok(html.includes('const APP_VERSION="v153",CACHE_VERSION="l19hours-v153"'));
+  A.ok(sw.includes('const C="l19hours-v153"'));
   A.ok(!sw.includes('const C="l19hours-v139"'));
 });
 

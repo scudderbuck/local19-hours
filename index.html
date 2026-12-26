@@ -873,7 +873,7 @@ body.gopen{overflow:hidden}
    Before any version's migration code below touches storage, every app key (all localStorage keys starting "l19") is copied in memory;
    on a version change that copy is saved to a separate IndexedDB database ("l19safety", last 6 kept) so Backup > "Restore previous data" can bring it back.
    Nothing here ever deletes or renames an app key. */
-var L19_BOOT_VER="v152",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
+var L19_BOOT_VER="v153",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
 function l19Keys(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("l19")===0&&k!==L19_VER_KEY)o[k]=localStorage.getItem(k);}}catch(e){}return o;}
 var l19Boot={prev:null,snap:null,err:null};
 try{if(typeof localStorage!=="undefined"){l19Boot.prev=localStorage.getItem(L19_VER_KEY);if(l19Boot.prev!==L19_BOOT_VER){var s0=l19Keys();if(Object.keys(s0).length)l19Boot.snap=s0;else{try{localStorage.setItem(L19_VER_KEY,L19_BOOT_VER);}catch(e){}}}}}catch(e){}
@@ -1165,7 +1165,8 @@ const NL_KEY="l19.nightList";function nightListOn(){try{return localStorage.getI
    v116: an ESTIMATE is shown on the week card (pgpEstimate, Daniel's 80% rule, labelled "verify"); nothing is stored. */
 const PGP_KEY="l19.pgp",PGPF_KEY="l19.pgpFiled",PGP_LABEL="PGP: available, no job",PGP_SHORT="PGP: available",PGP_JOB="PGP available (no job)",
  PGP_REMIND="File PGP on paper at the hall — PMA approves only if no work was provided.";
-function pgpOn(n){return localId(n)==="19";}
+/* v153: PGP is the longshore/foremen counterpart of clerk CWOG: on for every local that is not a clerk local (was Local 19 only). Saved PGP markers are never deleted. */
+function pgpOn(n){return !isClerkLocal(n===undefined?curLocal():n);}
 function pgpSh(s){return s==="1st"||s==="day"?"day":"night";}
 function pgpShLabel(sh){return sh==="day"?"Day":"Night";}
 function pgpClean(a){return Array.isArray(a)?a.filter(m=>m&&typeof m==="object"&&/^\d{4}-\d{2}-\d{2}$/.test(String(m.date||""))&&(m.sh==="day"||m.sh==="night")).map(m=>({id:String(m.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8)),date:m.date,sh:m.sh,note:typeof m.note==="string"?m.note.slice(0,200):"",at:m.at||""})):[];}
@@ -1247,7 +1248,7 @@ function localJobGroups(n){n=localId(n);
   const ex=(OUT_EXTRA[n]||[]).map(j2),pc=["Contract 4.32 jobs (no PMA code)",PCL_JOBS.map(([v,c,k])=>[v,v+" · "+k])];
   const cw=Object.keys(JOBS).filter(g=>g!=="Foreman").map(g=>["PMA "+g+" jobs (coastwide)",JOBS[g].filter(([c,nm])=>!(CA_SHIP_OF[n]&&/\(WA\)/.test(nm))).map(([c,nm])=>[c,c+" "+nm])]);
   if(CA_SHIP_OF[n])cw.push(["PMA codes for other areas",Object.values(JOBS).flat().filter(([c,nm])=>/\(WA\)/.test(nm)).map(([c,nm])=>[c,c+" "+nm.replace(/\s*\(WA\)/,"")])]); /* v97: kept (old shifts never lose a job), area tag dropped */
-  const ck=["Local "+n+" clerk jobs (PCCCD)",[...CLERK_JOBS,...SEATTLE_JOBS.filter(j=>CLERK_SEATTLE.includes(j[0]))].map(([v,c,k])=>[v,v+" · "+(CLASS_SHORT[k]||k)])];
+  const ck=["Local "+n+" clerk jobs (PCCCD)",(K==="clerk"?[[CWOG_JOB,CWOG_JOB+" · day/night pay"]]:[]).concat([...CLERK_JOBS,...SEATTLE_JOBS.filter(j=>CLERK_SEATTLE.includes(j[0]))]).map(([v,c,k])=>[v,v+" · "+(CLASS_SHORT[k]||k)])];
   const fm=["Local "+n+" walking bosses / foremen (WBF)",[...WBF_JOBS.map(([v])=>[v,v]),...JOBS.Foreman.map(([c,nm])=>[c,c+" "+nm])]];
   const all=["Other job names",[...TAC_JOBS,...SEATTLE_JOBS,...CLERK_JOBS,...WBF_JOBS].map(([v,c])=>[v,v+(c?" · "+c:"")])],fmc=["PMA 30% foreman codes",JOBS.Foreman.map(([c,nm])=>[c,c+" "+nm])];
   const G=K==="clerk"?[ck,...cw,pc,["__c"],fmc,all]:K==="fm"?[fm,["__c"],...cw,pc,ck,all]:[...(ex.length?[["Local "+n+" jobs",ex]]:[]),...cw,...(K==="lsc"||K==="lscf"?[ck]:[]),...(K==="lscf"?[fm]:[]),pc,["__c"],fmc,ck,all];
@@ -1545,7 +1546,7 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 /* ===== v30 features: pure logic (tested in node) ===== */
 const rd2=x=>Math.round(x*100)/100;
 /* ===== v35: travel/mileage, report, rates version, year summary, tour (pure, tested in node) ===== */
-const APP_VERSION="v152",CACHE_VERSION="l19hours-v152"; /* v152: Travel tab (port-to-port travel time + mileage from the last port worked). */ /* keep CACHE_VERSION equal to the cache name in sw.js */
+const APP_VERSION="v153",CACHE_VERSION="l19hours-v153"; /* v153: calendar shows CWOG for clerk locals and PGP for non-clerk locals. */ /* v152: Travel tab (port-to-port travel time + mileage from the last port worked). */ /* keep CACHE_VERSION equal to the cache name in sw.js */
 /* v151: on-phone safety copies trimmed to the newest 3 (was up to ~80 across kinds); automatic copies at most every 30 min; no separate daily checkpoint; app-start copy only when data changed. */
 /* v150: UT man = Skill 1 pay (same as Sweeper), 8 h default; one-time fill of blank-rate saved UT man shifts. */
 /* v149: Founding Tester pass. Lifetime-free hook for a future paywall. Stored on this phone (l19.foundingTester: tester id + date) and included in backups with other l19.* settings. The app stores only SHA-256 hashes of personal codes, mapped to labels T01–T12. A revoked-list array can turn a code off in a later version. Redeem is single-use across devices via Firestore testerClaims (create-only). */
@@ -2795,7 +2796,7 @@ $("pgpS").onclick=()=>{const date=$("date").value,sh=pgpCur();if(!/^\d{4}-\d{2}-
  $("pgpP").classList.add("hide");$("pgpB").setAttribute("aria-expanded","false");pgpMsg("Saved: "+d+" – PGP available, no job. Not a paid shift (0 h, $0). Remember the paper at the hall.");};
 /* delete a PGP marker from Week or History */
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-pgx]");if(!b)return;const id=b.dataset.pgx,m=pgpList().find(x=>x.id===id);if(!m)return;
- if(!confirm("Delete PGP day "+pgpDay(m)+"?"))return;pgpSave(pgpList().filter(x=>x.id!==id));if(curV==="week")renderWeek();else if(curV==="hist")renderHist();});
+ if(!confirm("Delete PGP day "+pgpDay(m)+"?"))return;pgpSave(pgpList().filter(x=>x.id!==id));if(curV==="week")renderWeek();else if(curV==="hist")renderHist();if(typeof popEl!=="undefined"&&popEl)paintCalPop("pX");});
 setTimeout(()=>{onWidth(pgpFit);pgpUI();new MutationObserver(pgpFit).observe(document.documentElement,{attributes:true,attributeFilter:["data-ts"]});},0);
 function nlUI(){const on=nightListOn(),r=$("nlRow"),b=$("nlB");if(!r)return;r.classList.toggle("hide",curLocal()!=="52");b.setAttribute("aria-checked",String(on));b.querySelector(".nls").textContent=on?"On":"Off";}
 $("nlB").onclick=()=>{try{localStorage.setItem(NL_KEY,nightListOn()?"0":"1");}catch(e){}nlUI();if(!editId){rateDirty=false;applyDefaults();}};setTimeout(nlUI,0);
@@ -2808,7 +2809,7 @@ setTimeout(()=>onWidth(()=>{if(isCwog($("job").value))cwogDN();}),0);
 document.querySelectorAll("#cwogH [data-cw]").forEach(b=>b.onclick=()=>{$("shift").value=b.dataset.cw;rateDirty=false;applyDefaults();otHint();cwogDN();});
 $("shift").addEventListener("change",()=>{if(isCwog($("job").value))cwogDN();});
 function cwogWkUI(){const e=$("cwogWk");if(!e)return;const o=editId?entries.find(x=>x.id===editId):null,on=isCwog($("job").value)&&isWknd($("date").value)&&!(o&&isCwog(o)&&o.date===$("date").value);e.classList.toggle("hide",!on);}
-function cwogUI(fill){nlUI();pgpUI();cwogWkUI();const on=isCwog($("job").value),b=$("cwogB"),show52=curLocal()==="52";if(b){b.classList.toggle("hide",!show52&&!on);b.setAttribute("aria-pressed",String(on));}cwogFit();$("cwogH").classList.toggle("hide",!on);cwogPier(on);
+function cwogUI(fill){nlUI();pgpUI();cwogWkUI();const on=isCwog($("job").value),b=$("cwogB"),show52=isClerkLocal();/* v153: clerk locals */if(b){b.classList.toggle("hide",!show52&&!on);b.setAttribute("aria-pressed",String(on));}cwogFit();$("cwogH").classList.toggle("hide",!on);cwogPier(on);
  if(on&&fill){$("shift").value="2nd";$("hrs").value=CWOG_HRS;hrsAuto=null;$("ot").value="";$("pier").value="";$("pierC").classList.add("hide");rateDirty=false;applyDefaults();}if(on)cwogDN();otHint();}
 $("job").onchange=()=>{$("jobC").classList.toggle("hide",$("job").value!=="__c");const c=isCwog($("job").value);applyDefaults();if(!c)pierHrs();cwogUI(c);};
 /* fit the CWOG button on one line: shrink the text (not under 14px), then the short label; the full name stays in aria-label */
@@ -2972,12 +2973,12 @@ function dayInfoHtml(d,nopay){const di=dayInfo(entries,d,pgpOn(curLocal())?pgpLi
  return (it||pg?it+pg+tot:'<div class="mut">No shifts logged this day.</div>');}
 function calPopHtml(){const y=+pm.slice(0,4),mo=+pm.slice(5)-1,wk=monthGrid(y,mo),dt=dayTotals(entries),today=fmtDate(new Date());
  const head=["Sat","Sun","Mon","Tue","Wed","Thu","Fri"].map(d=>`<div class="wdh" aria-hidden="true">${d}</div>`).join("");
- const cw=new Set(cwogDays(entries,"","",true).map(e=>e.date)),cells=wk.map(r=>r.map(c=>{const t=dt[c.date],hl=holLabel(c.date);return `<button type="button" class="cd${c.inMonth?"":" out"}${c.date===today?" today":""}${c.date===pd?" sel":""}${cw.has(c.date)?(isWknd(c.date)?" cw cwx":" cw"):""}${hl?" hol":""}${isStopWork(c.date,curLocal())?" sw":""}" data-pd="${c.date}" aria-pressed="${c.date===pd}" aria-label="${esc(shDate(c.date))}${c.date===today?", today":""}${cw.has(c.date)?(isWknd(c.date)?", CWOG on a weekend, not paid":", CWOG day, no work provided"):""}${hl?", holiday: "+esc(hl):""}${isStopWork(c.date,curLocal())?", "+SW_LABEL:""}${t?", "+r2(t.hours)+" hours":""}"><span>${c.day}${cw.has(c.date)?'<span class="cwm" aria-hidden="true"> C'+(isWknd(c.date)?"✕":"")+'</span>':""}${hl?'<span class="hm" aria-hidden="true"> ★</span>':""}${isStopWork(c.date,curLocal())?'<span class="swm" aria-hidden="true"> ◆</span>':""}</span>${t?`<small><span class="dot"></span>${r2(t.hours)}</small>`:""}</button>`}).join("")).join("");
+ const cw=new Set(cwogDays(entries,"","",true).map(e=>e.date)),pg=calPgpSet(),cells=wk.map(r=>r.map(c=>{const t=dt[c.date],hl=holLabel(c.date);return `<button type="button" class="cd${c.inMonth?"":" out"}${c.date===today?" today":""}${c.date===pd?" sel":""}${calCwCls(c.date,cw,pg)}${hl?" hol":""}${isStopWork(c.date,curLocal())?" sw":""}" data-pd="${c.date}" aria-pressed="${c.date===pd}" aria-label="${esc(shDate(c.date))}${c.date===today?", today":""}${calCwAria(c.date,cw,pg)}${hl?", holiday: "+esc(hl):""}${isStopWork(c.date,curLocal())?", "+SW_LABEL:""}${t?", "+r2(t.hours)+" hours":""}"><span>${c.day}${calCwBadge(c.date,cw,pg)}${hl?'<span class="hm" aria-hidden="true"> ★</span>':""}${isStopWork(c.date,curLocal())?'<span class="swm" aria-hidden="true"> ◆</span>':""}</span>${t?`<small><span class="dot"></span>${r2(t.hours)}</small>`:""}</button>`}).join("")).join("");
  let foot="";if(pd){const l=entries.filter(e=>e.date===pd),h=l.reduce((x,e)=>x+(wkxCwog(e)?0:num(e.hours)),0);
-  foot=`<div class="pf" aria-live="polite">${isHol(pd)?`<div class="hbad">🎉 ${esc(holLabel(pd))}</div>`:""}<b>${esc(shDate(pd))}${l.length?" · "+r2(h)+"h":""}</b>${dayInfoHtml(pd,hidePay)}${cwogDayHtml(pd)}<div class="row">${popMode==="add"?'<button type="button" class="p" id="pUse">Use this date</button>':'<button type="button" class="p" id="pAdd">＋ Add shift</button>'}<button type="button" id="pDone">Close</button></div></div>`;}
+  foot=`<div class="pf" aria-live="polite">${isHol(pd)?`<div class="hbad">🎉 ${esc(holLabel(pd))}</div>`:""}<b>${esc(shDate(pd))}${l.length?" · "+r2(h)+"h":""}</b>${dayInfoHtml(pd,hidePay)}${calDayHtml(pd,pgpOn(curLocal()))}<div class="row">${popMode==="add"?'<button type="button" class="p" id="pUse">Use this date</button>':'<button type="button" class="p" id="pAdd">＋ Add shift</button>'}<button type="button" id="pDone">Close</button></div></div>`;}
  return `<div role="dialog" aria-modal="true" aria-labelledby="pT"><div class="ph"><h3 id="pT">Calendar</h3><button type="button" id="pX" aria-label="Close calendar">✕</button></div>
  <div class="card nav"><button type="button" id="pP" aria-label="Previous month">◀</button><div class="t">${MON[mo]} ${y}</div><button type="button" id="pN" aria-label="Next month">▶</button></div>
- <div class="cal">${head}${cells}</div>${cwogMonthHtml(pm)}${foot}</div>`;}
+ <div class="cal">${head}${cells}</div>${calMonthHtml(pm)}${foot}</div>`;}
 let popMode="hist";
 function openCalPop(mode,d){if(popEl)return;popMode=mode||"hist";if(d)pd=d;pm=(pd||selDate||fmtDate(new Date())).slice(0,7);if(!pd)pd=null;popEl=document.createElement("div");popEl.className="cpop";popEl.onclick=ev=>{if(ev.target===popEl)closeCalPop();};
  document.body.appendChild(popEl);try{history.pushState({l19cal:1},"");}catch(e){}
@@ -2997,12 +2998,12 @@ function searchResults(){if(!searchActive(sf))return "";const l=searchEntries(en
  return `<div class="card" aria-live="polite"><h3 style="margin-top:0">${l.length} match${l.length===1?"":"es"}</h3><div class="mut">${r2(t.hours)}h total${hidePay?"":" · pay est. "+(pay?money(payTotal(t)):"–")}</div></div>`+l.map(e=>`<div class="mut" style="margin:6px 2px 2px;font-weight:700">${esc(shDate(e.date))}</div>`+entRow(e)).join("");}
 function calView(){const y=+cm.slice(0,4),mo=+cm.slice(5)-1,wk=monthGrid(y,mo),dt=dayTotals(entries),today=fmtDate(new Date());
  const head=["Sat","Sun","Mon","Tue","Wed","Thu","Fri"].map(d=>`<div class="wdh" aria-hidden="true">${d}</div>`).join("");
- const cw=new Set(cwogDays(entries,"","",true).map(e=>e.date)),cells=wk.map(r=>r.map(c=>{const t=dt[c.date],hl=holLabel(c.date);return `<button type="button" class="cd${c.inMonth?"":" out"}${c.date===today?" today":""}${c.date===cd?" sel":""}${cw.has(c.date)?(isWknd(c.date)?" cw cwx":" cw"):""}${hl?" hol":""}${isStopWork(c.date,curLocal())?" sw":""}" data-cd="${c.date}" aria-pressed="${c.date===cd}" aria-label="${esc(shDate(c.date))}${c.date===today?", today":""}${cw.has(c.date)?(isWknd(c.date)?", CWOG on a weekend, not paid":", CWOG day, no work provided"):""}${hl?", holiday: "+esc(hl):""}${isStopWork(c.date,curLocal())?", "+SW_LABEL:""}${t?", "+r2(t.hours)+" hours":""}"><span>${c.day}${cw.has(c.date)?'<span class="cwm" aria-hidden="true"> C'+(isWknd(c.date)?"✕":"")+'</span>':""}${hl?'<span class="hm" aria-hidden="true"> ★</span>':""}${isStopWork(c.date,curLocal())?'<span class="swm" aria-hidden="true"> ◆</span>':""}</span>${t?`<small><span class="dot"></span>${r2(t.hours)}</small>`:""}</button>`}).join("")).join("");
+ const cw=new Set(cwogDays(entries,"","",true).map(e=>e.date)),pg=calPgpSet(),cells=wk.map(r=>r.map(c=>{const t=dt[c.date],hl=holLabel(c.date);return `<button type="button" class="cd${c.inMonth?"":" out"}${c.date===today?" today":""}${c.date===cd?" sel":""}${calCwCls(c.date,cw,pg)}${hl?" hol":""}${isStopWork(c.date,curLocal())?" sw":""}" data-cd="${c.date}" aria-pressed="${c.date===cd}" aria-label="${esc(shDate(c.date))}${c.date===today?", today":""}${calCwAria(c.date,cw,pg)}${hl?", holiday: "+esc(hl):""}${isStopWork(c.date,curLocal())?", "+SW_LABEL:""}${t?", "+r2(t.hours)+" hours":""}"><span>${c.day}${calCwBadge(c.date,cw,pg)}${hl?'<span class="hm" aria-hidden="true"> ★</span>':""}${isStopWork(c.date,curLocal())?'<span class="swm" aria-hidden="true"> ◆</span>':""}</span>${t?`<small><span class="dot"></span>${r2(t.hours)}</small>`:""}</button>`}).join("")).join("");
  const mt=entries.filter(e=>e.date.slice(0,7)===cm).reduce((x,e)=>x+(wkxCwog(e)?0:num(e.hours)),0);
  let det="";if(cd){const l=entries.filter(e=>e.date===cd).sort((a,b)=>a.shift<b.shift?1:-1);
-  det=`<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">${esc(shDate(cd))}${l.length?" · "+r2(l.reduce((x,e)=>x+(wkxCwog(e)?0:num(e.hours)),0))+"h":""}</h3><button type="button" class="p" id="cadd">＋ Add</button></div>${isHol(cd)?`<div class="holb">${holHtml(cd,false)}</div>`:""}${isStopWork(cd,curLocal())?`<div class="swb"><b>◆ ${SW_LABEL}</b>: Local 19 stop‑work meeting, no night‑side work.</div>`:""}${l.length?"":'<p class="mut" style="margin:8px 0 0">No shifts this day.</p>'}</div>`+cwogDayHtml(cd)+l.map(entRow).join("")+(l.length?`<div class="card"><button type="button" id="cgo">Show in list</button></div>`:"");}
+  det=`<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">${esc(shDate(cd))}${l.length?" · "+r2(l.reduce((x,e)=>x+(wkxCwog(e)?0:num(e.hours)),0))+"h":""}</h3><button type="button" class="p" id="cadd">＋ Add</button></div>${isHol(cd)?`<div class="holb">${holHtml(cd,false)}</div>`:""}${isStopWork(cd,curLocal())?`<div class="swb"><b>◆ ${SW_LABEL}</b>: Local 19 stop‑work meeting, no night‑side work.</div>`:""}${l.length?"":'<p class="mut" style="margin:8px 0 0">No shifts this day.</p>'}</div>`+calDayHtml(cd,false)+l.map(entRow).join("")+(l.length?`<div class="card"><button type="button" id="cgo">Show in list</button></div>`:"");}
  return `<div class="card nav"><button id="cp" aria-label="Previous month">◀</button><div class="t">${MON[mo]} ${y}<div class="mut">${r2(mt)}h this month</div></div><button id="cn" aria-label="Next month">▶</button></div>
- <div class="card"><div class="cal">${head}${cells}</div>${cwogMonthHtml(cm)}<div class="jump" style="margin-top:10px">${monthSel("cj",cm)}</div><button type="button" id="cto" class="full" style="margin-top:10px;width:100%">Today</button>${monthHolHtml(cm)}</div>${det}`;}
+ <div class="card"><div class="cal">${head}${cells}</div>${calMonthHtml(cm)}<div class="jump" style="margin-top:10px">${monthSel("cj",cm)}</div><button type="button" id="cto" class="full" style="margin-top:10px;width:100%">Today</button>${monthHolHtml(cm)}</div>${det}`;}
 function upSR(){const el=$("hsr");if(el){el.innerHTML=searchResults();el.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>openEntry(b.dataset.h));}}
 /* v99: shrink-to-fit work runs once per frame and only when the WIDTH changes. Android fires resize for height-only changes (address bar while scrolling, keyboard opening on a text field); those never change a one-line fit. */
 const onWidth=(()=>{const fs=[];let w=window.innerWidth,q=0;window.addEventListener("resize",()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(window.innerWidth===w)return;w=window.innerWidth;fs.forEach(f=>{try{f();}catch(e){}});});},{passive:true});return f=>{fs.push(f);};})();
@@ -3674,7 +3675,8 @@ function pgpCard(){const T=pgpTrack(entries,todayS(),pgpList()),on=pgpOn(curLoca
  <div class="ql1" style="margin-top:10px"><b>Year to date</b> <span class="mut">· ${T.ytd.year}</span></div>
  <div class="ql1"><span class="big">${m?fmtN(T.ytd.hours)+" hrs":money(T.ytd.earn)}</span> <span class="mut">${m?"":"· "+fmtN(T.ytd.hours)+" hrs"}</span></div>
  <div class="ql1 mut" style="margin-top:8px">Estimate: may differ from your check</div></div>`;}
-function cwogOn(){return curLocal()==="52"||entries.some(e=>isCwog(e)||isClerkJob(e.job));}
+/* v153: CWOG is a clerk guarantee: calendar CWOG UI only for clerk locals (kind "clerk": 52, 40, 63, 34). Non-clerk locals get the PGP calendar UI instead. */
+function cwogOn(){return isClerkLocal();}
 function cwogStaleHtml(d){return (d||todayS())>=CWOG_STALE?`<div class="ql1 mut" style="margin-top:4px">⚠ CWOG rates are 2026-27; verify new year</div>`:"";}
 function cwogCard(){if(!cwogOn())return "";const t=todayS(),cq=curQuarter(t),ym=t.slice(0,7),y=t.slice(0,4),m=hidePay,
  S=[["This month",cwogSummary(entries,ym+"-01",ym+"-31",t)],["This quarter",cwogSummary(entries,cq.a,cq.b,t)],["Year to date",cwogSummary(entries,y+"-01-01",t,t)]],
@@ -3696,7 +3698,28 @@ function cwogDayHtml(d){if(!cwogOn())return "";const l=entries.filter(e=>e.date=
  return `<div class="cwbk"><div><b>CWOG: no work provided</b></div><div class="row"><button type="button" data-cwa="1st">Mark Day</button><button type="button" data-cwa="2nd">Mark Night</button></div></div>`;}
 function cwogMonthHtml(m){if(!cwogOn())return "";const x=cwogSummary(entries,m+"-01",m+"-31",todayS()),wx=cwogDays(entries,m+"-01",m+"-31",true).some(e=>isWknd(e.date));
  return `<div class="cwl" aria-label="Calendar key"><span><i class="cwk cwk1"></i>CWOG</span><span><span class="dot"></span>Worked</span><span>★ Holiday</span>${wx?`<span><i class="cwk cwx"></i>Weekend: not paid</span>`:""}</div>`+(x.days?`<div class="cwm2 ql1"><b>CWOG ${x.days} day${x.days===1?"":"s"}</b>${hidePay?"":" · "+money(x.pay)+" est."}</div>`:"");}
-function cwogEvents(root){root.querySelectorAll("[data-cwa]").forEach(b=>b.onclick=()=>cwogMark(root.dataset.d||(popEl?pd:cd),b.dataset.cwa));root.querySelectorAll("[data-cwx]").forEach(b=>b.onclick=()=>cwogDrop(b.dataset.cwx));}
+/* v153: calendar no-work marker. Clerk locals: CWOG (as before). Non-clerk locals: PGP instead of CWOG. */
+function calPgpSet(){return pgpOn(curLocal())?new Set(pgpList().map(m=>m.date)):new Set();}
+function calCwCls(d,cw,pg){const c=cw.has(d),p=pg.has(d);if(!c&&!p)return "";return isWknd(d)&&!(c&&!isWknd(d))?" cw cwx":" cw";}
+function calCwAria(d,cw,pg){let s="";if(cw.has(d))s+=isWknd(d)?", CWOG on a weekend, not paid":", CWOG day, no work provided";if(pg.has(d))s+=isWknd(d)?", PGP on a weekend, not paid":", PGP day, available, no job";return s;}
+function calCwBadge(d,cw,pg){let s="";if(cw.has(d))s+='<span class="cwm" aria-hidden="true"> C'+(isWknd(d)?"✕":"")+'</span>';if(pg.has(d))s+='<span class="cwm" aria-hidden="true"> P'+(isWknd(d)?"✕":"")+'</span>';return s;}
+function pgpMonthHtml(m){const l=pgpList().filter(x=>x.date.slice(0,7)===m),days=new Set(l.filter(x=>!wkxPgp(x)).map(x=>x.date)).size,wx=l.some(x=>isWknd(x.date));
+ const savedCw=cwogDays(entries,m+"-01",m+"-31",true).length>0;/* CWOG saved earlier (e.g. while on a clerk local) still gets its C marker, so keep it in the key */
+ return `<div class="cwl" aria-label="Calendar key"><span><i class="cwk cwk1"></i>PGP</span>${savedCw?`<span><i class="cwm" aria-hidden="true">C</i>CWOG (saved)</span>`:""}<span><span class="dot"></span>Worked</span><span>★ Holiday</span>${wx?`<span><i class="cwk cwx"></i>Weekend: not paid</span>`:""}</div>`+(days?`<div class="cwm2 ql1"><b>PGP ${days} day${days===1?"":"s"}</b></div>`:"");}
+function calMonthHtml(m){return pgpOn(curLocal())?pgpMonthHtml(m):cwogMonthHtml(m);}
+/* listed = the PGP rows for this day are already drawn above (calendar popup day info), so don't list them twice */
+function pgpCalDayHtml(d,listed){const l=pgpList().filter(m=>m.date===d).sort((a,b)=>a.sh==="day"?-1:1);let h="";
+ if(l.length)h+=l.map(m=>listed?`<div class="cwbk"><div class="row"><button type="button" data-pgx="${esc(m.id)}" aria-label="Remove PGP ${pgpShLabel(m.sh)}">Remove PGP ${pgpShLabel(m.sh)}</button></div></div>`
+  :`<div class="cwbk"><div class="ql1"><span class="badge pgqg">PGP</span> <b>${wkxPgp(m)?"Weekend: not paid":"Available, no job"}</b> · ${pgpShLabel(m.sh)}${pgpConflict(m,entries)?` <span class="badge sw">⚠ shift logged – check</span>`:""}</div>${wkxPgp(m)?"":`<div class="ql1 mut">Expected check ${chkLabel(payCheckLate(d))} (1 payroll wk late)</div>`}<div class="ql1 mut">${PGP_REMIND}</div><div class="row"><button type="button" data-pgx="${esc(m.id)}">Remove PGP day</button></div></div>`).join("");
+ if(isWknd(d))return h+(l.length?"":`<div class="cwbk"><div class="ql1 mut">PGP isn't given on weekends</div></div>`);
+ const hd=l.some(m=>m.sh==="day"),hn=l.some(m=>m.sh==="night");
+ if(!hd||!hn)h+=`<div class="cwbk">${l.length?"":`<div><b>PGP: available, no job</b></div>`}<div class="row">${hd?"":'<button type="button" data-pga="day">Mark Day</button>'}${hn?"":'<button type="button" data-pga="night">Mark Night</button>'}</div></div>`;
+ return h;}
+function calDayHtml(d,listed){return pgpOn(curLocal())?pgpCalDayHtml(d,listed):cwogDayHtml(d);}
+function pgpCalMark(d,sh){sh=sh==="night"?"night":"day";if(!pgpOn(curLocal())||isWknd(d))return;const cur=pgpList();if(cur.some(x=>x.date===d&&x.sh===sh))return;
+ if(pgpConflict({date:d,sh},entries)){alert("You already logged a "+pgpShLabel(sh)+" shift on this day. PGP is only for a shift with no work, so it was not saved.");return;}
+ cur.push({id:uid(),date:d,sh,note:"",at:new Date().toISOString()});pgpSave(cur);try{if(typeof firePgpRem==="function")firePgpRem();}catch(x){}cwogRefresh();}
+function cwogEvents(root){root.querySelectorAll("[data-cwa]").forEach(b=>b.onclick=()=>cwogMark(root.dataset.d||(popEl?pd:cd),b.dataset.cwa));root.querySelectorAll("[data-cwx]").forEach(b=>b.onclick=()=>cwogDrop(b.dataset.cwx));root.querySelectorAll("[data-pga]").forEach(b=>b.onclick=()=>pgpCalMark(root.dataset.d||(popEl?pd:cd),b.dataset.pga));}
 function milestoneCard(){const m=milestones(entries,LS(STH,"0")),st=num(LS(STH,"0"));
  const rows=m.tiers.map(t=>`<tr><td>${fmtN(t.at)} hrs</td><td>${t.reached?"✓ reached":fmtN(t.remaining)+" to go"}</td></tr>`).join("");
  const n=m.next;
