@@ -591,6 +591,27 @@ body.gopen{overflow:hidden}
 #shopSheet .shi{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}#shopSheet .shi img,#shopSheet .shph{width:72px;height:72px;flex:0 0 72px;border-radius:10px;object-fit:cover;background:var(--bd)}#shopSheet .shph{display:flex;align-items:center;justify-content:center;font-size:1.75rem}#shopSheet .shb{flex:1 1 auto;min-width:0}#shopSheet .shn{font-weight:700}#shopSheet .shr{display:flex;align-items:center;gap:10px;margin-top:4px}#shopSheet .shr b{white-space:nowrap}#shopSheet .shr a.bt{min-height:44px;padding:4px 18px;margin-left:auto;white-space:nowrap}#shopSheet #shopBody>a.bt{margin-top:8px;white-space:nowrap;display:flex}#shopSheet .shm{margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shopSheet .shhd{display:flex;align-items:center;gap:8px;margin:0 0 4px}#shopSheet .shhd h3{margin:0;flex:1}
 @media(prefers-color-scheme:dark){#shopBtn.musb{background:#1a222c;color:var(--fg);border-color:#ffd23f}}
 #l19save{position:fixed;left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9998;background:#7a1c1c;color:#fff;padding:10px 12px;border-radius:10px;font-size:15px;box-shadow:0 4px 16px #0006}#l19save button{min-height:44px;min-width:44px;margin-left:6px}#l19rec{position:fixed;inset:0;z-index:9997;background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}#l19rec .su{max-width:480px;width:100%;max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;box-sizing:border-box}
+
+/* v152: Travel tab. 7 visible tabs: slightly tighter padding so labels fit at 320-390px wide. */
+.tabs.nopg button{padding-left:0;padding-right:0}
+@media (max-width:359px){.tabs.nopg button{font-size:max(10.5px,min(.78rem,3.3vw))}.tabs.nopg .ti{font-size:max(18px,min(1.25rem,5.6vw))}.tabs{gap:3px}}
+#v-travel .tvchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#v-travel .tvchips button{min-height:46px;padding:6px 12px;border-radius:999px;font-size:1rem;font-weight:700;flex:0 0 auto}
+#v-travel .tvchips button[aria-pressed="true"]{background:var(--pri);color:var(--prifg);box-shadow:inset 0 0 0 2px var(--acc)}
+#v-travel .tvchips button.tvrh{border-style:dashed}
+#v-travel .tvlast{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#v-travel .tvlast b{font-size:1.15rem}
+#v-travel .tvlast button{min-height:44px;padding:4px 12px}
+#v-travel table.tvt{width:100%;border-collapse:collapse;margin-top:6px}
+#v-travel table.tvt td{padding:6px 2px;border-bottom:1px solid var(--bd);vertical-align:middle}
+#v-travel table.tvt td:last-child{text-align:right;white-space:nowrap}
+#v-travel table.tvt input{width:6.5em;text-align:right;margin:0}
+#v-travel .tvmw{display:flex;align-items:center;gap:10px;margin-top:10px;min-height:48px;font-weight:700}
+#v-travel .tvmw input{width:26px;height:26px;margin:0;flex:0 0 auto}
+#v-travel .tvacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#v-travel .tvacts button{flex:1 1 45%;min-height:50px}
+#v-travel .tvest{font-weight:700}
+#tvBan{border-left:4px solid var(--acc)}
 </style></head><body style="background:#00214e">
 <script>
 (function(){
@@ -622,6 +643,7 @@ body.gopen{overflow:hidden}
 <form id="f" class="card" autocomplete="off">
 <h3 id="ftitle">Add shift</h3>
 <div id="cbW"><button type="button" id="cb" class="p cbb">↩ Call back <span>same job again</span></button><div class="mut cbl" id="cbL" aria-live="polite"></div></div>
+<div id="tvBan" class="card hide" role="status" aria-live="polite"></div>
 <div id="qpW" class="hide"><label style="margin-top:0">Recent <span class="mut">(tap to fill pier, job, shift)</span></label><div class="ltr" id="qp"></div><button type="button" id="rep" style="width:100%;margin-top:8px">↻ Repeat last shift…</button></div>
 <label for="date">Date</label><div class="row dategrp"><button type="button" id="dprev" aria-label="Previous day">◀</button><input type="date" id="date" required min="2000-01-01" max="2099-12-31"><button type="button" id="dnext" aria-label="Next day">▶</button><button type="button" id="dtoday" class="p">Today</button></div><button type="button" id="dcal" class="dcal">📅 Calendar with logged jobs</button><div id="holB" class="holb hide" role="status" aria-live="polite"></div>
 <div id="pgpWkN" class="ql1 mut hide">PGP isn't given on weekends</div><div id="pgpW" class="hide"><button type="button" id="pgpB" class="pgqb" aria-expanded="false" aria-controls="pgpP">PGP: available, no job</button><div class="mut pgqr" id="pgpR">File PGP on paper at the hall — PMA approves only if no work was provided.</div>
@@ -662,6 +684,29 @@ body.gopen{overflow:hidden}
 <div class="row" style="margin-top:16px"><button class="p" type="submit" id="save">Save shift</button><button type="button" id="cancel" class="hide">Cancel</button></div>
 </form>
 <div class="musw shopw"><button type="button" id="shopBtn" class="musb" aria-label="Longshore Life Shop"><span>🛍️ Shop</span></button></div>
+</section>
+<section id="v-travel" class="hide">
+<div class="card"><h3 style="margin-top:0">Travel</h3>
+<div class="tvlast"><div>Last port worked: <b id="tvLast">–</b><div class="mut" id="tvHome"></div></div><button type="button" id="tvHomeB" class="hide">🏠 Back home</button></div>
+<label for="tvFrom">From <span class="mut">(where this trip starts)</span></label><select id="tvFrom"></select></div>
+<div class="card"><label style="margin-top:0">Port worked today</label><div class="tvchips" id="tvChips" role="group" aria-label="Port worked today"></div>
+<div id="tvOtherW" class="hide"><label for="tvOther">Other port name</label><input id="tvOther" maxlength="60" placeholder="e.g. Port Gamble"></div></div>
+<div class="card" id="tvCalc"><div id="tvRoute" style="font-weight:800;font-size:1.1rem">Pick the port you worked today.</div>
+<div id="tvBody" class="hide">
+<table class="tvt">
+<tr><td><label for="tvOW" style="margin:0">One-way miles</label><div class="mut tvest" id="tvMiNote"></div></td><td><input type="number" id="tvOW" step="0.1" min="0" inputmode="decimal"></td></tr>
+<tr><td><label for="tvRT" style="margin:0">Round-trip miles</label><div class="mut">2 × one-way</div></td><td><input type="number" id="tvRT" step="0.1" min="0" inputmode="decimal"></td></tr>
+<tr><td><label for="tvH" style="margin:0">Travel hours</label><div class="mut">Supp. IV 5.11, nearest ¼ hr</div></td><td><input type="number" id="tvH" step="0.25" min="0" inputmode="decimal"></td></tr>
+<tr><td>Travel pay <span class="mut" id="tvRate"></span></td><td id="tvPay"></td></tr>
+<tr id="tvMiRow"><td>Mileage reimbursement <span class="mut" id="tvMR"></span><div class="mut">Not wages</div></td><td id="tvMiPay"></td></tr>
+</table>
+<label class="tvmw" for="tvMileOn"><input type="checkbox" id="tvMileOn" checked> Include mileage</label>
+<div class="mut" id="tvMileNote">Turn off when mileage isn't paid for this trip. Only travel hours go on the shift.</div>
+<div class="mut" id="tvSame" style="margin-top:6px"></div>
+<div class="tvacts"><button type="button" class="p" id="tvAdd">➕ Add to shift</button><button type="button" id="tvSetLast">Set as last port worked</button></div>
+<div class="mut" id="tvMsg" role="status" aria-live="polite" style="margin-top:6px"></div>
+</div></div>
+<div class="card"><p class="mut" style="margin:0">Miles between ports are <b>estimates</b> until the hall's travel numbers are added. Tap a miles box to correct it; your number is saved for that pair of ports. Travel time is paid at one-half the basic straight-time rate (Supp. IV 5.11). Mileage uses round-trip miles × your mileage rate and is a reimbursement, separate from wages.</p></div>
 </section>
 <section id="v-week" class="hide"></section>
 <section id="v-hist" class="hide"></section>
@@ -822,32 +867,42 @@ body.gopen{overflow:hidden}
 </section>
 <footer id="ft">Longshore Life <span id="ftv"></span> · <button type="button" class="link" id="rpFt">Report a problem</button><nav id="ftl" aria-label="Legal"><a href="https://longshorelife.app/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://longshorelife.app/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="https://longshorelife.app/delete-data.html" target="_blank" rel="noopener">Delete data</a></nav><small id="ftc">© 2026 Longshore Life™. All rights reserved.</small></footer>
 </main>
-<div id="bbar"><nav class="tabs nopg" aria-label="Main"><button type="button" data-v="add" class="on" aria-label="Add shift"><span class="ti" aria-hidden="true">➕</span><span class="tl">Add</span></button><button type="button" data-v="ships" aria-label="Ships"><span class="ti" aria-hidden="true">🚢</span><span class="tl">Ships</span></button><button type="button" data-v="pegs" aria-label="Pegs" hidden><span class="ti" aria-hidden="true">📌</span><span class="tl">Pegs</span></button><button type="button" data-v="chat" aria-label="Chat"><span class="ti" aria-hidden="true">💬</span><span class="tl">Chat</span></button><button type="button" data-v="week" aria-label="Week"><span class="ti" aria-hidden="true">📅</span><span class="tl">Week</span></button><button type="button" data-v="hist" aria-label="History"><span class="ti" aria-hidden="true">🕘</span><span class="tl lg">History</span><span class="ts" aria-hidden="true">Hist.</span></button><button type="button" data-v="data" aria-label="Backup"><span class="ti" aria-hidden="true">💾</span><span class="tl lg">Backup</span><span class="ts" aria-hidden="true">Bkup</span></button></nav><nav class="docs" aria-label="Documents"><a id="docSafety" href="https://www.pmanet.org/wp-content/uploads/2025/03/Pacific_Coast_Marine_Safety_Code_2022.pdf" target="_blank" rel="noopener" title="ILWU-PMA Pacific Coast Marine Safety Code, 2022 Revision (PDF on pmanet.org)" aria-label="ILWU Safety Handbook: Pacific Coast Marine Safety Code, 2022 Revision, PDF, opens in a new tab"><b aria-hidden="true">⛑️</b><span>ILWU Safety Handbook</span></a><a id="docContract" href="https://www.pmanet.org/wp-content/uploads/2025/03/Pacific_Coast_Longshore_Contract_Document_2022-2028.pdf" target="_blank" rel="noopener" title="ILWU-PMA Pacific Coast Longshore Contract Document, July 1, 2022 – July 1, 2028 (PDF on pmanet.org)" aria-label="Current Contract: Pacific Coast Longshore Contract Document 2022 to 2028, PDF, opens in a new tab"><b aria-hidden="true">📄</b><span>Current Contract</span></a></nav></div>
+<div id="bbar"><nav class="tabs nopg" aria-label="Main"><button type="button" data-v="add" class="on" aria-label="Add shift"><span class="ti" aria-hidden="true">➕</span><span class="tl">Add</span></button><button type="button" data-v="travel" aria-label="Travel"><span class="ti" aria-hidden="true">🚗</span><span class="tl">Travel</span></button><button type="button" data-v="ships" aria-label="Ships"><span class="ti" aria-hidden="true">🚢</span><span class="tl">Ships</span></button><button type="button" data-v="pegs" aria-label="Pegs" hidden><span class="ti" aria-hidden="true">📌</span><span class="tl">Pegs</span></button><button type="button" data-v="chat" aria-label="Chat"><span class="ti" aria-hidden="true">💬</span><span class="tl">Chat</span></button><button type="button" data-v="week" aria-label="Week"><span class="ti" aria-hidden="true">📅</span><span class="tl">Week</span></button><button type="button" data-v="hist" aria-label="History"><span class="ti" aria-hidden="true">🕘</span><span class="tl lg">History</span><span class="ts" aria-hidden="true">Hist.</span></button><button type="button" data-v="data" aria-label="Backup"><span class="ti" aria-hidden="true">💾</span><span class="tl lg">Backup</span><span class="ts" aria-hidden="true">Bkup</span></button></nav><nav class="docs" aria-label="Documents"><a id="docSafety" href="https://www.pmanet.org/wp-content/uploads/2025/03/Pacific_Coast_Marine_Safety_Code_2022.pdf" target="_blank" rel="noopener" title="ILWU-PMA Pacific Coast Marine Safety Code, 2022 Revision (PDF on pmanet.org)" aria-label="ILWU Safety Handbook: Pacific Coast Marine Safety Code, 2022 Revision, PDF, opens in a new tab"><b aria-hidden="true">⛑️</b><span>ILWU Safety Handbook</span></a><a id="docContract" href="https://www.pmanet.org/wp-content/uploads/2025/03/Pacific_Coast_Longshore_Contract_Document_2022-2028.pdf" target="_blank" rel="noopener" title="ILWU-PMA Pacific Coast Longshore Contract Document, July 1, 2022 – July 1, 2028 (PDF on pmanet.org)" aria-label="Current Contract: Pacific Coast Longshore Contract Document 2022 to 2028, PDF, opens in a new tab"><b aria-hidden="true">📄</b><span>Current Contract</span></a></nav></div>
 <script>
 /* ===== v100: data safety, runs FIRST (Daniel: "users must be able to keep uploaded data"). =====
    Before any version's migration code below touches storage, every app key (all localStorage keys starting "l19") is copied in memory;
    on a version change that copy is saved to a separate IndexedDB database ("l19safety", last 6 kept) so Backup > "Restore previous data" can bring it back.
    Nothing here ever deletes or renames an app key. */
-var L19_BOOT_VER="v150",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
+var L19_BOOT_VER="v152",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
 function l19Keys(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("l19")===0&&k!==L19_VER_KEY)o[k]=localStorage.getItem(k);}}catch(e){}return o;}
 var l19Boot={prev:null,snap:null,err:null};
 try{if(typeof localStorage!=="undefined"){l19Boot.prev=localStorage.getItem(L19_VER_KEY);if(l19Boot.prev!==L19_BOOT_VER){var s0=l19Keys();if(Object.keys(s0).length)l19Boot.snap=s0;else{try{localStorage.setItem(L19_VER_KEY,L19_BOOT_VER);}catch(e){}}}}}catch(e){}
 function l19SafeDb(){return new Promise(function(res,rej){try{if(typeof indexedDB==="undefined")throw 0;var r=indexedDB.open(L19_SAFE_DB,1);r.onupgradeneeded=function(){r.result.createObjectStore("snaps",{keyPath:"id"});};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};r.onblocked=function(){rej(0);};}catch(e){rej(e);}});}
 function l19SafeList(){return l19SafeDb().then(function(db){return new Promise(function(res,rej){var t=db.transaction("snaps","readonly"),q=t.objectStore("snaps").getAll();q.onsuccess=function(){res((q.result||[]).sort(function(a,b){return b.id-a.id;}));};q.onerror=function(){rej(q.error);};});});}
-/* v134: retention is per kind so frequent automatic copies can never push out update / import / restore copies (old records have no kind and count as "update"). */
-var L19_KEEP={update:L19_SAFE_KEEP,auto:30,daily:14,"before import":6,"before restore":6,manual:6,unreadable:3,recovered:6};
+/* v134: retention was per kind (update 6, auto 30, daily 14, import 6, restore 6, manual 6, recovered 6), so the Backup tab could list dozens of copies.
+   v151: one short list. Only the newest L19_SAFE_MAX (3) copies are kept, whatever their kind. Exception: "unreadable" records (a shift list the app
+   could not read, kept exactly as found) are never counted or pruned by this, up to their own cap of 3, because they may be the only copy of that data.
+   Exported JSON backups (files) and the live data on the phone are never touched. Pruning runs when the app starts and every time a copy is saved. */
+var L19_SAFE_MAX=3,L19_KEEP={unreadable:3};
+function l19PruneList(all){var keep=[],drop=[],n=0,u=0;(all||[]).slice().sort(function(a,b){return b.id-a.id;}).forEach(function(x){if(x&&x.why==="unreadable"){if(u<L19_KEEP.unreadable){u++;keep.push(x);}else drop.push(x);return;}if(n<L19_SAFE_MAX){n++;keep.push(x);}else drop.push(x);});
+ /* safety net: if none of the 3 kept copies has any shifts (e.g. the list was wiped and the app was opened a few times), also keep the newest copy that does */
+ var has=function(x){try{var a=JSON.parse((x.data||{})["l19hours.v1"]||"[]");return Array.isArray(a)&&a.length>0;}catch(e){return false;}};
+ if(!keep.some(function(x){return x.why!=="unreadable"&&has(x);})){var i=-1;drop.some(function(x,j){if(x.why!=="unreadable"&&has(x)){i=j;return true;}return false;});if(i>=0)keep.push(drop.splice(i,1)[0]);}
+ return{keep:keep,drop:drop};}
+function l19SafePrune(){return l19SafeDb().then(function(db){return new Promise(function(res,rej){var t=db.transaction("snaps","readwrite"),st=t.objectStore("snaps"),q=st.getAll(),gone=0;q.onsuccess=function(){l19PruneList(q.result).drop.forEach(function(x){st.delete(x.id);gone++;});};t.oncomplete=function(){res(gone);};t.onerror=function(){rej(t.error);};t.onabort=function(){rej(t.error||"aborted");};});});}
 var l19SnapSeq=0;function l19SnapId(){var t=Date.now()*100;l19SnapSeq=t>l19SnapSeq?t:l19SnapSeq+1;return l19SnapSeq;}
 function l19Hash(o){var str=JSON.stringify(Object.keys(o).sort().map(function(k){return [k,o[k]];})),h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)+"."+str.length;}
 function l19SafePut(data,from,why,extra){var w=why||"update",snap={id:l19SnapId(),at:new Date().toISOString(),from:from||"",to:L19_BOOT_VER,why:w,data:data,hash:l19Hash(data)};if(extra)for(var k in extra)snap[k]=extra[k];
- return l19SafeDb().then(function(db){return new Promise(function(res,rej){var t=db.transaction("snaps","readwrite"),st=t.objectStore("snaps");st.put(snap);var q=st.getAll();q.onsuccess=function(){var all=(q.result||[]).sort(function(a,b){return b.id-a.id;}),by={};all.forEach(function(x){var kk=L19_KEEP[x.why]!=null?x.why:"update";by[kk]=(by[kk]||0)+1;if(by[kk]>L19_KEEP[kk])st.delete(x.id);});};t.oncomplete=function(){res(snap);};t.onerror=function(){rej(t.error);};t.onabort=function(){rej(t.error||"aborted");};});});}
+ return l19SafeDb().then(function(db){return new Promise(function(res,rej){var t=db.transaction("snaps","readwrite"),st=t.objectStore("snaps");st.put(snap);var q=st.getAll();q.onsuccess=function(){l19PruneList(q.result).drop.forEach(function(x){st.delete(x.id);});};t.oncomplete=function(){res(snap);};t.onerror=function(){rej(t.error);};t.onabort=function(){rej(t.error||"aborted");};});});}
 if(l19Boot.snap){l19SafePut(l19Boot.snap,l19Boot.prev||"older version","update").then(function(){try{localStorage.setItem(L19_VER_KEY,L19_BOOT_VER);}catch(e){}},function(e){l19Boot.err=String(e);});}
+else if(typeof indexedDB!=="undefined"){l19SafePrune().catch(function(){});} /* v151: trim old copies on every start (an update start trims inside l19SafePut) */
 /* ===== v134: automatic save history (Daniel: "users don't get frustrated and lose data").
    Every successful write to an app key (shifts, start hours, settings, stubs, pegs, imports, restores…) schedules a full copy of all
    "l19" keys into l19safety/snaps (kind "auto", identical copies skipped, last 30) plus one "daily" checkpoint per day (last 14).
    Failed writes are never silent: a visible banner says what was NOT saved. If the shift list on the phone is unreadable it is kept
    (l19hours.v1.bad + an "unreadable" copy) and the app refuses to save an empty list over it. If another tab changes data, this tab
    stops writing shifts until reloaded, so neither tab overwrites the other. This is on-phone only: it does NOT survive clearing site data or losing the phone. */
-var L19_VOLATILE=/^(l19\.appVer|l19\.lastBackup|l19\.bkSnooze|l19\.remSnooze|l19\.saveMeta|l19ships\.v1|l19\.hidepay|l19\.moveSnooze|l19\.moveDismissed)$/;
+var L19_VOLATILE=/^(l19\.appVer|l19\.lastBackup|l19\.bkSnooze|l19\.remSnooze|l19\.saveMeta|l19ships\.v1|l19\.hidepay|l19\.moveSnooze|l19\.moveDismissed|l19\.needDraft)$/; /* v151: needDraft (an unsent form draft with a fresh id each open) made every app start look like new data */
 var l19Guard={corrupt:false,stale:false,allow:0,err:null,pend:null,lastSnapAt:null,lastSnapErr:null,lastHash:null,timer:0};
 function l19ShiftsRaw(){try{return localStorage.getItem("l19hours.v1");}catch(e){return null;}}
 function l19ShiftsOk(raw){if(raw==null)return true;try{return Array.isArray(JSON.parse(raw));}catch(e){return false;}}
@@ -860,10 +915,14 @@ function l19Err(msg){var e=new Error(msg);e.l19=true;l19Guard.err=msg;l19Banner(
 function l19Snap(why,force){var d=l19Keys();delete d["l19.saveMeta"];if(!l19ShiftsOk(d["l19hours.v1"])&&why!=="unreadable"&&why!=="before restore"&&why!=="before import")return Promise.resolve(null);
  var hd={};for(var hk in d)if(!L19_VOLATILE.test(hk))hd[hk]=d[hk];var h=l19Hash(hd);if(!force&&h===l19Guard.lastHash)return Promise.resolve(null);var m=l19Meta();
  return l19SafePut(d,L19_BOOT_VER,why,{rev:m.rev||0}).then(function(sn){l19Guard.lastHash=h;l19Guard.lastSnapAt=sn.at;l19Guard.lastSnapErr=null;return sn;},function(e){l19Guard.lastSnapErr=String(e&&e.message||e);throw e;});}
-function l19Flush(){clearTimeout(l19Guard.timer);l19Guard.timer=0;if(!l19Guard.pend)return Promise.resolve(null);l19Guard.pend=null;
- var day=new Date().toISOString().slice(0,10),p=l19Snap("auto");
- return p.then(function(sn){var dk="l19.dailyAt";if(sn&&(l19Guard.daily!==day)){return l19SafeList().then(function(all){if(!all.some(function(x){return x.why==="daily"&&String(x.at).slice(0,10)===day;}))return l19SafePut(sn.data,L19_BOOT_VER,"daily",{rev:sn.rev}).then(function(){l19Guard.daily=day;return sn;});l19Guard.daily=day;return sn;});}return sn;})
-  .then(function(sn){try{window.dispatchEvent(new CustomEvent("l19snap"));}catch(_){}return sn;},function(e){try{window.dispatchEvent(new CustomEvent("l19snap"));}catch(_){}l19Guard.pend=l19Guard.pend||1;return null;});}
+/* v151: an automatic copy is made at most once every 30 minutes (was after every change, 0.6 s after the last tap, plus a daily checkpoint).
+   Changes made inside the 30 minutes are picked up by the next copy (timer), or by the app-start copy next time the app opens. */
+var L19_AUTO_GAP=30*60*1000;
+function l19Flush(){clearTimeout(l19Guard.timer);l19Guard.timer=0;if(!l19Guard.pend)return Promise.resolve(null);
+ var last=l19Guard.lastSnapAt?Date.parse(l19Guard.lastSnapAt):0,wait=last?last+L19_AUTO_GAP-Date.now():0;
+ if(wait>0){l19Guard.timer=setTimeout(l19Flush,Math.min(wait,2147483000));return Promise.resolve(null);}
+ l19Guard.pend=null;var p=l19Snap("auto");
+ return p.then(function(sn){try{window.dispatchEvent(new CustomEvent("l19snap"));}catch(_){}return sn;},function(e){try{window.dispatchEvent(new CustomEvent("l19snap"));}catch(_){}l19Guard.pend=l19Guard.pend||1;return null;});}
 function l19Mark(k){l19Guard.pend=1;clearTimeout(l19Guard.timer);l19Guard.timer=setTimeout(l19Flush,600);}
 /* protected copy before import / restore; resolves only once the copy is stored */
 function l19Protect(why){return l19Snap(why,true);}
@@ -878,7 +937,10 @@ function l19Protect(why){return l19Snap(why,true);}
 })();
 /* boot: detect an unreadable shift list before any app code can treat this as a new, empty user */
 (function(){var raw=l19ShiftsRaw();if(raw!=null&&!l19ShiftsOk(raw)){l19Guard.corrupt=true;try{if(localStorage.getItem("l19hours.v1.bad")===null)Storage.prototype.setItem.call(localStorage,"l19hours.v1.bad",raw);}catch(e){}l19Snap("unreadable",true).catch(function(){});}
- else if(!l19Boot.snap)l19Snap("recovered").catch(function(){}); /* covers a crash between a save and its copy; identical copies are skipped */})();
+ else if(!l19Boot.snap){/* covers a crash between a save and its copy. v151: skipped when the newest stored copy already holds the same data, so opening the app no longer adds a copy each time */
+  l19SafeList().then(function(all){var d=l19Keys();delete d["l19.saveMeta"];var hd={};for(var hk in d)if(!L19_VOLATILE.test(hk))hd[hk]=d[hk];var h=l19Hash(hd),nw=all&&all[0];
+   if(nw&&nw.data){var nd={};for(var nk in nw.data)if(nk!=="l19.saveMeta"&&!L19_VOLATILE.test(nk))nd[nk]=nw.data[nk];if(l19Hash(nd)===h){l19Guard.lastHash=h;l19Guard.lastSnapAt=nw.at;return null;}}
+   return l19Snap("recovered");}).catch(function(){});}})();
 if(typeof window!=="undefined"&&window.addEventListener){window.addEventListener("storage",function(ev){if(ev.storageArea===localStorage&&ev.key&&ev.key.indexOf("l19")===0&&!L19_VOLATILE.test(ev.key)){l19Guard.stale=true;l19Banner("Your data was changed in another tab or window. Reload this page to see it.");}});
  window.addEventListener("pagehide",function(){l19Flush();});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")l19Flush();});}
 
@@ -1483,7 +1545,8 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 /* ===== v30 features: pure logic (tested in node) ===== */
 const rd2=x=>Math.round(x*100)/100;
 /* ===== v35: travel/mileage, report, rates version, year summary, tour (pure, tested in node) ===== */
-const APP_VERSION="v150",CACHE_VERSION="l19hours-v150"; /* keep CACHE_VERSION equal to the cache name in sw.js */
+const APP_VERSION="v152",CACHE_VERSION="l19hours-v152"; /* v152: Travel tab (port-to-port travel time + mileage from the last port worked). */ /* keep CACHE_VERSION equal to the cache name in sw.js */
+/* v151: on-phone safety copies trimmed to the newest 3 (was up to ~80 across kinds); automatic copies at most every 30 min; no separate daily checkpoint; app-start copy only when data changed. */
 /* v150: UT man = Skill 1 pay (same as Sweeper), 8 h default; one-time fill of blank-rate saved UT man shifts. */
 /* v149: Founding Tester pass. Lifetime-free hook for a future paywall. Stored on this phone (l19.foundingTester: tester id + date) and included in backups with other l19.* settings. The app stores only SHA-256 hashes of personal codes, mapped to labels T01–T12. A revoked-list array can turn a code off in a later version. Redeem is single-use across devices via Firestore testerClaims (create-only). */
 const FT_KEY="l19.foundingTester";
@@ -2781,7 +2844,7 @@ function tmHint(){const th=num($("trv").value),mi=num($("mi").value),p=[];
  $("tmhint").textContent=p.length?p.join(" · "):"Travel is paid at half the basic straight-time rate. Mileage is a reimbursement, separate from wages.";}
 $("trv").oninput=$("mi").oninput=tmHint;$("tier").addEventListener("change",tmHint);$("shift").addEventListener("change",otHint);$("date").addEventListener("change",applyDefaults);$("date").addEventListener("change",()=>{pgpUI();cwogWkUI();});$("date").addEventListener("input",()=>{pgpUI();cwogWkUI();});$("date").addEventListener("change",otHint);$("date").addEventListener("input",otHint);
 ["hrs","shift","job","jobC","st","en"].forEach(i=>$(i).addEventListener("input",guarHint));["shift","job"].forEach(i=>$(i).addEventListener("change",guarHint));
-function resetForm(){$("f").reset();editId=null;setToday();$("ot").value="";otHint();tmHint();$("pierC").classList.add("hide");$("jobC").classList.add("hide");setUp("");upShow();setX(false);
+function resetForm(){tvPendPort="";tvFilled=null;if(typeof tvBanner==="function")tvBanner();$("f").reset();editId=null;setToday();$("ot").value="";otHint();tmHint();$("pierC").classList.add("hide");$("jobC").classList.add("hide");setUp("");upShow();setX(false);
  $("ftitle").textContent="Add shift";$("save").textContent="Save shift";$("cancel").classList.add("hide");
  {const dp=LS(DPIER,""),dj=LS(DJOB,"");if(dp&&PIERS.includes(dp))$("pier").value=dp;if(dj&&[...$("job").options].some(o=>o.value===dj))$("job").value=dj;upShow();}
  $("tier").value=curTier();
@@ -2796,14 +2859,15 @@ $("f").onsubmit=ev=>{ev.preventDefault();
  const cw=isCwog(job),otManual=cw?false:$("ot").value.trim()!=="";const ot=cw?0:otManual?num($("ot").value):autoOT(hours,$("shift").value,$("date").value);if(ot>hours){alert("OT hours can't exceed total hours.");return;}
  const e={id:editId||uid(),date:$("date").value,pier,employer:$("emp").value.trim(),vessel:$("ves").value.trim(),job,shift:$("shift").value,upSlot:upApplies(job)?upSlot:"",
   start:$("st").value,end:$("en").value,hours,ot,otManual,rate:$("rate").value,otRate:$("otrate").value,travel:$("trv").value,miles:$("mi").value,note:$("note").value.trim()};
+ {const po=tvPendPort||(editId?((entries.find(x=>x.id===editId)||{}).port||""):"");if(po)e.port=tvNorm(po);else delete e.port;} /* v152 */
  {const hl=holLabel(e.date);if(hl)e.hol=hl;}if(nlApplies({local:curLocal(),on:nightListOn(),shift:e.shift,job:e.job,date:e.date}))e.nl=1;
  {const old=editId?entries.find(x=>x.id===editId):null;
   if(num(e.travel)>0)e.travelRate=old&&hasV(old.travelRate)?old.travelRate:r4(travelRateFor($("tier").value,e.date));
   if(num(e.miles)>0)e.mileRate=old&&hasV(old.mileRate)?old.mileRate:r4(CFG.mileRate);}
  const i=entries.findIndex(x=>x.id===e.id);if(i>=0)entries[i]=e;else entries.push(e);
- save();localStorage.setItem(lastKey,JSON.stringify({rate:e.rate,otRate:e.otRate}));
+ save();if(e.port)tvLastSet(e.port);tvPendPort="";localStorage.setItem(lastKey,JSON.stringify({rate:e.rate,otRate:e.otRate}));
  wk=weekStart(e.date);selDate=null;refreshEmp();resetForm();if(retTo==="hist"){ha=e.date;}show(retTo,"back");retTo="week";};
-function editEntry(id,from){const e=entries.find(x=>x.id===id);if(!e)return;retTo=from||"week";const by=from&&curV===from?window.pageYOffset:null;show("add");backY=by;editId=id;$("qpW").classList.add("hide");if($("cbW"))$("cbW").classList.add("hide");
+function editEntry(id,from){tvPendPort="";tvFilled=null;if(typeof tvBanner==="function")tvBanner();const e=entries.find(x=>x.id===id);if(!e)return;retTo=from||"week";const by=from&&curV===from?window.pageYOffset:null;show("add");backY=by;editId=id;$("qpW").classList.add("hide");if($("cbW"))$("cbW").classList.add("hide");
  $("date").value=e.date;
  cwogPier(isCwog(e));if(PIERS.includes(e.pier)||!e.pier){$("pier").value=isCwog(e)&&!e.pier?"":e.pier||PIERS[0];$("pierC").classList.add("hide");}else{$("pier").value="__c";$("pierC").value=e.pier;$("pierC").classList.remove("hide");}
  const known=[...$("job").options].some(o=>o.value===e.job&&e.job);
@@ -2859,7 +2923,7 @@ const OVL_SEL=".sheet,.cpop,#ysum,#setup,#tour,#lock,#lv,#gear";
 function ovlTop(n){if(!n||n.nodeType!==1||!n.matches||!n.matches(OVL_SEL))return;const f=()=>{n.scrollTop=0;for(const k of n.children)if(k.scrollTop)k.scrollTop=0;const g=n.querySelector("#gearB");if(g)g.scrollTop=0;};f();requestAnimationFrame(f);}
 try{new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(ovlTop))).observe(document.body,{childList:true});}catch(e){}
 let backY=null;
-function show(v,how){if(v==="pegs"&&!pegsOn())v="add";const from=curV;if(how!=="back")backY=null;curV=v;for(const x of["add","ships","pegs","chat","week","hist","data"])$("v-"+x).classList.toggle("hide",x!==v);if(v==="data"&&typeof renderRem==="function")renderRem();
+function show(v,how){if(v==="pegs"&&!pegsOn())v="add";const from=curV;if(how!=="back")backY=null;curV=v;for(const x of["add","travel","ships","pegs","chat","week","hist","data"])$("v-"+x).classList.toggle("hide",x!==v);if(v==="travel"&&typeof window!=="undefined"&&typeof window.tvRender==="function")window.tvRender(true);if(v==="data"&&typeof renderRem==="function")renderRem();
  document.querySelectorAll(".tabs button").forEach(b=>{const on=b.dataset.v===v;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});if(v==="week")renderWeek();if(v==="hist")renderHist();if(v==="ships")loadShips();if(window.l19Chat)window.l19Chat(v);if(v==="chat"&&window.l19News)window.l19News();if(v==="pegs"&&window.l19Sh)window.l19Sh.open();
  if(how==="back"&&backY!=null){const y=backY;backY=null;pageTo(y);requestAnimationFrame(()=>pageTo(y));}else pageTop();}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(b.dataset.v==="add"&&editId)resetForm();if(b.dataset.v==="add")retTo="week";show(b.dataset.v);});
@@ -5405,7 +5469,72 @@ window.l19ChatLocal=function(){gen++;stop();roomStop();sub="";msgs=[];panel="";r
  if(FB)rolesStart();const v=g("v-chat");if(v&&!v.classList.contains("hide"))open();};
 window.l19Fb={ready:async()=>{await load();rolesStart();return FB;},code:bc,chatRoom:cc,name:()=>ls(KN,""),joined:()=>!!(ls(KN,"")&&bc()),uid:uid,role:()=>{const r=(roleMaps[bc()]||{})[uid()];return modRole(r?r.role:"member",owner);},isAdmin:()=>{const r=(roleMaps[bc()]||{})[uid()];return owner||(!!r&&r.role==="admin");},owner:()=>owner,fs:()=>FB&&FB.fs,db:()=>FB&&FB.db,on:f=>{lis.push(f);},friendly:friendly};
 window.addEventListener("online",()=>{if(!g("v-chat").classList.contains("hide")&&!unsub&&!settings)open();});
+
+/* v152: Travel tab UI */
+const tvToday=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate());};
+const tvHidePay=()=>{try{return localStorage.getItem("l19.hidepay")==="1";}catch(e){return false;}};
+const tvEl=id=>document.getElementById(id),tvEsc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+var tvTo="",tvToOther=false,tvFromPick="",tvEdit={},tvInc=true,tvFilled=null;
+function tvFromOpts(list,cur){return list.map(p=>'<option'+(p===cur?" selected":"")+'>'+tvEsc(p)+'</option>').join("")+(list.includes(cur)||!cur?"":'<option selected>'+tvEsc(cur)+'</option>');}
+function tvRender(resetFrom){
+ const home=tvHomePort(),last=tvLastGet(),ports=tvPorts(home);
+ if(last&&!ports.includes(last))ports.push(last);
+ tvEl("tvLast").textContent=last;tvEl("tvHome").textContent="Home port: "+home+" (Local "+curLocal()+")";
+ tvEl("tvHomeB").classList.toggle("hide",last===home);
+ if(resetFrom||!tvFromPick)tvFromPick=last;
+ tvEl("tvFrom").innerHTML=tvFromOpts(ports,tvFromPick);
+ const chip=(p,label,cls)=>'<button type="button" data-p="'+tvEsc(p)+'" class="'+(cls||"")+'" aria-pressed="'+(tvTo===p&&!tvToOther?"true":"false")+'">'+tvEsc(label||p)+'</button>';
+ tvEl("tvChips").innerHTML=ports.map(p=>chip(p,p===home?p+" (home)":p)).join("")+(home!==last?chip(home,"↩ Return home","tvrh"):"")+'<button type="button" data-p="__o" aria-pressed="'+(tvToOther?"true":"false")+'">Other…</button>';
+ tvEl("tvOtherW").classList.toggle("hide",!tvToOther);
+ tvShow();
+}
+function tvCurrent(){const to=tvToOther?tvNorm(tvEl("tvOther").value):tvTo;return tvCalc(tvEl("tvFrom").value,to,tvMilesGet(),{...tvEdit,includeMiles:tvInc},curTier(),tvToday(),CFG.mileRate);}
+function tvShow(){
+ const to=tvToOther?tvNorm(tvEl("tvOther").value):tvTo,body=tvEl("tvBody");
+ if(!to){tvEl("tvRoute").textContent=tvToOther?"Type the other port's name.":"Pick the port you worked today.";body.classList.add("hide");return;}
+ const c=tvCurrent();body.classList.remove("hide");
+ tvEl("tvRoute").textContent=c.from+" → "+c.to;
+ const set=(id,v)=>{const el=tvEl(id);if(document.activeElement!==el)el.value=v==null?"":String(v);};
+ set("tvOW",c.oneWay);set("tvRT",c.rt);set("tvH",c.hours);
+ tvEl("tvMiNote").textContent=c.same?"":!c.known&&!c.edited?"No estimate for this pair – enter miles":c.edited?"Your saved miles":"Estimate – tap to edit";
+ tvEl("tvRate").textContent="("+r2(c.hours||0)+"h × "+money(c.rate)+", ½ basic)";
+ tvEl("tvPay").textContent=tvHidePay()?r2(c.hours||0)+"h":money(c.travelPay);
+ tvEl("tvMileOn").checked=c.includeMiles;
+ tvEl("tvMR").textContent=c.includeMiles?"("+r2(c.rt||0)+" mi × $"+Number(c.mileRate).toFixed(3).replace(/0$/,"")+")":"(off)";
+ tvEl("tvMiPay").textContent=!c.includeMiles?"Off":tvHidePay()?r2(c.rt||0)+" mi":money(c.milePay);
+ tvEl("tvMiRow").style.opacity=c.includeMiles?"1":".55";
+ tvEl("tvSame").textContent=c.same?"Same port as From: no new travel (0h, $0).":"";
+}
+function tvResetEdits(){tvEdit={};}
+if(typeof document!=="undefined")(function tvInit(){
+ if(!tvEl("v-travel"))return;
+ tvEl("tvChips").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const p=b.dataset.p;tvResetEdits();tvEl("tvMsg").textContent="";
+  if(p==="__o"){tvToOther=true;tvTo="";}else{tvToOther=false;tvTo=p;}tvRender(false);if(tvToOther)tvEl("tvOther").focus();});
+ tvEl("tvOther").addEventListener("input",()=>{tvResetEdits();tvShow();});
+ tvEl("tvFrom").addEventListener("change",()=>{tvFromPick=tvEl("tvFrom").value;tvResetEdits();tvShow();});
+ tvEl("tvOW").addEventListener("input",()=>{const v=tvEl("tvOW").value;tvEdit={oneWay:v};const c=tvCurrent();
+  if(c.from&&c.to&&c.from!==c.to&&hasV(v)){const o=tvMilesGet();o[tvPairKey(c.from,c.to)]=Math.max(0,num(v));tvMilesSet(o);}
+  tvShow();});
+ tvEl("tvRT").addEventListener("input",()=>{tvEdit={rt:tvEl("tvRT").value};tvShow();});
+ tvEl("tvH").addEventListener("input",()=>{tvEdit={...tvEdit,hours:tvEl("tvH").value};tvShow();});
+ tvEl("tvMileOn").addEventListener("change",()=>{tvInc=tvEl("tvMileOn").checked;tvShow();});
+ tvEl("tvHomeB").addEventListener("click",()=>{tvLastSet(tvHomePort());tvFromPick="";tvResetEdits();tvRender(true);tvEl("tvMsg").textContent="Last port worked reset to home port ("+tvHomePort()+").";});
+ tvEl("tvSetLast").addEventListener("click",()=>{const c=tvCurrent();if(!c.to)return;tvLastSet(c.to);tvFromPick="";tvRender(true);tvEl("tvMsg").textContent="Last port worked set to "+c.to+".";});
+ tvEl("tvAdd").addEventListener("click",()=>{const c=tvCurrent();if(!c.to)return;const f=tvShiftFill(c);
+  tvEl("cancel").click(); /* leaves edit mode, if any, and resets the form */
+  show("add");setX(true);
+  tvEl("trv").value=f.travel;tvEl("mi").value=f.miles;tmHint();
+  tvPendPort=f.port;tvFilled={...f,from:c.from,inc:c.includeMiles};tvBanner();
+  try{tvEl("tvBan").scrollIntoView({block:"start"});}catch(e){}});
+})();
+function tvBanner(){const el=tvEl("tvBan");if(!el)return;if(!tvFilled){el.classList.add("hide");el.innerHTML="";return;}
+ const f=tvFilled;el.classList.remove("hide");
+ el.innerHTML="<b>Travel filled from the Travel tab</b><br>"+tvEsc(f.from)+" → "+tvEsc(f.port)+": Travel "+(f.travel?tvEsc(f.travel):"0")+"h"+(f.inc?", Miles "+(f.miles?tvEsc(f.miles):"0")+" (round trip)":", mileage off (Miles left blank)")+". Saved when you save this shift; then "+tvEsc(f.port)+" becomes your last port worked.";}
+
+if(typeof window!=="undefined")window.tvRender=tvRender;
+
 })();}
+
 
 /* ===== v128: News card in Chat. news.json (public RSS headlines) is refreshed every 6 h by .github/workflows/news.yml. Same-origin fetch only; links open in a new tab. ===== */
 const nwE=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),NEWS_KEY="l19.news";let newsOpen=false,newsAt=0,newsData=null,newsStale=false;
@@ -5444,13 +5573,51 @@ if(typeof window!=="undefined"){window.l19Shop=function(){shopFit();};window.add
  if(typeof onWidth==="function")onWidth(shopFit);setTimeout(shopFit,0);
  setTimeout(()=>{if(typeof show==="function")show=(f=>function(){const r=f.apply(this,arguments);if(typeof curV!=="undefined"&&curV==="add")shopFit();return r;})(show);},0);}
 
+
+/* ===== v152: Travel tab. Port-to-port travel time + mileage, counted from the last port worked (PCLCD Supp. IV 5.11-5.12). ===== */
+const TV_PORTS=["Seattle","Tacoma","Everett","Olympia","Anacortes","Bellingham","Port Angeles","Aberdeen","Longview","Vancouver WA","Portland"];
+/* One-way road miles: ESTIMATES from public road routing, not the hall's travel numbers. Every pair can be edited on the Travel tab. */
+const TV_MI=[[0,33,35,62,83,95,139,112,131,166,170],[33,0,61,33,109,121,110,82,102,137,141],[35,61,0,90,50,62,167,139,159,194,198],[62,33,90,0,139,150,122,52,71,107,111],[83,109,50,139,0,40,88,188,207,242,247],[95,121,62,150,40,0,120,200,219,254,258],[139,110,167,122,88,120,0,146,188,223,227],[112,82,139,52,188,200,146,0,101,136,141],[131,102,159,71,207,219,188,101,0,41,46],[166,137,194,107,242,254,223,136,41,0,5],[170,141,198,111,247,258,227,141,46,5,0]];
+const TV_LAST_KEY="l19.travelLast",TV_MI_KEY="l19.travelMiles";
+const TV_ALIAS={"vancouver, wa":"Vancouver WA","vancouver wa":"Vancouver WA","aberdeen / grays harbor":"Aberdeen","grays harbor":"Aberdeen","pt angeles":"Port Angeles","port angeles":"Port Angeles"};
+function tvNorm(p){p=String(p==null?"":p).trim().replace(/\s+/g," ").slice(0,60);if(!p)return"";const a=TV_ALIAS[p.toLowerCase()];if(a)return a;const k=TV_PORTS.find(x=>x.toLowerCase()===p.toLowerCase());return k||p;}
+function tvHomePort(n){const L=LOCALS[localId(n===undefined?curLocal():n)];return tvNorm(L&&L.port)||"Seattle";}
+function tvPorts(home){const l=TV_PORTS.slice();home=tvNorm(home);if(home&&!l.includes(home))l.unshift(home);return l;}
+function tvPairKey(a,b){return [tvNorm(a),tvNorm(b)].sort((x,y)=>x.localeCompare(y)).join("|");}
+/* Supp. IV 5.11: round-trip miles / 35 mph for the first 70 mi, then / 55 mph; nearest 1/4 hour. */
+function tvTravelHours(rt){rt=num(rt);if(!(rt>0))return 0;const h=rt<=70?rt/35:70/35+(rt-70)/55;return Math.round(h*4)/4;}
+function tvMilesClean(o){const out={};if(!o||typeof o!=="object"||Array.isArray(o))return out;for(const k of Object.keys(o)){const v=parseFloat(o[k]);if(typeof k==="string"&&k.includes("|")&&k.length<=130&&isFinite(v)&&v>=0&&v<=5000)out[k]=Math.round(v*10)/10;}return out;}
+function tvOneWay(a,b,ov){a=tvNorm(a);b=tvNorm(b);if(!a||!b)return null;if(a===b)return 0;ov=ov||{};const k=tvPairKey(a,b);if(Object.prototype.hasOwnProperty.call(ov,k))return ov[k];
+ const i=TV_PORTS.indexOf(a),j=TV_PORTS.indexOf(b);return i>=0&&j>=0?TV_MI[i][j]:null;}
+function tvIsOverride(a,b,ov){return !!(ov&&Object.prototype.hasOwnProperty.call(ov,tvPairKey(a,b)));}
+/* One trip. opt: {oneWay, rt, hours} edits for this trip only; includeMiles:false = mileage not paid on this trip. */
+function tvCalc(from,to,ov,opt,tier,date,mileRate){opt=opt||{};from=tvNorm(from);to=tvNorm(to);
+ const est=tvOneWay(from,to,ov),same=!!from&&from===to;
+ let ow=hasV(opt.oneWay)?Math.max(0,num(opt.oneWay)):est;
+ let rt=hasV(opt.rt)?Math.max(0,num(opt.rt)):(ow==null?null:Math.round(ow*2*10)/10);
+ if(ow==null&&rt!=null)ow=Math.round(rt/2*10)/10;
+ if(same&&!hasV(opt.oneWay)&&!hasV(opt.rt)){ow=0;rt=0;}
+ const hrs=hasV(opt.hours)?Math.max(0,num(opt.hours)):(rt==null?null:tvTravelHours(rt));
+ const rate=travelRateFor(tier,date),mr=hasV(mileRate)?num(mileRate):MILE_DEFAULT,inc=opt.includeMiles!==false;
+ return{from,to,same,oneWay:ow,rt,hours:hrs,estimate:est,edited:tvIsOverride(from,to,ov),known:est!=null,includeMiles:inc,
+  rate,travelPay:hrs>0?Math.round(hrs*rate*100)/100:0,mileRate:mr,milePay:inc&&rt>0?Math.round(rt*mr*100)/100:0};}
+/* What "Add to shift" puts in the shift form: travel hours always; miles only when mileage is included ("" = blank). */
+function tvShiftFill(c){const h=c&&c.hours>0?String(Math.round(c.hours*100)/100):"";const m=c&&c.includeMiles&&c.rt>0?String(Math.round(c.rt*10)/10):"";return{travel:h,miles:m,port:c?c.to:""};}
+function tvLastGet(){let v="";try{v=localStorage.getItem(TV_LAST_KEY)||"";}catch(e){}return tvNorm(v)||tvHomePort();}
+function tvLastSet(p){p=tvNorm(p);try{if(p)localStorage.setItem(TV_LAST_KEY,p);else localStorage.removeItem(TV_LAST_KEY);}catch(e){}return tvLastGet();}
+function tvMilesGet(){try{return tvMilesClean(JSON.parse(localStorage.getItem(TV_MI_KEY)||"{}"));}catch(e){return{};}}
+function tvMilesSet(o){try{localStorage.setItem(TV_MI_KEY,JSON.stringify(tvMilesClean(o)));}catch(e){}}
+var tvPendPort="";
+
 if(typeof module!=="undefined")module.exports={dayInfo,reminderStatus,pgpRemStatus,jobHrs,jobDefHours,hrsMaxHint,DEFH_10,DEFH_CRANE,stubLine,PGP_EST,prevQuarter,earnOf,pgpEstimate,qLabel,QUAL,QY_KEY,pyEnd,payrollYear,qualHours,vacBasic,vacWeeks,qualStats,cwogMigrate,hootMigrate,hootOldPay,wkndRate,PGP_KEY,PGPF_KEY,PGP_LABEL,PGP_REMIND,PGP_JOB,pgpOn,pgpSh,pgpConflict,pgpWeek,pgpClean,pgpMerge,pgpDay,NL_X,NL_KEY,nlApplies,CWOG_JOB,CWOG_HRS,CWOG_RATE,CWOG_RATE2,CWOG_PAY,cwogPayFor,isCwog,cwogSplit,l19Keys,L19_BOOT_VER,pegsOn,LOCAL_REGIONS,localRegion,MAIN_LOCALS,OUT_LOCALS,OUT_PIERS,OUT_EXTRA,TAC_JOBS,isStopWork,firstThursday,secondThursday,nextStopWork,SW_LOCALS,SW_LABEL,SW_WARN,HOL_DEFS,HOL_TERM,HOL_CHAVEZ,holidaysInYear,holidaysOn,isHol,holLabel,holShort,holAuto,upcomingHolidays,holRuleDate,LOCALS,LOCAL_IDS,LOCAL_KEY,localId,curLocal,localPiers,localTitle,SEA_PIERS,TAC_PIERS,localJobGroups,jobSelectHtml,CLERK_JOBS,WBF_JOBS,WBF_RATES,HOME_TERMS,shipGroups,travelRateOf,RATE_PERIODS,ratePeriod,PCL_JOBS,rateForDate,GEAR_IMG_MAX,GEAR_MAX,GEAR_LISTS,GEAR_SUB,GEAR_ONE,GEAR_KEY_RE,GEAR_GUIDE,GEAR_PHOTOS,GEAR_PULL,gearHidden,gearMigrate,gearLinkList,gearNorm,gearKey,gearTxt,gearClean,gearEmpty,gearDoc,gearSummary,gearWhen,gearImgOk,gearStoreClean,gearStoreMerge,gearGuideHtml,PIER_HOURS,PIER_HOURS_SRC,pierKey,pierHours,ndDraftClean,ndDraftEmpty,needOrphans,needPhotoName,pegSnapName,pegSnapModel,PEG_BOARDS,PEG_MAX,pegDim,pegKey,pegNum,pegBoardNew,pegBoardClean,pegsClean,pegDropped,pegResize,pegsMerge,pegWhen,pegText,PEG_DEF,PEG_COLORS,PEG_JOBS,PEG_UNDO,PEG_GLOBAL_DEFAULT,PEG_GLOBALS,PEG_PRESET,PEG_PRESET_NEW,PEG_PRESET_COLOR,PEG_PRESET_ID,pegPresetMissing,pegPresetAdd,pegFlexRemove,pegFlexBoardsRemove,PEG_FLEX_GONE,pegBoardPegsSeed,PEG_BOARD_PEGS,pegJobLink,PEG_CHIP_SHORT,pegHint,pegTakePrefill,pegsSeed,pegBoardOrder,BULL_ROWS,BULL_COLS,BULL_SEED,bullSeedPegs,bullSeedBoard,bullNamesParse,bullNamesExport,bullStats,bullZoomClamp,bullFitScale,bullZoomPref,pegBullMigrate,pegAbbr,pegPlaceTake,pegColOp,pegSlipMove,pegSlipUndo,pegTradeNew,pegTradeEnd,pegTradeAt,pegTradeMarkText,pegSwapSlips,pegDayAdd,pegDayDiff,pegGlobalPlaceTake,pegSeq,pegKeyNum,pegGlobalNext,pegGlobalAdvance,pegGlobalPlace,pegGlobalTake,pegGlobalUndo,pegGlobalAdd,pegGlobalRename,pegGlobalRemove,pegGlobalDeleteTake,pegGlobalDays,pegGlobalsOn,pegBoardDeleted,pegOrder,pegNext,pegJobAdd,pegJobEdit,pegJobRemove,pegAdvance,pegPlace,pegTake,pegUndo,pegTakeEdit,pegTakeDelete,pegTakeDays,pegDateLong,pegBoardText,EQ_NAME,EQ_ID,EQ_MAX,EQ_MARK,EQ_KIND,EQ_SEED,EQ_V60_SEED,pegSwipeDir,pegSwipeTarget,pegNavLabel,eqSlot,eqUnseed,eqUnitKey,eqSlotId,eqSlotDoc,eqSlotFromDoc,eqWithSlots,eqStructKey,eqDiff,eqRevert,eqSeed,eqClean,eqSections,eqSet,eqClearSlot,eqRestore,eqClear,eqCount,eqRowAdd,eqRowEdit,eqRowRemove,eqRowMove,eqStamp,eqShareBuild,eqIsDoc,eqFromDoc,eqMerge,eqText,eqSnapModel,splashMs,L19_SPLASH,l19SplashTiming,RATES,defaultRates,jobClass,OT_RATIO,calcHours,weekStart,addDays,summarize,weekText,toCSV,validImport,mergeEntries,entryPay,paidHours,guarMin,guarNote,autoOT,effOT,isWknd,OT_THRESH,jobLabel,weekEntries,periodRange,shiftPeriod,periodLabel,periodEntries,periodTotals,histGroups,monthGrid,dayTotals,searchEntries,searchActive,JOBS,SEATTLE_JOBS,seattleJob,jobCode,upApplies,upLabel,letterKey,letterExpired,telHref,cleanPhone,needText,needsClean,needsMerge,needsGroups,needDateLong,NEED_PORTS,vesselPort,needRef,needShips,needBerth,needPierNote,NEED_SHIP_DAYS,shipWin,shipDedupe,shipTag,portNote,PORT_STAY,PORT_SRC,NO_PUBLIC_SCHED,TERM_NAMES,letterLabel,letterTitle,fitSize,lvFitScale,lvMaxScale,lvClampScale,lvClampPan,lvZoomAt,lvDoubleTap,LETTER_KEEP_DAYS,shipsOnDay,shipSummary,shipGroups,trackUrl,backupDue,backupAgo,stubCompare,stubParts,stubPartsText,isClerkLocal,holPayHours,holPayDate,holPayOpts,workedDaysInWeek,holidaysPaidInWeek,holidayQualifies,holidayPayItem,holidayPaysForWeek,holidayPaysOnCheck,holidayPayLine,holNiceName,holAvailId,holAvailStored,holAvailSet,holAvailOn,HOL_SHORT,HOL_QUAL_KEY,HOL_AVAIL_KEY,HOL_PAY_LS,HOL_PAY_CLERK,milestones,MILESTONES,tierFromHours,effectiveTier,setupNeeded,TIERS,topCombos,lastShift,repeatDefaultDate,repeatCopy,csvForExport,validPin,genSalt,hashPin,verifyPin,shouldLock,reminderStatus,msUntil,daysBetween,cleanEntries,histMonths,histYears,monthLabel,APP_VERSION,CACHE_VERSION,RATES_VERSION,shareId,shareBuild,shareFromDoc,shareToBoard,shareWhere,roleLabel,roleCanDelete,roleCanChange,rolePeople,SHARE_TAKES,MILE_DEFAULT,CFG,travelRateFor,basicST,travelPay,mileagePay,payTotal,reportText,ratesBannerDue,TOUR_CARDS,tourCards,weekShareOn,tourDue,yearSummary,yearText,yearCSV};
 if(typeof module!=="undefined")Object.assign(module.exports,{L19_NEW_ORIGIN,L19_NEW_HOSTS,L19_MOVE_MARK,L19_HASH_MAX,L19_MSG_READY,L19_MSG_PAYLOAD,L19_MSG_ACK,l19Esc,l19SafeHref,l19SetGunzip,l19PeggIsUserData,l19EquipIsUserData,l19MoveRole,l19IsLoopback,l19TrustedMoveSource,l19TrustedMoveDest,l19ToBase64Url,l19FromBase64Url,l19BackupObject,l19StubOk,l19DestHasUserData,l19ValidateMovePayload,l19PartsFromPayload,l19MovePlan,l19MoveApply,l19EncodeMoveHash,l19DecodeMoveBytes,l19ParseMoveHash,l19ParseMoveMessage,l19MoveNoticeHtml,l19MoveCardHtml,l19MoveRestoreHtml,l19MoveSuccessHtml,l19PreviewKind});
+if(typeof module!=="undefined")Object.assign(module.exports,{L19_SAFE_MAX,L19_AUTO_GAP,l19PruneList});
 if(typeof module!=="undefined")Object.assign(module.exports,{UT_RATE_FLAG,utRateMigrate,utRateTier,utRateLoadMigrate});
 if(typeof module!=="undefined")Object.assign(module.exports,{FT_KEY,FT_CODES,FT_REVOKED,ftNorm,ftHex,ftRec,ftLookup,ftRedeem,ftSetClaim,ftClaim,isFoundingTester,isLifetimeFree,FT_ERR_BAD,FT_ERR_USED,FT_ERR_OFF,shopHtml,shopOk,SHOP_DEF,newsHtml,newsDate,newsOk,wkxCwog,wkxPgp,pgpTrack,curQuarter,payCheckLate,chkLabel,cwogDays,cwogSummary,pgpChecks,CWOG_STALE,glVk,glBestName,glInWin,glAssign,glKeep,glImgOk,glFileName,CA_PIERS,localPierGroups,pierOptsHtml,localSt,pensCfg,PENS_RH,PENS_L13,PENS_PCPA,cuCfg,CU_CFG,WF_CFG,CA_JOBS,OUT_EXTRA,CA_SHIP_LINKS,CA_SHIP_OF,caShipLinks,caShipsHtml,pmaName,pegsNightSeed,pegsHallSeed,PEG_HALL,PEG_HALL_SEED,pegBoardNew,CALLBACK_FIELDS,callbackDate,callbackDraft,callbackLine,chatCode,chatName,chatText,chatCanSend,chatNorm,chatSlurHits,chatThreat,chatLinks,chatCheck,chatShow,chatReason,chatReasonSplit,CHAT_REASONS,CHAT_BLOCK_KEY,chatBlockClean,contactHtml,APP_CONTACT,MERCH,merchItems,merchOn,merchHtml,merchResDoc,merchResOk,merchSlug,MERCH_STATUS,MERCH_RES_COL,CHAT_DEFAULT_CODE,CHAT_CHANNELS,CHAT_COAST,CHAT_SCOPE_KEY,chatTagName,chatSplitTag,chatSexual,MUS_FAV_K,musFavIdx,musFavOk,musAutoWanted,CHAT_SEX,PEGS_ENABLED,CHAT_TERMS_VER,CHAT_TERMS_KEY,CHAT_TERMS_URL,CHAT_DELETE_URL,CHAT_RULES,termsOk,chatTermsHtml,menuActions,chatRooms,chatLocalKeys,OWNER_BADGE,PIN_MAX,modRole,pinsFor,pinDocOf,modDocOf,modActions,MOD_LABEL,muteNotice});
 if(typeof document!=="undefined"&&document.getElementById("tsz")){(function(){var K="l19TextSize",d=document.documentElement;function ap(v){if(v==="normal")d.removeAttribute("data-ts");else d.setAttribute("data-ts",v);document.querySelectorAll("#tsz button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.ts===v))})}
 var v="normal";try{v=localStorage.getItem(K)||"normal"}catch(e){}ap(v);
 document.querySelectorAll("#tsz button").forEach(function(b){b.onclick=function(){try{localStorage.setItem(K,b.dataset.ts)}catch(e){}ap(b.dataset.ts)}});})();}
+if(typeof module!=="undefined")Object.assign(module.exports,{TV_PORTS,TV_MI,TV_LAST_KEY,TV_MI_KEY,tvNorm,tvHomePort,tvPorts,tvPairKey,tvTravelHours,tvMilesClean,tvOneWay,tvIsOverride,tvCalc,tvShiftFill,tvLastGet,tvLastSet,tvMilesGet,tvMilesSet,l19SettingsExport,l19SettingsImport});
 </script>
 <script data-goatcounter="https://longshorelife.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>

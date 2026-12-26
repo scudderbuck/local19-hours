@@ -19,10 +19,10 @@ function visibleChunks(src){
   return parts.join("\n");
 }
 
-t("version is v150 and the service worker cache name matches",()=>{
-  A.ok(html.includes('var L19_BOOT_VER="v150"'));
-  A.ok(html.includes('const APP_VERSION="v150",CACHE_VERSION="l19hours-v150"'));
-  A.ok(sw.includes('const C="l19hours-v150"'));
+t("version is v152 and the service worker cache name matches",()=>{
+  A.ok(html.includes('var L19_BOOT_VER="v152"'));
+  A.ok(html.includes('const APP_VERSION="v152",CACHE_VERSION="l19hours-v152"'));
+  A.ok(sw.includes('const C="l19hours-v152"'));
   A.ok(!sw.includes('const C="l19hours-v139"'));
 });
 
