@@ -18,6 +18,6 @@ t("newest copy with shifts survives when the 3 newest are empty",()=>{const sh=k
  const r2=M.l19PruneList(l.concat([{id:6,why:"auto",data:sh(1)}]));A.deepStrictEqual(r2.keep.map(x=>x.id),[6,5,4]);});
 t("form draft key does not count as a data change",()=>A.ok(/l19\\.needDraft\)\$\//.test(html)));
 t("prune on start",()=>A.ok(/l19SafePrune\(\)\.catch/.test(html)));
-t("version is v153",()=>{A.ok(html.includes('var L19_BOOT_VER="v153"'));A.ok(html.includes('APP_VERSION="v153",CACHE_VERSION="l19hours-v153"'));A.ok(fs.readFileSync(require("path").dirname(f)+"/sw.js","utf8").includes('const C="l19hours-v153"'));});
+t("version is v154",()=>{A.ok(html.includes('var L19_BOOT_VER="v154"'));A.ok(html.includes('APP_VERSION="v154",CACHE_VERSION="l19hours-v154"'));A.ok(fs.readFileSync(require("path").dirname(f)+"/sw.js","utf8").includes('const C="l19hours-v154"'));});
 t("no personal name in v152 code",()=>{const R=new RegExp(["dan","iel|scud","der"].join(""),"i");html.split("\n").filter(l=>/v152/.test(l)).forEach(l=>A.ok(!R.test(l),l.slice(0,80)));});
 console.log(ok+" passed, "+bad+" failed");process.exit(bad?1:0);

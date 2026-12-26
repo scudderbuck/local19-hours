@@ -9,9 +9,9 @@ const m={exports:{}}; new Function("module",js)(m); const L=m.exports;
 let pass=0,fail=0; const t=(n,f)=>{try{f();pass++;console.log("PASS "+n);}catch(e){fail++;console.log("FAIL "+n+" :: "+e.message);}};
 
 t("version is v152 and the service worker cache name matches",()=>{
-  A.strictEqual(L.L19_BOOT_VER,"v153");
-  A.ok(html.includes('const APP_VERSION="v153",CACHE_VERSION="l19hours-v153"'));
-  A.ok(sw.includes('const C="l19hours-v153"'));
+  A.strictEqual(L.L19_BOOT_VER,"v154");
+  A.ok(html.includes('const APP_VERSION="v154",CACHE_VERSION="l19hours-v154"'));
+  A.ok(sw.includes('const C="l19hours-v154"'));
 });
 t("0331 is in the PMA Skill 3 group (tagged WA) and nowhere else",()=>{
   A.ok(L.JOBS["Skill 3"].some(([c,n])=>c==="0331"&&n==="L/S Dispatcher (WA)"));

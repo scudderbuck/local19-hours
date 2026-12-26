@@ -9,8 +9,8 @@ const m={exports:{}}; new Function("module",js)(m); const L=m.exports;
 let pass=0,fail=0; const t=(n,f)=>{try{f();pass++;console.log("PASS "+n);}catch(e){fail++;console.log("FAIL "+n+" :: "+e.message);}};
 
 t("version is v152 and the service worker cache name matches",()=>{
-  A.strictEqual(L.APP_VERSION,"v153"); A.strictEqual(L.L19_BOOT_VER,"v153"); A.strictEqual(L.CACHE_VERSION,"l19hours-v153");
-  A.ok(sw.includes('const C="l19hours-v153"')); A.ok(!sw.includes('const C="l19hours-v'+'150"'));
+  A.strictEqual(L.APP_VERSION,"v154"); A.strictEqual(L.L19_BOOT_VER,"v154"); A.strictEqual(L.CACHE_VERSION,"l19hours-v154");
+  A.ok(sw.includes('const C="l19hours-v154"')); A.ok(!sw.includes('const C="l19hours-v'+'150"'));
 });
 t("owner badge reads ADMIN · Longshore Life",()=>{A.strictEqual(L.OWNER_BADGE,"ADMIN · Longshore Life");A.ok(js.includes('<span class="rb o">\'+OWNER_BADGE+\'</span>'));});
 t("modRole: owner is admin in every room, whatever the room role",()=>{

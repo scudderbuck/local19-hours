@@ -7,7 +7,7 @@ function mem(){const s={};return{getItem(k){return Object.prototype.hasOwnProper
 global.localStorage=mem();
 const m={exports:{}};new Function("module",js)(m);const L=m.exports;
 let pass=0,fail=0;function t(n,f){try{f();pass++;console.log("PASS "+n);}catch(e){fail++;console.log("FAIL "+n+" :: "+e.message);}}
-t("version is v152 and the service worker cache name matches",()=>{A.strictEqual(L.APP_VERSION,"v153");A.strictEqual(L.L19_BOOT_VER,"v153");A.strictEqual(L.CACHE_VERSION,"l19hours-v153");A.ok(sw.includes('const C="l19hours-v153"'));});
+t("version is v152 and the service worker cache name matches",()=>{A.strictEqual(L.APP_VERSION,"v154");A.strictEqual(L.L19_BOOT_VER,"v154");A.strictEqual(L.CACHE_VERSION,"l19hours-v154");A.ok(sw.includes('const C="l19hours-v154"'));});
 t("UT man is Skill 1, same rates as Sweeper",()=>{A.strictEqual(L.jobClass("UT man"),"Skill 1");for(const sh of["1st","2nd","3rd"])A.deepStrictEqual(L.defaultRates("UT man",sh,"4001+","2026-12-07"),L.defaultRates("Sweeper",sh,"4001+","2026-12-07"));});
 t("UT man defaults to 8 h (not a 10-h job); Sweeper stays 10 h",()=>{A.strictEqual(L.jobDefHours("UT man","1st"),8);A.ok(!L.DEFH_10.includes("UT man"));A.strictEqual(L.jobDefHours("Sweeper","1st"),10);});
 t("weekday 1st 8 h at 4,001+ pays $490.00",()=>{const d=L.defaultRates("UT man","1st","4001+","2026-12-07");A.strictEqual(L.entryPay({job:"UT man",shift:"1st",date:"2026-12-07",hours:8,rate:d.rate.toFixed(2),otRate:d.otRate.toFixed(2)}),490);});

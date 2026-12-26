@@ -1,4 +1,4 @@
-/* v153: calendar shows CWOG for clerk locals and PGP (instead of CWOG) for non-clerk locals.
+/* v154: calendar shows CWOG for clerk locals and PGP (instead of CWOG) for non-clerk locals.
    Run: node test_cwog153.js [index.html]   (browser checks use python3 + Playwright + /usr/bin/google-chrome) */
 const fs=require("fs"),A=require("assert"),path=require("path"),cp=require("child_process");
 const f=path.resolve(process.argv[2]||__dirname+"/index.html"),root=path.dirname(f),html=fs.readFileSync(f,"utf8");
@@ -9,9 +9,9 @@ let ok=0,bad=0;
 function cwogOnT(){const src=(html.match(/function cwogOn\(\)\{[^}]*\}/)||[""])[0];if(!src)throw new Error("cwogOn source not found");const f=new Function("curLocal","isClerkLocal","entries","isCwog","isClerkJob",src+";return cwogOn();") ;return f(()=>store["l19.local"],M.isClerkLocal,[],M.isCwog,()=>false);}
 function t(n,fn){try{fn();ok++;console.log("ok   "+n);}catch(e){bad++;console.log("FAIL "+n+": "+e.message);}}
 const CLERK=["52","40","63","34"],NONCLERK=Object.keys(M.LOCALS).filter(n=>!CLERK.includes(n));
-t("version is v153 and the service worker cache name matches",()=>{
-  A.ok(html.includes('var L19_BOOT_VER="v153"'));A.ok(html.includes('APP_VERSION="v153",CACHE_VERSION="l19hours-v153"'));
-  A.ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes('const C="l19hours-v153"'));});
+t("version is v154 and the service worker cache name matches",()=>{
+  A.ok(html.includes('var L19_BOOT_VER="v154"'));A.ok(html.includes('APP_VERSION="v154",CACHE_VERSION="l19hours-v154"'));
+  A.ok(fs.readFileSync(path.join(root,"sw.js"),"utf8").includes('const C="l19hours-v154"'));});
 t("clerk locals are exactly the kind clerk locals (52, 40, 63, 34)",()=>{
   A.deepStrictEqual(Object.keys(M.LOCALS).filter(n=>M.LOCALS[n].kind==="clerk").sort(),CLERK.slice().sort());});
 for(const n of CLERK)t("Local "+n+" (clerk): CWOG on, PGP off",()=>{store["l19.local"]=n;A.strictEqual(M.isClerkLocal(n),true);A.strictEqual(cwogOnT(),true);A.strictEqual(M.pgpOn(n),false);});
@@ -22,9 +22,9 @@ t("CWOG no longer turns on just because clerk jobs or CWOG entries were logged",
 t("CWOG job option in Add: clerk locals only",()=>{
   for(const n of CLERK)A.ok(M.__job(n).includes("CWOG"),"Local "+n);
   for(const n of NONCLERK)A.ok(!M.__job(n).includes("CWOG"),"Local "+n);});
-t("calendar markup routes through the v153 clerk/PGP helpers",()=>{
+t("calendar markup routes through the v154 clerk/PGP helpers",()=>{
   A.strictEqual((html.match(/pg=calPgpSet\(\),cells=/g)||[]).length,2);
-  A.ok(html.includes("calDayHtml(pd,pgpOn(curLocal()))"));A.ok(html.includes("+calDayHtml(cd,false)+"));
+  A.ok(html.includes("calDayHtml(pd,pgpOn(curLocal()))"));A.ok(html.includes("+calDayHtml(cd,false)+")||html.includes("${calDayHtml(cd,false)}</div>"));/* v154: History panel wrapped in a card */
   A.ok((html.match(/calMonthHtml\(/g)||[]).length>=3);});
 store["l19.local"]="19";
 const PY=fs.readFileSync(path.join(__dirname,"test_cwog153_browser.py"),"utf8");
@@ -50,7 +50,7 @@ for(const r of R.filter(x=>x.kind==="nonclerk")){
   t("browser Local "+r.local+" non-clerk: weekend says PGP isn't given on weekends",()=>{A.ok(/PGP isn't given on weekends/.test(r.weekend),r.weekend.slice(-300));A.ok(!/CWOG/.test(r.weekend));});
   t("browser Local "+r.local+" non-clerk: History calendar key shows PGP once, no CWOG",()=>{
     const key=(r.histHtml.match(/<div class="cwl"[\s\S]*?<\/div>/)||[""])[0];A.ok(key,"no key");
-    A.strictEqual(cnt(key,">PGP<"),1,key);A.ok(!/CWOG/.test(key),key);A.ok(!/CWOG/.test(r.hist),r.hist.slice(0,500));});
+    A.ok(key.includes("PGP Day shift")&&key.includes("PGP Night shift"),key);/* v154: key lists PGP Day/Night shift */A.ok(!/CWOG/.test(key),key);A.ok(!/CWOG/.test(r.hist),r.hist.slice(0,500));});
   t("browser Local "+r.local+" non-clerk: History calendar day shows the PGP marker once with remove",()=>{
     A.ok(/Remove PGP day/.test(r.histDay),r.histDay.slice(-400));A.ok(!/CWOG/.test(r.histDay));
     A.strictEqual(cnt(r.histDay,"Available, no job"),1,r.histDay.slice(-500));});

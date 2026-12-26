@@ -31,9 +31,9 @@ const srcParts={
 };
 
 t("version is v152 and cache/boot match",()=>{
-  A.strictEqual(L.APP_VERSION,"v153");
-  A.strictEqual(L.CACHE_VERSION,"l19hours-v153");
-  A.strictEqual(L.L19_BOOT_VER,"v153");
+  A.strictEqual(L.APP_VERSION,"v154");
+  A.strictEqual(L.CACHE_VERSION,"l19hours-v154");
+  A.strictEqual(L.L19_BOOT_VER,"v154");
   A.strictEqual(L.CACHE_VERSION,"l19hours-"+L.APP_VERSION);
 });
 
