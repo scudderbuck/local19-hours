@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-28T22:45:07-08:00",
+ "updated": "2026-12-29T08:45:06-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -9,7 +9,7 @@
    "credit": "Port of Grays Harbor vessel schedule",
    "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTpAomeTT0eQnICFNJZD2-7wMPnOBeK_3wGTR_Uf2FOr7UibmUqkliQyL2A9QuzSC_VvbBS7rVo3dpD/pub?output=csv",
    "parsed": 12,
-   "current": 9,
+   "current": 8,
    "latest": "2027-01-21"
   },
   "Olympia": {
@@ -56,16 +56,6 @@
  },
  "vessels": [
   {
-   "vessel": "ONE MAJESTY",
-   "service": "PN1",
-   "terminal": "WUT",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-23T05:00",
-   "etd": "2026-12-26T18:00",
-   "port": "Tacoma",
-   "imo": "9424912"
-  },
-  {
    "vessel": "LAKE TAZAWA",
    "service": "",
    "terminal": "EB1",
@@ -75,17 +65,6 @@
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9953810"
-  },
-  {
-   "vessel": "Belfast",
-   "service": "",
-   "terminal": "T2",
-   "agent": "",
-   "eta": "2026-12-25T00:00",
-   "etd": null,
-   "port": "Aberdeen",
-   "eta_time": false,
-   "imo": "9894789"
   },
   {
    "vessel": "PVT Lyra",
@@ -107,16 +86,6 @@
    "etd": "2026-12-29T04:00",
    "port": "Tacoma",
    "imo": "9792694"
-  },
-  {
-   "vessel": "EVER ELITE",
-   "service": "TPN",
-   "terminal": "PCT",
-   "agent": "BEN LINES",
-   "eta": "2026-12-26T05:00",
-   "etd": "2026-12-28T19:00",
-   "port": "Tacoma",
-   "imo": "9241281"
   },
   {
    "vessel": "MSC CARMELITA",
@@ -1004,16 +973,6 @@
    "imo": "9321249"
   },
   {
-   "vessel": "MSC LISBON IX",
-   "service": "Chinook",
-   "terminal": "T5",
-   "agent": "",
-   "eta": "2027-01-19T18:00",
-   "etd": "2027-01-20T18:00",
-   "port": "Seattle",
-   "imo": "9304459"
-  },
-  {
    "vessel": "Ocean Memory",
    "service": "",
    "terminal": "T2",
@@ -1112,6 +1071,16 @@
    "etd": "2027-01-23T02:22",
    "port": "Seattle",
    "imo": "9861885"
+  },
+  {
+   "vessel": "MSC LISBON IX",
+   "service": "Chinook",
+   "terminal": "T5",
+   "agent": "",
+   "eta": "2027-01-22T04:00",
+   "etd": "2027-01-23T04:00",
+   "port": "Seattle",
+   "imo": "9304459"
   },
   {
    "vessel": "MATSON TACOMA",
