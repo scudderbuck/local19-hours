@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-29T08:45:06-08:00",
+ "updated": "2026-12-29T14:45:04-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -56,17 +56,6 @@
  },
  "vessels": [
   {
-   "vessel": "LAKE TAZAWA",
-   "service": "",
-   "terminal": "EB1",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-24T06:00",
-   "etd": "2026-12-27T18:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9953810"
-  },
-  {
    "vessel": "PVT Lyra",
    "service": "",
    "terminal": "T1",
@@ -86,25 +75,6 @@
    "etd": "2026-12-29T04:00",
    "port": "Tacoma",
    "imo": "9792694"
-  },
-  {
-   "vessel": "MSC CARMELITA",
-   "service": "Ad Hoc",
-   "terminal": "T5",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-26T16:00",
-   "etd": "2026-12-28T05:00",
-   "port": "Seattle",
-   "imo": "9946879"
-  },
-  {
-   "vessel": "R.J. PFEIFFER",
-   "service": "Ad Hoc",
-   "terminal": "WST",
-   "agent": "Matson",
-   "eta": "2026-12-27T16:00",
-   "etd": "2026-12-29T03:00",
-   "port": "Tacoma"
   },
   {
    "vessel": "MSC FIRENZE",
@@ -227,17 +197,6 @@
    "etd": "2026-12-31T18:00",
    "port": "Seattle",
    "imo": "9868431"
-  },
-  {
-   "vessel": "CRYSTAL ACE",
-   "service": "",
-   "terminal": "Blair",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-30T06:00",
-   "etd": "2026-12-31T06:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier",
-   "imo": "9539224"
   },
   {
    "vessel": "TANNHAUSER",
@@ -366,6 +325,17 @@
    "imo": "9268538"
   },
   {
+   "vessel": "CRYSTAL ACE",
+   "service": "",
+   "terminal": "Blair",
+   "agent": "Norton Lilly International",
+   "eta": "2027-01-03T06:00",
+   "etd": "2027-01-03T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9539224"
+  },
+  {
    "vessel": "THALATTA DUGONG ACE",
    "service": "",
    "terminal": "EB1",
@@ -425,6 +395,16 @@
    "etd": "2027-01-06T18:00",
    "port": "Seattle",
    "imo": "9484467"
+  },
+  {
+   "vessel": "MATSON TACOMA",
+   "service": "Matson - AK",
+   "terminal": "WST",
+   "agent": "Matson",
+   "eta": "2027-01-04T08:00",
+   "etd": "2027-01-08T22:00",
+   "port": "Tacoma",
+   "imo": "8419154"
   },
   {
    "vessel": "MSC CLELIA X",
@@ -556,16 +536,6 @@
    "etd": "2027-01-08T18:00",
    "port": "Seattle",
    "imo": "9304447"
-  },
-  {
-   "vessel": "MATSON TACOMA",
-   "service": "Matson - AK",
-   "terminal": "WST",
-   "agent": "Matson",
-   "eta": "2027-01-07T16:00",
-   "etd": "2027-01-08T22:00",
-   "port": "Tacoma",
-   "imo": "8419154"
   },
   {
    "vessel": "MSC MARIA RENATA",
@@ -740,15 +710,14 @@
    "imo": "9300398"
   },
   {
-   "vessel": "IRIS ACE",
+   "vessel": "IRIS ACE MORNING CALYPSO",
    "service": "",
    "terminal": "EB1",
-   "agent": "Norton Lilly International",
+   "agent": "Norton Lilly International Norton Lilly International",
    "eta": "2027-01-13T06:00",
    "etd": "2027-01-13T17:00",
    "port": "Tacoma",
-   "vessel_type": "Ro-Ro",
-   "imo": "9515474"
+   "vessel_type": "Ro-Ro Car Carrier"
   },
   {
    "vessel": "MSC LAUSANNE VI",
@@ -832,16 +801,6 @@
    "imo": "9268538"
   },
   {
-   "vessel": "ONE MAESTRO",
-   "service": "PN1",
-   "terminal": "WUT",
-   "agent": "",
-   "eta": "2027-01-15T08:30",
-   "etd": "2027-01-18T14:30",
-   "port": "Tacoma",
-   "imo": "9415727"
-  },
-  {
    "vessel": "MATSON ANCHORAGE",
    "service": "Matson - AK",
    "terminal": "WST",
@@ -850,6 +809,17 @@
    "etd": "2027-01-16T06:00",
    "port": "Tacoma",
    "imo": "8419142"
+  },
+  {
+   "vessel": "MORNING CALYPSO",
+   "service": "",
+   "terminal": "EB1",
+   "agent": "Norton Lilly International",
+   "eta": "2027-01-15T19:00",
+   "etd": "2027-01-16T18:00",
+   "port": "Tacoma",
+   "vessel_type": "Car Carrier",
+   "imo": "9638460"
   },
   {
    "vessel": "Genco Mayflower",
@@ -861,6 +831,16 @@
    "port": "Aberdeen",
    "eta_time": false,
    "imo": "9714680"
+  },
+  {
+   "vessel": "ONE MAESTRO",
+   "service": "PN1",
+   "terminal": "WUT",
+   "agent": "",
+   "eta": "2027-01-16T12:30",
+   "etd": "2027-01-19T18:30",
+   "port": "Tacoma",
+   "imo": "9415727"
   },
   {
    "vessel": "YM WISH",
@@ -920,16 +900,6 @@
    "eta": "2027-01-18T03:00",
    "etd": "2027-01-18T16:00",
    "port": "Tacoma"
-  },
-  {
-   "vessel": "HYUNDAI SUPREME",
-   "service": "PN3",
-   "terminal": "WUT",
-   "agent": "",
-   "eta": "2027-01-18T03:00",
-   "etd": "2027-01-21T17:00",
-   "port": "Tacoma",
-   "imo": "9347619"
   },
   {
    "vessel": "SANTA BARBARA",
