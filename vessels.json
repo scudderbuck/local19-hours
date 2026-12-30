@@ -1,16 +1,16 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-30T08:45:03-08:00",
+ "updated": "2026-12-30T14:45:05-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
    "status": "ok",
    "credit": "Port of Grays Harbor vessel schedule",
    "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTpAomeTT0eQnICFNJZD2-7wMPnOBeK_3wGTR_Uf2FOr7UibmUqkliQyL2A9QuzSC_VvbBS7rVo3dpD/pub?output=csv",
-   "parsed": 12,
-   "current": 7,
-   "latest": "2027-01-21"
+   "parsed": 13,
+   "current": 10,
+   "latest": "2027-01-22"
   },
   "Olympia": {
    "status": "stale",
@@ -76,16 +76,6 @@
    "imo": "8419166"
   },
   {
-   "vessel": "MORNING CREST MORNING CREST",
-   "service": "",
-   "terminal": "EB1",
-   "agent": "Norton Lilly International Norton Lilly International",
-   "eta": "2026-12-28T05:00",
-   "etd": "2026-12-28T17:00",
-   "port": "Tacoma",
-   "vessel_type": "Car Carrier Car Carrier"
-  },
-  {
    "vessel": "ONE MODERN",
    "service": "PN1",
    "terminal": "WUT",
@@ -132,7 +122,7 @@
    "terminal": "T7",
    "agent": "Norton Lilly International",
    "eta": "2026-12-29T18:30",
-   "etd": "2026-12-30T18:00",
+   "etd": "2026-12-31T17:00",
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9620683"
@@ -149,7 +139,7 @@
   },
   {
    "vessel": "LAUTOKA CHIEF",
-   "service": "Ad Hoc",
+   "service": "EB Service 2",
    "terminal": "T18",
    "agent": "Talon Marine Services LLC",
    "eta": "2026-12-30T02:00",
@@ -172,22 +162,11 @@
    "service": "",
    "terminal": "EB1",
    "agent": "Wallenius Wilhelmsen Logistics",
-   "eta": "2026-12-30T16:30",
-   "etd": "2026-12-31T05:00",
+   "eta": "2026-12-31T01:30",
+   "etd": "2027-01-02T20:00",
    "port": "Tacoma",
    "vessel_type": "Car Carrier",
    "imo": "9731640"
-  },
-  {
-   "vessel": "Discovery Trader",
-   "service": "",
-   "terminal": "T2",
-   "agent": "",
-   "eta": "2026-12-31T00:00",
-   "etd": null,
-   "port": "Aberdeen",
-   "eta_time": false,
-   "imo": "1131662"
   },
   {
    "vessel": "MIDNIGHT SUN",
@@ -426,6 +405,17 @@
    "imo": "9460899"
   },
   {
+   "vessel": "Discovery Trader",
+   "service": "",
+   "terminal": "T2",
+   "agent": "",
+   "eta": "2027-01-07T00:00",
+   "etd": null,
+   "port": "Aberdeen",
+   "eta_time": false,
+   "imo": "1131662"
+  },
+  {
    "vessel": "SUVA CHIEF",
    "service": "EB Service 2",
    "terminal": "T18",
@@ -464,6 +454,17 @@
    "etd": "2027-01-09T16:39",
    "port": "Seattle",
    "imo": "1031147"
+  },
+  {
+   "vessel": "Grand Pioneer",
+   "service": "",
+   "terminal": "T4",
+   "agent": "",
+   "eta": "2027-01-08T00:00",
+   "etd": null,
+   "port": "Aberdeen",
+   "eta_time": false,
+   "imo": "9247572"
   },
   {
    "vessel": "MSC MARIA MARILYN X",
@@ -906,6 +907,17 @@
    "imo": "9286009"
   },
   {
+   "vessel": "Sapientza",
+   "service": "",
+   "terminal": "T2",
+   "agent": "",
+   "eta": "2027-01-18T00:00",
+   "etd": null,
+   "port": "Aberdeen",
+   "eta_time": false,
+   "imo": "1060564"
+  },
+  {
    "vessel": "R.J. PFEIFFER",
    "service": "Ad Hoc",
    "terminal": "WST",
@@ -1033,6 +1045,17 @@
    "etd": "2027-01-23T23:00",
    "port": "Tacoma",
    "imo": "9935375"
+  },
+  {
+   "vessel": "Triumph Ace",
+   "service": "",
+   "terminal": "T4",
+   "agent": "",
+   "eta": "2027-01-22T00:00",
+   "etd": null,
+   "port": "Aberdeen",
+   "eta_time": false,
+   "imo": "9209506"
   },
   {
    "vessel": "XIN ZHAN JIANG",
