@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-29T21:45:04-08:00",
+ "updated": "2026-12-30T08:45:03-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -9,7 +9,7 @@
    "credit": "Port of Grays Harbor vessel schedule",
    "source": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTpAomeTT0eQnICFNJZD2-7wMPnOBeK_3wGTR_Uf2FOr7UibmUqkliQyL2A9QuzSC_VvbBS7rVo3dpD/pub?output=csv",
    "parsed": 12,
-   "current": 8,
+   "current": 7,
    "latest": "2027-01-21"
   },
   "Olympia": {
@@ -56,17 +56,6 @@
  },
  "vessels": [
   {
-   "vessel": "PVT Lyra",
-   "service": "",
-   "terminal": "T1",
-   "agent": "",
-   "eta": "2026-12-26T00:00",
-   "etd": null,
-   "port": "Aberdeen",
-   "eta_time": false,
-   "imo": "9640102"
-  },
-  {
    "vessel": "MSC FIRENZE",
    "service": "Ad Hoc",
    "terminal": "T5",
@@ -95,16 +84,6 @@
    "etd": "2026-12-28T17:00",
    "port": "Tacoma",
    "vessel_type": "Car Carrier Car Carrier"
-  },
-  {
-   "vessel": "XIN SHAN TOU",
-   "service": "Ad Hoc",
-   "terminal": "T18",
-   "agent": "COSCO SHIPPING LINES",
-   "eta": "2026-12-28T06:00",
-   "etd": "2026-12-28T18:00",
-   "port": "Seattle",
-   "imo": "9309942"
   },
   {
    "vessel": "ONE MODERN",
@@ -148,16 +127,6 @@
    "imo": "9450430"
   },
   {
-   "vessel": "SM MUMBAI",
-   "service": "",
-   "terminal": "T18",
-   "agent": "Norton Lilly International",
-   "eta": "2026-12-29T17:00",
-   "etd": "2026-12-30T18:00",
-   "port": "Seattle",
-   "imo": "9401051"
-  },
-  {
    "vessel": "MORNING CLAIRE",
    "service": "",
    "terminal": "T7",
@@ -180,7 +149,7 @@
   },
   {
    "vessel": "LAUTOKA CHIEF",
-   "service": "EB Service 2",
+   "service": "Ad Hoc",
    "terminal": "T18",
    "agent": "Talon Marine Services LLC",
    "eta": "2026-12-30T02:00",
