@@ -622,6 +622,13 @@ body.gopen{overflow:hidden}
 #v-travel .tvacts button{flex:1 1 45%;min-height:50px}
 #v-travel .tvest{font-weight:700}
 #tvBan{border-left:4px solid var(--acc)}
+/* v158: delete a shift from the calendar. Big red "Delete shift" button under each shift on a calendar day, an in-app confirm sheet, and an Undo bar. */
+.csh{margin-bottom:10px}.csh .he{margin-bottom:0;border-radius:var(--r) var(--r) 0 0}
+button.cdel{display:block;width:100%;min-height:48px;border-radius:0 0 var(--r) var(--r);border:1px solid var(--dan);border-top:0;background:var(--card);color:var(--dan);font-weight:800}
+.dii .cdel{margin-top:8px;border-top:1px solid var(--dan);border-radius:10px}
+.sheet.sdlg{z-index:60}.sheet .sdel{background:var(--dan);color:#fff;border-color:var(--dan);font-weight:800}
+#shToast{position:fixed;left:8px;right:8px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:90;max-width:544px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;background:#00214e;color:#fff;border:2px solid #ffd23f;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#shToast span{flex:1}#shToast button{min-height:44px;min-width:80px;background:#ffd23f;color:#00214e;border:0;border-radius:10px;font-weight:900}
 </style></head><body style="background:#00214e">
 <script>
 (function(){
@@ -892,7 +899,7 @@ body.gopen{overflow:hidden}
    Before any version's migration code below touches storage, every app key (all localStorage keys starting "l19") is copied in memory;
    on a version change that copy is saved to a separate IndexedDB database ("l19safety", last 6 kept) so Backup > "Restore previous data" can bring it back.
    Nothing here ever deletes or renames an app key. */
-var L19_BOOT_VER="v157",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
+var L19_BOOT_VER="v158",L19_VER_KEY="l19.appVer",L19_SAFE_DB="l19safety",L19_SAFE_KEEP=6;
 function l19Keys(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("l19")===0&&k!==L19_VER_KEY)o[k]=localStorage.getItem(k);}}catch(e){}return o;}
 var l19Boot={prev:null,snap:null,err:null};
 try{if(typeof localStorage!=="undefined"){l19Boot.prev=localStorage.getItem(L19_VER_KEY);if(l19Boot.prev!==L19_BOOT_VER){var s0=l19Keys();if(Object.keys(s0).length)l19Boot.snap=s0;else{try{localStorage.setItem(L19_VER_KEY,L19_BOOT_VER);}catch(e){}}}}}catch(e){}
@@ -1092,7 +1099,7 @@ const JOBS={"Basic":[["0001","Auto Driver"],["0002","Boardman"],["0005","Dockman
    Rates autofill from the class (see RATES). Old PMA-list entries stay under "Other (PMA list)" in JOBS below. */
 /* v135: Flex jobs (Daniel): same job, class, code and rates as the base job, plus 1 flex hour (default hours = base + 1, 1st/2nd shift only).
    The flex hour is counted once in the shift's total hours; auto OT already pays every hour past 8 at OT (PCLCD 2.4492 dock / 2.5 ship: the 1 flex hour is paid at OT). */
-const FLEX_JOBS=[["Flex stevedore","Stevedore"],["Flex semi","Semi"],["Flex top pick","Top pick"],["Flex crane","Crane op"]];
+const FLEX_JOBS=[["Flex stevedore","Stevedore"],["Flex semi","Semi"],["Flex top pick","Top pick"],["Flex crane","Crane op"],["Flex gantry crane","Gantry crane"]];
 function flexBase(j){const f=FLEX_JOBS.find(x=>x[0]===j);return f?f[1]:null;}
 const SEATTLE_JOBS=[
 ["Stevedore","","Basic","user","User-stated Basic scale; no PMA code assigned. Pier 66 cruise sheet lists Stevedore as 007 Basic, but PMA 0007 = Holdman, so no code is attached (ambiguous)"],
@@ -1109,6 +1116,8 @@ const SEATTLE_JOBS=[
 ["Mobile harbor crane (over 60t)","0065","Skill 3","direct","PCLCD 4.32 Skill III: Mobile Harbor Crane Operator (over 60 metric tons rated) (PMA 0065 Mobile Crane SK3)"],
 ["Crane op","","Skill 3","user","User-stated Skill 3 pay rates (all crane jobs are Skill 3); no occupation code assigned"],
 ["Flex crane","","Skill 3","user","v135: Flex = Crane op + 1 flex hour (paid at OT via auto OT); same code/class/rates as Crane op"],
+["Gantry crane","0084","Skill 3","direct","v158: Gantry crane at 10.5 h (Dec 17 2026); PMA 0084 Crane Container Gantry"],
+["Flex gantry crane","0084","Skill 3","direct","v158: Flex gantry crane at 11.5 h; same code/class/rates as Gantry crane"],
 ["RTG","","Skill 3","user","User-stated Skill 3 pay rates (all crane jobs are Skill 3); no occupation code assigned"],
 ["Dispatcher","0331","Skill 3","user","v142: 0331 per Daniel (Nov 13 2026), Skill 3 rates. PMA Occupation Codes and Rates 2026 (pmpr1007, wk ending 10-Jul-2026, group D01 JPLRC Rates): 0331 L/S DISPATCHERS, WA row 64.65 / 86.20 / 103.44 ST = the Skill III rate. Other areas pay 0331 differently (SC = Skill II rate), so the JOBS entry is tagged (WA)"],
 ["Bus","0055","Skill 2","user","User-stated code 0055 Lift Truck-Heavy, Skill 2 (PMA list); rates from Skill 2 schedule"],
@@ -1339,7 +1348,7 @@ function pierHours(pier,job){{const fb=flexBase(job);if(fb){const b=pierHours(pi
    Defaults fill only on 1st/2nd shift (3rd shift = hoot owl, 5-h standard: you enter the hours). Pier cruise-sheet hours (P91/P66) win over these. CWOG keeps its own 10 h.
    v142: Dispatcher (0331) = 10 h (Daniel, Nov 13 2026). */
 const DEFH_10=["Top pick","0061","Side pick","0062","Straddle carrier","0093","Bus","Bus driver (dock)","Sweeper","Dispatcher","0331"],
- DEFH_CRANE=["Crane op","Mobile crane","Mobile harbor crane (over 60t)","0084","0085","0086","0087","0088","0065","0067","Shipboard Munck crane operator"],
+ DEFH_CRANE=["Crane op","Gantry crane","Mobile crane","Mobile harbor crane (over 60t)","0084","0085","0086","0087","0088","0065","0067","Shipboard Munck crane operator"],
  DEFH_12=["Top pick","0061",...DEFH_CRANE],DEFH_FC_MAX=13,DEFH_12_MAX=12,DEFH_DOCK_MAX=11;
 function isClerkJob(j){return CLERK_SEATTLE.includes(j)||CLERK_JOBS.some(c=>c[0]===j);}
 function isFmJob(j){return jobClass(j)==="Foreman";}
@@ -1350,11 +1359,13 @@ function jobHrs(j){if(!j||j==="__c"||isCwog(j))return null;
  if(isClerkJob(j)){if(j==="Supercargo")return{h:11,kind:"fc",max:DEFH_FC_MAX,note:"Supercargo: 1 flex h before shift (OT) + 10 h; up to 2 OT h after; max 13 h."};
   if(/chief/i.test(j))return{h:10,kind:"fc",max:DEFH_FC_MAX,note:"Chief: may add up to 2 flex h before shift (OT); max 13 h."};
   return{h:10,kind:"fc",max:DEFH_FC_MAX,note:"Clerk: optional 1 flex h before shift (OT) + 10 h + up to 2 OT h; max 13 h."};}
+ if(j==="Gantry crane"||j==="0084")return{h:10.5,kind:"12",max:12.5,note:""};
  if(DEFH_12.includes(j))return{h:10,kind:"12",max:DEFH_12_MAX,note:""};
  return{h:DEFH_10.includes(j)?10:8,kind:"dock",max:DEFH_DOCK_MAX,note:""};}
 function jobDefHours(j,shift){const r=jobHrs(j);return r&&shift!=="3rd"?r.h:null;}
 /* gentle over-max hint (never blocks saving) */
 function hrsMaxHint(j,h,pier){const r=jobHrs(j);h=num(h);if(!r||!r.max||!(h>r.max))return"";
+ if(j==="Gantry crane"||j==="0084"||j==="Flex gantry crane")return"Over "+r.max+" h – check hours.";
  if(r.kind==="fc")return"Over the 13 h max (1 flex + 10 + 2 OT) – check hours.";
  if(r.kind==="12")return"Over 12 h (10 h + 2 OT max) – check hours.";
  if(pierKey(pier)||/ship/i.test(jobLabel(j)))return"";return"Over 11 h: dock work max is 11 h (ship work can run longer) – check hours.";}
@@ -1537,7 +1548,7 @@ function searchEntries(all,f){f=f||{};const q=String(f.q||"").trim().toLowerCase
   const hay=[e.job,jobLabel(e.job),e.pier,e.vessel,e.employer,e.note,e.shift].join(" ").toLowerCase();return words.every(w=>hay.includes(w));})
  .sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.shift<b.shift?1:a.shift>b.shift?-1:0));}
 function searchActive(f){return !!(f&&(String(f.q||"").trim()||f.from||f.to));}
-const UP_JOBS=["Sling man","Stevedore","Extra Stevedore","Crane op"];
+const UP_JOBS=["Sling man","Stevedore","Extra Stevedore","Crane op","Gantry crane"];
 function upApplies(job){return UP_JOBS.includes(job)||UP_JOBS.includes(flexBase(job));}
 function upLabel(v){return v==="first"?"First up (AM)":v==="second"?"Second up (PM)":"";}
 function weekText(all,ws,opts){const nopay=!!(opts&&opts.noPay);const list=weekEntries(all,ws),t=summarize(list),we=addDays(ws,6);const pgw=pgpWeek(opts&&opts.pgp?opts.pgp:(pgpOn(curLocal())?pgpList():[]),ws);
@@ -1734,7 +1745,7 @@ function csvSampleText(){return ["Date,Shift,Pier,Employer,Vessel,Job,Start,End,
 /* ===== v30 features: pure logic (tested in node) ===== */
 const rd2=x=>Math.round(x*100)/100;
 /* ===== v35: travel/mileage, report, rates version, year summary, tour (pure, tested in node) ===== */
-const APP_VERSION="v157",CACHE_VERSION="l19hours-v157"; /* v156: official WA inter-port travel schedule (eff. Oct 1, 2026) + subsistence. v155: PMA payroll year ends the last Friday on or before Dec 25 (2027 starts Sat Dec 26, 2026); travel pay and mileage are paid 1 payroll week late. */ /* v154: calendar shows Day/Night shift for PGP and CWOG availability, in colors distinct from worked shifts, plus a "Must sign in at hall" note. */ /* v153: calendar shows CWOG for clerk locals and PGP for non-clerk locals. */ /* v152: Travel tab (port-to-port travel time + mileage from the last port worked). */ /* keep CACHE_VERSION equal to the cache name in sw.js */
+const APP_VERSION="v158",CACHE_VERSION="l19hours-v158"; /* v156: official WA inter-port travel schedule (eff. Oct 1, 2026) + subsistence. v155: PMA payroll year ends the last Friday on or before Dec 25 (2027 starts Sat Dec 26, 2026); travel pay and mileage are paid 1 payroll week late. */ /* v154: calendar shows Day/Night shift for PGP and CWOG availability, in colors distinct from worked shifts, plus a "Must sign in at hall" note. */ /* v153: calendar shows CWOG for clerk locals and PGP for non-clerk locals. */ /* v152: Travel tab (port-to-port travel time + mileage from the last port worked). */ /* keep CACHE_VERSION equal to the cache name in sw.js */
 /* v151: on-phone safety copies trimmed to the newest 3 (was up to ~80 across kinds); automatic copies at most every 30 min; no separate daily checkpoint; app-start copy only when data changed. */
 /* v150: UT man = Skill 1 pay (same as Sweeper), 8 h default; one-time fill of blank-rate saved UT man shifts. */
 /* v149: Founding Tester pass. Lifetime-free hook for a future paywall. Stored on this phone (l19.foundingTester: tester id + date) and included in backups with other l19.* settings. The app stores only SHA-256 hashes of personal codes, mapped to labels T01–T12. A revoked-list array can turn a code off in a later version. Redeem is single-use across devices via Firestore testerClaims (create-only). */
@@ -3099,7 +3110,7 @@ $("v-week").innerHTML=`<div class="card nav"><button id="pw" aria-label="Previou
   o.onclick=ev=>{const m=ev.target.dataset&&ev.target.dataset.m;if(ev.target===o||m){o.remove();if(m==="hours")doShare(true);if(m==="full")doShare(false);}};
   document.body.appendChild(o);};
  document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>editEntry(b.dataset.e));
- document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{if(confirm("Delete this shift?")){entries=entries.filter(x=>x.id!==b.dataset.x);save();renderWeek();}});}
+ document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>calDelAsk(b.dataset.x));}
 function download(name,type,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 $("imp").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;let txt0="";try{txt0=await f.text();const inc=validImport(JSON.parse(txt0));
  if(!inc)throw 0;
@@ -3184,10 +3195,40 @@ function entPayLines(e){const w=entryPay(e),tp=travelPay(e),mp=mileagePay(e),th=
  if(sb>0)L.push(["Subsistence (not wages)",hidePay?"":money(sb)]);
  if(th>0||mi>0||sb>0)L.push(["Paid 1 payroll week late · expected check "+chkLabel(payCheckLate(e.date)),""]);/* v155 */
  return `<table class="mut" style="font-size:.9375rem">${L.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>`;}
+/* v158: delete one shift from the calendar (History > Calendar day, the calendar popup, the shift details sheet) or the Week list.
+   Only the shift with this id is removed. Asks first in an in-app sheet, then offers Undo for a few seconds. */
+function calDelBtn(id,job){return `<button type="button" class="cdel" data-cdel="${esc(id)}" aria-label="Delete shift ${esc(job||"")}">🗑 Delete shift</button>`;}
+function calDelWire(root){if(!root)return;root.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();calDelAsk(b.dataset.cdel);});}
+function calRefreshAll(){try{refreshEmp();}catch(_){}
+ try{if(curV==="hist")renderHist();else if(curV==="week")renderWeek();else{renderHist();renderWeek();}}catch(_){}
+ if(popEl)paintCalPop();}
+let shUndoT=null;
+function shToast(msg,undo){const old=$("shToast");if(old)old.remove();clearTimeout(shUndoT);
+ const t=document.createElement("div");t.id="shToast";t.setAttribute("role","status");
+ t.innerHTML=`<span>${esc(msg)}</span>`+(undo?'<button type="button" id="shUndo">Undo</button>':"");document.body.appendChild(t);
+ if(undo)$("shUndo").onclick=()=>{clearTimeout(shUndoT);t.remove();undo();};
+ shUndoT=setTimeout(()=>{if(t.parentNode)t.remove();},8000);}
+function calDelAsk(id){const e=entries.find(x=>x.id===id);if(!e)return;
+ const o=document.createElement("div");o.className="sheet sdlg";o.id="shDelAsk";
+ const what=[shDate(e.date),jobLabel(e.job)||e.job,isCwog(e)?"CWOG":(e.shift?e.shift+" shift":""),r2(num(e.hours))+"h",e.pier].filter(Boolean).join(" · ");
+ o.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="shDelT"><h3 id="shDelT">Delete this shift?</h3><div class="mut">${esc(what)}</div><p style="margin:4px 0">Only this shift is removed. You can tap Undo right after.</p><button type="button" class="sdel" data-sd="y">🗑 Delete shift</button><button type="button" data-sd="n">Cancel</button></div>`;
+ const close=()=>{o.remove();document.removeEventListener("keydown",escK,true);};
+ const escK=ev=>{if(ev.key==="Escape"){ev.stopPropagation();close();}};
+ o.onclick=ev=>{const b=ev.target.closest&&ev.target.closest("[data-sd]"),m=b?b.dataset.sd:null;if(ev.target!==o&&!m)return;close();if(m==="y")calDelDo(id);};
+ document.addEventListener("keydown",escK,true);
+ document.body.appendChild(o);const c=o.querySelector('[data-sd="n"]');if(c)c.focus({preventScroll:true});}
+function calDelDo(id){const i=entries.findIndex(x=>x.id===id);if(i<0)return;const gone=entries[i];
+ entries=entries.filter(x=>x.id!==id);
+ try{save();}catch(err){entries.splice(i,0,gone);shToast("Not deleted: this browser blocked saving.");return;}
+ if(editId===id)resetForm();
+ calRefreshAll();
+ shToast("Shift deleted.",()=>{if(entries.some(x=>x.id===gone.id))return;entries.splice(Math.min(i,entries.length),0,gone);
+  try{save();}catch(err){entries=entries.filter(x=>x.id!==gone.id);shToast("Not restored: this browser blocked saving.");return;}
+  calRefreshAll();shToast("Shift restored.");});}
 function openEntry(id){const e=entries.find(x=>x.id===id);if(!e)return;const o=document.createElement("div");o.className="sheet";
- o.innerHTML=`<div><h3>${esc(shDate(e.date))} · ${esc(jobLabel(e.job)||"Shift")}</h3><div class="mut">${r2(num(e.hours))}h · ${esc(e.shift)} · ${esc(e.pier||"")}</div>${entPayLines(e)}<button class="p" data-m="e">Edit</button><button data-m="cb">↩ Call back (fill a new shift)</button><button data-m="r">↻ Repeat on another date…</button><button class="d" data-m="d">Delete</button><button data-m="x">Cancel</button></div>`;
+ o.innerHTML=`<div><h3>${esc(shDate(e.date))} · ${esc(jobLabel(e.job)||"Shift")}</h3><div class="mut">${r2(num(e.hours))}h · ${esc(e.shift)} · ${esc(e.pier||"")}</div>${entPayLines(e)}<button class="p" data-m="e">Edit</button><button data-m="cb">↩ Call back (fill a new shift)</button><button data-m="r">↻ Repeat on another date…</button><button class="d sdel" data-m="d">🗑 Delete shift</button><button data-m="x">Cancel</button></div>`;
  o.onclick=ev=>{const m=ev.target.dataset&&ev.target.dataset.m;if(ev.target!==o&&!m)return;o.remove();
-  if(m==="e")editEntry(id,"hist");if(m==="cb"){const by=curV==="hist"?window.pageYOffset:null;retTo="hist";show("add");backY=by;callbackFill(e,"hist");pageTop();}if(m==="r")repeatSheet(e);if(m==="d"&&confirm("Delete this shift?")){entries=entries.filter(x=>x.id!==id);save();renderHist();}};document.body.appendChild(o);}
+  if(m==="e")editEntry(id,"hist");if(m==="cb"){const by=curV==="hist"?window.pageYOffset:null;retTo="hist";show("add");backY=by;callbackFill(e,"hist");pageTop();}if(m==="r")repeatSheet(e);if(m==="d")calDelAsk(id);};document.body.appendChild(o);}
 function scrollToEl(el){if(!el)return;const mh=document.querySelector("#v-hist .mh"),off=(mh?mh.offsetHeight:0)+10;window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-off));}
 function jumpTo(d){const g=histGroups(entries);const t=g.find(x=>x.date<=d)||g[g.length-1];if(!t)return;selDate=d;scrollToEl(document.getElementById("d-"+t.date));}
 function jumpMonth(m){const mh=document.getElementById("m-"+m);if(mh){const b=mh.getBoundingClientRect().top+window.pageYOffset-8;window.scrollTo(0,Math.max(0,b));return;}
@@ -3200,7 +3241,7 @@ function wireMonthSel(id,cb){const mS=$(id+"m"),yS=$(id+"y");if(!mS||!yS)return;
  yS.onchange=()=>{const m=ms().find(x=>x.slice(0,4)===yS.value);if(m){mS.value=m;cb(m);}};}
 let pm=null,pd=null,popEl=null;
 function dayInfoHtml(d,nopay){const di=dayInfo(entries,d,pgpOn(curLocal())?pgpList():[]);
- const it=di.items.map(x=>`<div class="dii"><div class="l1"><b>${esc(x.job)}</b>${x.wkx?`<span class="wkn">Weekend: not paid</span>`:!nopay&&x.pay!=null?`<span>${money(x.pay)}</span>`:""}</div><div class="mut">${esc([x.cls,x.shift,x.hours+"h"+(x.ot?" ("+x.st+" ST + "+x.ot+" OT)":""),x.guar].filter(Boolean).join(" · "))}</div>${x.where?`<div class="mut">${esc(x.where)}</div>`:""}</div>`).join("");
+ const it=di.items.map(x=>`<div class="dii"><div class="l1"><b>${esc(x.job)}</b>${x.wkx?`<span class="wkn">Weekend: not paid</span>`:!nopay&&x.pay!=null?`<span>${money(x.pay)}</span>`:""}</div><div class="mut">${esc([x.cls,x.shift,x.hours+"h"+(x.ot?" ("+x.st+" ST + "+x.ot+" OT)":""),x.guar].filter(Boolean).join(" · "))}</div>${x.where?`<div class="mut">${esc(x.where)}</div>`:""}${popMode!=="add"&&x.id!=null?calDelBtn(x.id,x.job):""}</div>`).join("");
  const pg=di.pgp.map(m=>`<div class="dii"><span class="badge pgqg">PGP</span> ${esc(pgpShLabel(m.sh))} shift: available, no job${wkxPgp(m)?` <span class="badge sw">Weekend: not paid</span>`:""}</div>`).join("");
  const tot=di.items.length>1?`<div class="dit"><b>Total ${di.total.hours}h${di.total.ot?" (OT "+di.total.ot+")":""}</b>${!nopay&&di.total.pay!=null?`<b>${money(di.total.pay)}</b>`:""}</div>`:"";
  return (it||pg?it+pg+tot:'<div class="mut">No shifts logged this day.</div>');}
@@ -3221,7 +3262,7 @@ function paintCalPop(foc){popEl.innerHTML=calPopHtml();
  $("pP").onclick=()=>{pm=fmtDate(new Date(+pm.slice(0,4),+pm.slice(5)-2,1)).slice(0,7);paintCalPop("pP");};$("pN").onclick=()=>{pm=fmtDate(new Date(+pm.slice(0,4),+pm.slice(5),1)).slice(0,7);paintCalPop("pN");};
  $("pX").onclick=closeCalPop;if($("pDone"))$("pDone").onclick=closeCalPop;if($("pAdd"))$("pAdd").onclick=()=>{const d=pd,m=popMode;closeCalPop();addOn(d);if(m==="week")retTo="week";};
  if($("pUse"))$("pUse").onclick=()=>{const d=pd;closeCalPop();$("date").value=d;$("date").dispatchEvent(new Event("change",{bubbles:true}));};
- cwogEvents(popEl);qlFit();const f=$(foc||"pX");if(f)f.focus({preventScroll:true});}
+ cwogEvents(popEl);calDelWire(popEl);qlFit();const f=$(foc||"pX");if(f)f.focus({preventScroll:true});}
 function removeCalPop(){if(!popEl)return false;popEl.remove();popEl=null;["main","#bbar","header"].forEach(q=>{const el=document.querySelector(q);if(el&&!$("lock")&&!$("setup"))el.removeAttribute("inert");});return true;}
 function closeCalPop(){if(removeCalPop()&&history.state&&history.state.l19cal){try{history.back();}catch(e){}}}
 window.addEventListener("popstate",()=>{removeCalPop();});
@@ -3234,7 +3275,7 @@ function calView(){const y=+cm.slice(0,4),mo=+cm.slice(5)-1,wk=monthGrid(y,mo),d
  const cw=new Set(cwogDays(entries,"","",true).map(e=>e.date)),pg=calPgpSet(),cells=wk.map(r=>r.map(c=>{const t=dt[c.date],hl=holLabel(c.date);return `<button type="button" class="cd${c.inMonth?"":" out"}${c.date===today?" today":""}${c.date===cd?" sel":""}${calCwCls(c.date,cw,pg)}${hl?" hol":""}${isStopWork(c.date,curLocal())?" sw":""}" data-cd="${c.date}" aria-pressed="${c.date===cd}" aria-label="${esc(shDate(c.date))}${c.date===today?", today":""}${calCwAria(c.date,cw,pg)}${hl?", holiday: "+esc(hl):""}${isStopWork(c.date,curLocal())?", "+SW_LABEL:""}${t?", "+r2(t.hours)+" hours":""}"><span>${c.day}${hl?'<span class="hm" aria-hidden="true"> ★</span>':""}${isStopWork(c.date,curLocal())?'<span class="swm" aria-hidden="true"> ◆</span>':""}</span>${calCwBadge(c.date,cw,pg)}${t?`<small><span class="dot"></span>${r2(t.hours)}</small>`:""}</button>`}).join("")).join("");
  const mt=entries.filter(e=>e.date.slice(0,7)===cm).reduce((x,e)=>x+(wkxCwog(e)?0:num(e.hours)),0);
  let det="";if(cd){const l=entries.filter(e=>e.date===cd).sort((a,b)=>a.shift<b.shift?1:-1);
-  det=`<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">${esc(shDate(cd))}${l.length?" · "+r2(l.reduce((x,e)=>x+(wkxCwog(e)?0:num(e.hours)),0))+"h":""}</h3><button type="button" class="p" id="cadd">＋ Add</button></div>${isHol(cd)?`<div class="holb">${holHtml(cd,false)}</div>`:""}${isStopWork(cd,curLocal())?`<div class="swb"><b>◆ ${SW_LABEL}</b>: Local 19 stop‑work meeting, no night‑side work.</div>`:""}${l.length?"":'<p class="mut" style="margin:8px 0 0">No shifts this day.</p>'}</div>`+(calDayHtml(cd,false)?`<div class="card hcav">${calDayHtml(cd,false)}</div>`:"")+l.map(entRow).join("")/* v154: History day availability panel sits on a card so its text is readable on the navy page background */+(l.length?`<div class="card"><button type="button" id="cgo">Show in list</button></div>`:"");}
+  det=`<div class="card"><div class="row" style="align-items:center"><h3 style="margin:0">${esc(shDate(cd))}${l.length?" · "+r2(l.reduce((x,e)=>x+(wkxCwog(e)?0:num(e.hours)),0))+"h":""}</h3><button type="button" class="p" id="cadd">＋ Add</button></div>${isHol(cd)?`<div class="holb">${holHtml(cd,false)}</div>`:""}${isStopWork(cd,curLocal())?`<div class="swb"><b>◆ ${SW_LABEL}</b>: Local 19 stop‑work meeting, no night‑side work.</div>`:""}${l.length?"":'<p class="mut" style="margin:8px 0 0">No shifts this day.</p>'}</div>`+(calDayHtml(cd,false)?`<div class="card hcav">${calDayHtml(cd,false)}</div>`:"")+l.map(e=>e._pgp?entRow(e):`<div class="csh">${entRow(e)}${calDelBtn(e.id,jobLabel(e.job)||e.job)}</div>`).join("")/* v154: History day availability panel sits on a card so its text is readable on the navy page background */+(l.length?`<div class="card"><button type="button" id="cgo">Show in list</button></div>`:"");}
  return `<div class="card nav"><button id="cp" aria-label="Previous month">◀</button><div class="t">${MON[mo]} ${y}<div class="mut">${r2(mt)}h this month</div></div><button id="cn" aria-label="Next month">▶</button></div>
  <div class="card"><div class="cal">${head}${cells}</div>${calMonthHtml(cm)}<div class="jump" style="margin-top:10px">${monthSel("cj",cm)}</div><button type="button" id="cto" class="full" style="margin-top:10px;width:100%">Today</button>${monthHolHtml(cm)}</div>${det}`;}
 function upSR(){const el=$("hsr");if(el){el.innerHTML=searchResults();el.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>openEntry(b.dataset.h));}}
@@ -3530,7 +3571,9 @@ function wireHist(){
  if(hv==="cal"){document.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{cd=b.dataset.cd;ha=cd;pendJump=cd;selDate=cd;cm=cd.slice(0,7);renderHist();const x=$("cadd");if(x)x.scrollIntoView({block:"nearest"});});
   $("cp").onclick=()=>{cm=fmtDate(new Date(+cm.slice(0,4),+cm.slice(5)-2,1)).slice(0,7);renderHist();};$("cn").onclick=()=>{cm=fmtDate(new Date(+cm.slice(0,4),+cm.slice(5),1)).slice(0,7);renderHist();};
   wireMonthSel("cj",m=>{cm=m;cd=null;renderHist();});$("cto").onclick=()=>{const t=fmtDate(new Date());cm=t.slice(0,7);cd=t;ha=t;pendJump=t;renderHist();};
-  if($("cadd"))$("cadd").onclick=()=>addOn(cd);cwogEvents($("v-hist"));if($("cgo"))$("cgo").onclick=()=>{hv="list";renderHist();jumpTo(cd);};return;}
+  if($("cadd"))$("cadd").onclick=()=>addOn(cd);cwogEvents($("v-hist"));if($("cgo"))$("cgo").onclick=()=>{hv="list";renderHist();jumpTo(cd);};
+  /* v158: in Calendar view these shift rows were never wired, so tapping one did nothing. Now a tap opens the shift details (Edit / Delete shift). */
+  document.querySelectorAll("#v-hist [data-h]").forEach(b=>b.onclick=()=>openEntry(b.dataset.h));calDelWire($("v-hist"));return;}
 
  document.querySelectorAll("#hk button").forEach(b=>b.onclick=()=>{hk=b.dataset.k;renderHist();});segFit();
  $("hp").onclick=()=>{ha=shiftPeriod(hk,ha,-1);renderHist();};$("hn").onclick=()=>{ha=shiftPeriod(hk,ha,1);renderHist();};
