@@ -1,7 +1,7 @@
 {
  "source": "https://docs.nwseaportalliance.com/Vessel/Schedule.pdf",
  "timezone": "America/Los_Angeles",
- "updated": "2026-12-30T21:45:04-08:00",
+ "updated": "2026-12-31T08:45:07-08:00",
  "note": "Times are Pacific local. Schedule subject to change; T91 is cruise (no container calls). Outport rows with eta_time=false carry a date only (time shown as 00:00).",
  "outports": {
   "Aberdeen": {
@@ -139,23 +139,13 @@
   },
   {
    "vessel": "LAUTOKA CHIEF",
-   "service": "EB Service 2",
+   "service": "Ad Hoc",
    "terminal": "T18",
    "agent": "Talon Marine Services LLC",
    "eta": "2026-12-30T02:00",
    "etd": "2026-12-31T18:00",
    "port": "Seattle",
    "imo": "9868431"
-  },
-  {
-   "vessel": "OOCL OAKLAND",
-   "service": "PNW1",
-   "terminal": "T18",
-   "agent": "Inchcape",
-   "eta": "2026-12-30T15:00",
-   "etd": "2026-12-31T18:00",
-   "port": "Seattle",
-   "imo": "9367190"
   },
   {
    "vessel": "TANNHAUSER",
@@ -242,7 +232,7 @@
   },
   {
    "vessel": "EVER SMILE",
-   "service": "TPN",
+   "service": "Ad Hoc",
    "terminal": "PCT",
    "agent": "BEN LINE",
    "eta": "2027-01-04T05:00",
