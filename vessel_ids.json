@@ -135,6 +135,10 @@
   "checked": "2026-10-19",
   "imo": "9409170"
  },
+ "COSCO AUCKLAND": {
+  "checked": "2027-01-02",
+  "imo": "9484261"
+ },
  "COSCO JEDDAH": {
   "checked": "2026-11-14",
   "imo": "9484352"
@@ -367,6 +371,10 @@
   "checked": "2026-12-26",
   "imo": "9323510"
  },
+ "HMM DREAM": {
+  "checked": "2027-01-02",
+  "imo": "9637222"
+ },
  "HMM VANCOUVER": {
   "checked": "2026-10-24",
   "imo": "9463085"
@@ -418,6 +426,10 @@
  "KM VANCOUVER": {
   "checked": "2026-11-07",
   "imo": "9767560"
+ },
+ "KOSTAS K": {
+  "checked": "2027-01-02",
+  "imo": "9260469"
  },
  "LAKE LUGU": {
   "checked": "2026-12-26",
@@ -618,6 +630,10 @@
  "MSC DESIREE": {
   "checked": "2026-10-17",
   "imo": "9745665"
+ },
+ "MSC DUBAI VII": {
+  "checked": "2027-01-02",
+  "imo": "9444285"
  },
  "MSC ELIANA": {
   "checked": "2026-12-12",
